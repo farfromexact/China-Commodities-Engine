@@ -27,7 +27,7 @@
     "invalid_ohlc_count": 0,
     "ohlc_placeholder_count": 0,
     "negative_volume_or_oi_count": 0,
-    "member_rankings_reconciled": false,
+    "member_rankings_reconciled": true,
     "carried_forward_contract_meta_count": 0,
     "carried_forward_warehouse_count": 0,
     "carried_forward_basis_count": 0,
@@ -595,7 +595,7 @@
         "source_endpoint": "WindPy.wsd.st_stock",
         "upstream_source": "Wind Quant API",
         "error": null,
-        "fetched_at": "2026-11-30T19:14:19.896069+08:00"
+        "fetched_at": "2026-12-01T07:22:10.966497+08:00"
       },
       {
         "dataset": "basis",
@@ -614,7 +614,7 @@
         "source_endpoint": "WindPy.wsd.anal_basis",
         "upstream_source": "Wind Quant API",
         "error": null,
-        "fetched_at": "2026-11-30T19:14:19.896069+08:00"
+        "fetched_at": "2026-12-01T07:22:10.966497+08:00"
       },
       {
         "dataset": "member_rankings",
@@ -633,7 +633,7 @@
         "source_endpoint": "WindPy.wset.futureoir",
         "upstream_source": "Wind Quant API",
         "error": null,
-        "fetched_at": "2026-11-30T19:14:19.896069+08:00"
+        "fetched_at": "2026-12-01T07:22:10.966497+08:00"
       }
     ]
   },
@@ -33587,7 +33587,25 @@
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
       "commodity_options": null,
-      "member_ranking": null,
+      "member_ranking": {
+        "source_code": "RS701.CZC",
+        "contract": "RS701",
+        "product": "RS",
+        "exchange": "CZCE",
+        "trade_date": "2026-11-30",
+        "source_trade_date": "2026-11-30",
+        "source_provider": "wind",
+        "source_endpoint": "WindPy.wset.futureoir",
+        "ranking_scope": "contract",
+        "ranking_reconciled": true,
+        "source_unit": "contracts",
+        "long_member_count": 20,
+        "reported_long_open_interest": 8935.0,
+        "reported_long_open_interest_change": -214.0,
+        "short_member_count": 20,
+        "reported_short_open_interest": 8860.0,
+        "reported_short_open_interest_change": -200.0
+      },
       "liquidity_eligible": true,
       "evidence": {
         "curve": {
@@ -39214,14 +39232,14 @@
       "source_provider": "wind",
       "source_endpoint": "WindPy.wset.futureoir",
       "ranking_scope": "contract",
-      "ranking_reconciled": false,
+      "ranking_reconciled": true,
       "source_unit": "contracts",
       "long_member_count": 20,
       "reported_long_open_interest": 8935.0,
       "reported_long_open_interest_change": -214.0,
-      "short_member_count": 0,
-      "reported_short_open_interest": null,
-      "reported_short_open_interest_change": null
+      "short_member_count": 20,
+      "reported_short_open_interest": 8860.0,
+      "reported_short_open_interest_change": -200.0
     },
     {
       "source_code": "RU2705.SHF",
@@ -40080,7 +40098,7 @@
     "expected_basis_contracts": 806,
     "basis_contracts": 793,
     "long_rank_products": 64,
-    "short_rank_products": 63,
+    "short_rank_products": 64,
     "expected_option_contracts": 466,
     "option_book_states": {
       "no_day_ticks": 10,
