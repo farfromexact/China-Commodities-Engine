@@ -333,6 +333,8 @@ def day_quote_time(clock):
 def product_summaries(payload, futures):
     warehouse, bases, rankings = [], [], []
     day = payload['trade_date']
+    warehouse_endpoint = payload.get('warehouse_field', 'WindPy.wsd.st_stock').removesuffix('.st_stock')
+    basis_endpoint = payload.get('basis_field', 'WindPy.wsd.anal_basis').removesuffix('.anal_basis')
     # Test the sign against differences between actual closes on different months.
     # This does not identify the location, grade or price of an observed spot quote.
     prices = {}
@@ -349,15 +351,17 @@ def product_summaries(payload, futures):
                 previous_quantity=previous, previous_trade_date=payload['previous_trade_date'],
                 warehouse_change=quantity-previous if previous is not None else None,
                 source_unit=payload['warehouse_unit'], quantity_column='st_stock',
-                source_endpoint='WindPy.wsd', aggregation_method='one_product_value',
+                source_endpoint=warehouse_endpoint, aggregation_method='one_product_value',
                 warehouse_quality='wind_reported_product_unit'))
+            if 'previous_warehouse_source_endpoint' in item:
+                warehouse[-1]['previous_source_endpoint'] = item['previous_warehouse_source_endpoint']
         if item['vendor_basis'] is not None:
             pairs = prices.get((item['exchange'],item['product']), [])
             consistent = (len({p for p,_ in pairs}) > 1 and
                           all(math.isclose(p+b, sum(pairs[0]), rel_tol=1e-8, abs_tol=1e-7) for p,b in pairs))
             bases.append(dict(base, vendor_basis=item['vendor_basis'], source_field='anal_basis',
                 basis_kind='proxy_basis', basis_quality='wind_reported_benchmark',
-                basis_definition='Wind ANAL_BASIS in native sign', source_endpoint='WindPy.wsd',
+                basis_definition='Wind ANAL_BASIS in native sign', source_endpoint=basis_endpoint,
                 source_unit=payload['basis_unit'], spot_price=None, spot_grade=None, spot_region=None,
                 sign_check='consistent_with_spot_minus_close_across_months' if consistent else 'unverified'))
         if item['long'] or item['short']:

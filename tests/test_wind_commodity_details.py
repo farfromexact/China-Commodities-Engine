@@ -18,6 +18,19 @@ def ticks(times, data):
 
 
 class CommodityDetailsTests(unittest.TestCase):
+    def test_summaries_preserve_current_and_previous_quote_sources(self):
+        item = dict(exchange='SHFE', product='CU', contract='CU2701', source_code='CU2701.SHF',
+                    warehouse_quantity=12, previous_warehouse_quantity=10, previous_warehouse_source_endpoint='WindPy.wsd',
+                    vendor_basis=-3, long=[], short=[])
+        payload = dict(trade_date=DAY, previous_trade_date='2026-11-25', products=[item],
+                       contract_basis={item['source_code']: -3}, warehouse_field='WindPy.wss.st_stock',
+                       basis_field='WindPy.wsd.anal_basis', warehouse_unit='Wind_native_product_specific',
+                       basis_unit='underlying_contract_price_units')
+        warehouse, bases, _ = details.product_summaries(payload, {'futures_contracts': [dict(item, close=80000)]})
+        self.assertEqual(warehouse[0]['source_endpoint'], 'WindPy.wss')
+        self.assertEqual(warehouse[0]['previous_source_endpoint'], 'WindPy.wsd')
+        self.assertEqual(bases[0]['source_endpoint'], 'WindPy.wsd')
+
     def test_last_tick_preserves_one_side_and_timestamp(self):
         api = Mock()
         api.call.return_value = ticks([DAY+'T14:59:50',DAY+'T14:59:59.500'],
