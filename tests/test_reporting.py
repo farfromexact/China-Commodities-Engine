@@ -42,6 +42,15 @@ class ReportingInputTests(unittest.TestCase):
             self.assertEqual(rows[1]['scope'], 'core_sample')
             self.assertEqual(rows[1]['source_function'], 'WindPy.wsd')
 
+            manifest = json.loads((root / 'options/latest.json').read_bytes())
+            manifest['source_endpoint'] = 'WindPy.wss'
+            self._write(root, 'options/latest.json', manifest)
+            self.assertTrue(reconcile_main_status(root))
+            self.assertFalse(reconcile_main_status(root))
+            updated = json.loads((root / 'radar_latest.json').read_bytes())['session_freshness'][1]
+            self.assertEqual(updated['source_function'], 'WindPy.wss')
+            self.assertEqual(updated['source_endpoint'], 'WindPy.wss')
+
     def test_joins_market_state_and_per_series_option_quality(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

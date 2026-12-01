@@ -164,12 +164,15 @@ def _merge_options_status(
 
     source_date_match = option_quality.get("source_date_match_pct") == 1.0
     wind_options = option_latest.get("source_provider") == "wind"
+    option_endpoint = "collect_ifind_options.py"
+    if wind_options:
+        option_endpoint = (option_latest.get("source_endpoint") if latest_matches else None) or "WindPy.wsd"
     module = {
         "dataset": "options",
         "scope": "core_sample" if option_latest.get("collection_scope") == "core_v1" else "full-market",
         "state": module_state,
         "trade_date": requested_date,
-        "source_function": "WindPy.wsd" if wind_options else "collect_ifind_options.py",
+        "source_function": option_endpoint,
         "records": module_records,
         "error": module_error,
         "upstream_source": "Wind Quant API" if wind_options else "iFinD Quant API",
@@ -180,7 +183,7 @@ def _merge_options_status(
         "source_trade_date": requested_date if source_date_match else None,
         "source_date_match": source_date_match,
         "fetched_at": option_status.get("generated_at"),
-        "source_endpoint": "WindPy.wsd" if wind_options else "collect_ifind_options.py",
+        "source_endpoint": option_endpoint,
         "raw_payload_sha256": None,
         "schema_signature": None,
     }
