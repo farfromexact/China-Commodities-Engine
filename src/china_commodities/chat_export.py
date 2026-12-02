@@ -6,6 +6,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from .commodity_screen import FORMAT as SCREEN_FORMAT, build_screen
+
 
 MAX_BYTES = 48 * 1024
 SOURCES = {
@@ -96,13 +98,50 @@ def restore(parts):
     return root
 
 
+def _pages(payload, source):
+    pages, current = [], []
+    empty_page_size = len(encode({'fragments': []}))
+    page_size = empty_page_size
+    for item in fragments(payload):
+        # Compact JSON adds the UTF-8 item without its newline and one comma between items.
+        item_size = len(encode(item)) - 1
+        if current and page_size + 1 + item_size > MAX_BYTES:
+            pages.append({'fragments': current})
+            current = []
+            page_size = empty_page_size
+        page_size += item_size + bool(current)
+        current.append(item)
+    if current:
+        pages.append({'fragments': current})
+    if restore(pages) != payload:
+        raise ValueError(f'Chat export differs from source: {source}')
+    return pages
+
+
+def _write_screen(screen, write):
+    # Keep one product per line for readers that expose line ranges.
+    fields = [encode(key)[:-1] + b':' + encode(value)[:-1] for key, value in screen.items() if key != 'rows']
+    rows = b',\n'.join(encode(row)[:-1] for row in screen['rows'])
+    fields.append(b'"rows":[\n' + rows + b'\n]')
+    raw = b'{\n' + b',\n'.join(fields) + b'\n}\n'
+    if len(raw) <= MAX_BYTES:
+        return write('radar_screen.json', raw)
+    # Preserve all fields if a growing universe or quality record exceeds one file.
+    parts = [write(f'radar_screen/part-{number:03d}.json', page)
+             for number, page in enumerate(_pages(screen, 'radar_screen'), 1)]
+    return write('radar_screen.json', {
+        'format': SCREEN_FORMAT, 'layout': 'json_path_fragments_v1', 'product_count': screen['product_count'],
+        'content_sha256': sha(encode(screen)), 'parts': parts,
+    })
+
+
 def export_chat_data(data_dir='data'):
     root = Path(data_dir)
     target = root / 'chat'
     expected = set()
 
     def write(relative, value):
-        raw = encode(value)
+        raw = value if isinstance(value, bytes) else encode(value)
         if len(raw) > MAX_BYTES:
             raise ValueError(f'Chat file too large: {relative}')
         path = target / relative
@@ -128,6 +167,8 @@ def export_chat_data(data_dir='data'):
             sources[name] = source.relative_to(root.resolve()).as_posix()
 
     indexes, missing = {}, []
+    report_export = None
+    night_source = {}
     for name, relative in sources.items():
         source = root / relative
         if not source.exists():
@@ -137,24 +178,7 @@ def export_chat_data(data_dir='data'):
             continue
         raw = source.read_bytes()
         payload = json.loads(gzip.decompress(raw) if source.suffix == '.gz' else raw)
-        pages, current = [], []
-        empty_page_size = len(encode({'fragments': []}))
-        page_size = empty_page_size
-        for item in fragments(payload):
-            # Compact JSON adds the encoded item (without its newline) and one
-            # comma between items. Count UTF-8 bytes, including for non-ASCII.
-            item_size = len(encode(item)) - 1
-            if current and page_size + 1 + item_size > MAX_BYTES:
-                pages.append({'fragments': current})
-                current = []
-                page_size = empty_page_size
-            page_size += item_size + bool(current)
-            current.append(item)
-        if current:
-            pages.append({'fragments': current})
-        # One direct equivalence check: export must not lose or alter source fields.
-        if restore(pages) != payload:
-            raise ValueError(f'Chat export differs from source: {relative}')
+        pages = _pages(payload, relative)
         entries = []
         for number, page in enumerate(pages, 1):
             entry = write(f'{name}/part-{number:03d}.json', page)
@@ -172,8 +196,14 @@ def export_chat_data(data_dir='data'):
             'product_keys': product_keys(payload), 'parts': entries,
         }
         indexes[name] = write(f'{name}/index.json', index)
+        if name == 'report':
+            report_export = payload, index, pages
+        elif name == 'night':
+            night_source = payload
 
-    report = json.loads((root / 'report_input_latest.json').read_bytes())
+    if report_export is None:
+        raise FileNotFoundError(root / SOURCES['report'])
+    report, report_index, report_pages = report_export
     overview = {key: report.get(key) for key in (
         'current_market_snapshot', 'requested_date', 'frequency', 'intraday', 'has_night_session',
         'execution_policy', 'module_freshness', 'futures', 'contract_metadata', 'index_derivatives','treasury_futures','funding')}
@@ -199,6 +229,18 @@ def export_chat_data(data_dir='data'):
         'commit_binding': 'Read manifest, indexes and parts from the same immutable Git commit; record that actual commit externally.',
         'notes': 'Lossless export, not new observations. Module dates and quality remain independent. Full source reconstruction uses all parts in index order.',
     }
+    if report.get('schema_version') == 4 and report.get('products'):
+        screen = build_screen(report, overview, manifest, report_index, report_pages, night_source)
+        manifest['commodity_screen'] = _write_screen(screen, write)
+        write('radar_manifest.json', {
+            'schema_version': 1, 'domain': 'commodities', 'trade_date': screen['trade_date'],
+            'as_of': screen['as_of'], 'screen': manifest['commodity_screen'],
+            'source_manifest': 'data/chat/manifest.json',
+        })
+        manifest['read_order'] = ['commodity_screen', 'overview', 'candidate-specific source pages']
+    else:
+        manifest['commodity_screen_unavailable'] = (
+            'unsupported_report_schema' if report.get('schema_version') != 4 else 'empty_product_universe')
     write('manifest.json', manifest)
     # Remove only obsolete generated JSON files inside this export directory.
     for path in target.rglob('*.json'):
