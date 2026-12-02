@@ -34,10 +34,10 @@ class DailyGitTests(unittest.TestCase):
     def test_push_failure_is_recovered_without_new_data_commit(self):
         self.publisher.prepare(self.stage,self.base)
         real_git=git
-        def fail_push(root,*args):
+        def fail_push(root,*args,**options):
             if args[0]=='push':
                 raise RuntimeError('offline')
-            return real_git(root,*args)
+            return real_git(root,*args,**options)
         with patch('china_commodities.wind_daily_git.git',side_effect=fail_push):
             with self.assertRaisesRegex(RuntimeError,'offline'):
                 self.publisher.recover()
@@ -108,10 +108,10 @@ class DailyGitTests(unittest.TestCase):
         stage = self.publisher.cache/'staging-test'/'data'
         shutil.copytree(self.stage, stage)
         self.publisher.prepare(stage,self.base,take_ownership=True)
-        def interrupted(root,*args):
+        def interrupted(root,*args,**options):
             if args[0]=='merge' and root==self.publisher.root:
                 raise RuntimeError('local update interrupted')
-            return git(root,*args)
+            return git(root,*args,**options)
         with patch('china_commodities.wind_daily_git.git',side_effect=interrupted):
             with self.assertRaisesRegex(RuntimeError,'interrupted'):
                 self.publisher.recover()

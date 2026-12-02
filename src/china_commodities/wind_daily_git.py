@@ -9,8 +9,11 @@ import subprocess
 from .storage import read_json, write_json_atomic
 
 
-def git(root, *args):
-    r=subprocess.run(['git','-C',str(root),*args],capture_output=True,text=True,timeout=120)
+def git(root, *args, auto_maintenance=True):
+    # The initial pull honors normal Git maintenance. A single publication
+    # should not run it again on the same shared object store at each step.
+    config = [] if auto_maintenance else ['-c', 'maintenance.auto=false', '-c', 'gc.auto=0']
+    r=subprocess.run(['git','-C',str(root),*config,*args],capture_output=True,text=True,timeout=120)
     if r.returncode:
         # Avoid echoing remote URLs (which could contain credentials).
         raise RuntimeError(f'git {args[0]} failed (exit {r.returncode}); local checkout retained')
@@ -138,7 +141,7 @@ class Publisher:
                     raise RuntimeError('prepared data changed; refusing publication')
                 git(self.outbox,'add','--','data')
             if git(self.outbox,'diff','--cached','--name-only'):
-                git(self.outbox,'commit','-m','chore(data): local Wind daily and catch-up')
+                git(self.outbox,'commit','-m','chore(data): local Wind daily and catch-up',auto_maintenance=False)
             head=git(self.outbox,'rev-parse','HEAD')
         if head!=info['base']:
             if git(self.outbox,'rev-parse','HEAD^')!=info['base']:
@@ -149,7 +152,7 @@ class Publisher:
                 raise RuntimeError('outbox commit includes non-data changes')
             if git(self.outbox,'status','--porcelain'):
                 raise RuntimeError('committed outbox has unexpected edits')
-        git(self.outbox,'fetch','origin',self.branch)
+        git(self.outbox,'fetch','origin',self.branch,auto_maintenance=False)
         remote_head=git(self.outbox,'rev-parse','FETCH_HEAD')
         if remote_head not in {head,info['base']}:
             # A race never invokes force-push or silently resolves generated-data conflicts.
@@ -165,7 +168,7 @@ class Publisher:
             # Fetch or successful ordinary push confirmed this exact remote tip.
             # Its objects are already local, including when another writer advanced it.
             self.clean()
-            git(self.root, 'merge', '--ff-only', remote_head)
+            git(self.root, 'merge', '--ff-only', remote_head, auto_maintenance=False)
         else:
             self.sync()  # Recover an isolated clone prepared by a previous version.
         self.remove_outbox(info)
