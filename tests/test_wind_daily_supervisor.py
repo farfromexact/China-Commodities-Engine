@@ -86,6 +86,13 @@ class DailyRunTests(unittest.TestCase):
             finally:
                 runner.TRACE=None
 
+    def test_quota_stops_before_another_catchup_batch(self):
+        result=dict(phase='published',wind_stop_reason='Wind quota exceeded',plan={'remaining_dates':['2026-11-13']})
+        with patch.object(runner,'config',return_value=DEFAULTS), patch.object(runner,'once',return_value=result) as once, \
+             patch.object(runner,'emit'), patch.object(runner,'save_timing'), patch.object(runner,'TRACE',None):
+            self.assertEqual(runner.main([]),0)
+            once.assert_called_once()
+
     def test_index_only_backfill_uses_same_publisher_and_blocks_partial_failure(self):
         self.work.update(night_date=None,index_dates=['2026-11-13'])
         runner.once(DEFAULTS,self.cache)

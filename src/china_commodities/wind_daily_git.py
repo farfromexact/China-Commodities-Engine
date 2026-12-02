@@ -53,23 +53,48 @@ class Publisher:
         self.clean()
         git(self.root,'pull','--ff-only','origin',self.branch)
 
-    def prepare(self, staged_data, base):
+    def remove_outbox(self, info):
+        if self.outbox.resolve().parent != self.cache:
+            raise RuntimeError('publication outbox is outside its cache directory')
+        if info.get('checkout_kind') == 'worktree':
+            registered = git(self.root, 'worktree', 'list', '--porcelain', '-z').split('\0')
+            if any(Path(field[9:]).resolve() == self.outbox for field in registered if field.startswith('worktree ')):
+                flags = ('--force',) if info['phase'] == 'creating' else ()
+                git(self.root, 'worktree', 'remove', *flags, str(self.outbox))
+                return
+        remove_checkout(self.outbox)
+
+    def prepare(self, staged_data, base, *, take_ownership=False):
+        staged_data = Path(staged_data).resolve(strict=True)
+        if take_ownership and (staged_data.name != 'data' or not staged_data.is_relative_to(self.cache)
+                               or self.outbox.is_relative_to(staged_data) or staged_data.is_relative_to(self.outbox)):
+            raise ValueError('only a private staged data directory inside the publication cache can be moved')
         if self.journal.exists() or self.outbox.exists():
             raise RuntimeError('publication outbox already exists; recover it first')
         self.clean()
         if git(self.root,'rev-parse','HEAD')!=base:
             raise RuntimeError('local HEAD changed during collection')
+        for key in ('user.name', 'user.email'):
+            if not git(self.root, 'config', '--get', key).strip():
+                raise RuntimeError('publication requires a configured Git author')
         self.cache.mkdir(parents=True,exist_ok=True)
-        info=dict(root=str(self.root),base=base,phase='creating',data_digest=digest(staged_data))
+        info=dict(root=str(self.root),base=base,phase='creating',checkout_kind='worktree')
+        if not take_ownership:
+            info['data_digest'] = digest(staged_data)
         write_json_atomic(self.journal,info)
-        git(self.root,'clone','--shared','--no-hardlinks',str(self.root),str(self.outbox))
-        remote=git(self.root,'remote','get-url','origin')
-        git(self.outbox,'remote','set-url','origin',remote)
-        # Copy configured author to the isolated clone; never use a guessed identity.
-        for key in ('user.name','user.email'):
-            git(self.outbox,'config',key,git(self.root,'config',key))
-        shutil.rmtree(self.outbox/'data')
-        shutil.copytree(staged_data,self.outbox/'data')
+        # The detached checkout shares objects and author configuration with the
+        # main repository. Its private index starts at the synchronized baseline.
+        git(self.root, 'worktree', 'add', '--detach', '--no-checkout', str(self.outbox), base)
+        git(self.outbox, 'read-tree', base)
+        outside_data = ('.', ':(top,exclude)data')
+        if git(self.outbox, 'ls-files', '--', *outside_data):
+            git(self.outbox, 'restore', '--source=HEAD', '--worktree', '--', *outside_data)
+        if take_ownership:
+            staged_data.rename(self.outbox/'data')
+            git(self.outbox, 'add', '--', 'data')
+            info['validated_tree'] = git(self.outbox, 'write-tree')
+        else:
+            shutil.copytree(staged_data,self.outbox/'data')
         info['phase']='prepared'
         write_json_atomic(self.journal,info)
 
@@ -89,30 +114,37 @@ class Publisher:
                                      info['commit'],'HEAD'],capture_output=True)
             if ancestor.returncode:
                 raise RuntimeError('published commit is not in synchronized history')
-            remove_checkout(self.outbox)
+            self.remove_outbox(info)
             self.journal.unlink()
             return True
         if info['phase']=='creating':
             # No commit/push is allowed until the complete data tree is prepared.
             if (self.outbox/'.git').exists() and git(self.outbox,'rev-parse','HEAD')!=info['base']:
                 raise RuntimeError('unexpected commit in incomplete outbox')
-            remove_checkout(self.outbox)
+            self.remove_outbox(info)
             self.journal.unlink()
             return False
         head=git(self.outbox,'rev-parse','HEAD')
         if head==info['base']:
-            if digest(self.outbox/'data')!=info['data_digest']:
-                raise RuntimeError('prepared data changed; refusing publication')
             changed=git(self.outbox,'status','--porcelain','--untracked-files=all').splitlines()
             if any(not line[3:].startswith('data/') for line in changed):
                 raise RuntimeError('outbox contains non-data changes')
-            git(self.outbox,'add','--','data')
+            if 'validated_tree' in info:
+                if (any(line[1] != ' ' for line in changed)
+                        or git(self.outbox,'write-tree') != info['validated_tree']):
+                    raise RuntimeError('prepared data changed; refusing publication')
+            else:
+                if digest(self.outbox/'data')!=info['data_digest']:
+                    raise RuntimeError('prepared data changed; refusing publication')
+                git(self.outbox,'add','--','data')
             if git(self.outbox,'diff','--cached','--name-only'):
                 git(self.outbox,'commit','-m','chore(data): local Wind daily and catch-up')
             head=git(self.outbox,'rev-parse','HEAD')
         if head!=info['base']:
             if git(self.outbox,'rev-parse','HEAD^')!=info['base']:
                 raise RuntimeError('unexpected outbox history')
+            if 'validated_tree' in info and git(self.outbox,'rev-parse','HEAD^{tree}') != info['validated_tree']:
+                raise RuntimeError('committed data differs from validated tree')
             if any(not p.startswith('data/') for p in git(self.outbox,'diff','--name-only',info['base'],head).splitlines()):
                 raise RuntimeError('outbox commit includes non-data changes')
             if git(self.outbox,'status','--porcelain'):
@@ -126,9 +158,16 @@ class Publisher:
                 raise RuntimeError('remote advanced independently; inspect retained outbox before retry')
         elif remote_head!=head:
             git(self.outbox,'push','origin',f'HEAD:refs/heads/{self.branch}')
+            remote_head=head
         info.update(phase='pushed',commit=head)
         write_json_atomic(self.journal,info)
-        self.sync()
-        remove_checkout(self.outbox)
+        if info.get('checkout_kind') == 'worktree':
+            # Fetch or successful ordinary push confirmed this exact remote tip.
+            # Its objects are already local, including when another writer advanced it.
+            self.clean()
+            git(self.root, 'merge', '--ff-only', remote_head)
+        else:
+            self.sync()  # Recover an isolated clone prepared by a previous version.
+        self.remove_outbox(info)
         self.journal.unlink()
         return True

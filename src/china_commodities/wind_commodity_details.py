@@ -1,6 +1,8 @@
 """Dated Wind observations for the published commodity main contracts and core options."""
 from collections import Counter
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import date, datetime, time
+from itertools import islice
 import math
 from pathlib import Path
 
@@ -159,6 +161,46 @@ def dated_path(root, day):
     return Path(root) / 'commodity_details' / 'snapshots' / (day + '.json.gz')
 
 
+def option_books(api, codes, day, saved):
+    ordered = sorted(codes)
+    missing = [code for code in ordered if code not in saved]
+    books = dict(saved)
+    if len(missing) > 1 and getattr(api, 'option_book_workers', 1) == 2:
+        # Only WST for distinct contracts overlaps. Each contract retains its own
+        # fallback window. At most one other contract is in flight on a failure.
+        codes_left = iter(missing)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            pending = {pool.submit(option_book, api, code, day):code for code in islice(codes_left, 2)}
+            while pending:
+                finished, _ = wait(pending, return_when=FIRST_COMPLETED)
+                for future in finished:
+                    books[pending.pop(future)] = future.result()
+                for code in islice(codes_left, len(finished)):
+                    pending[pool.submit(option_book, api, code, day)] = code
+    else:
+        books.update((code, option_book(api, code, day)) for code in missing)
+    return {code: books[code] for code in ordered}
+
+
+def reuse_previous_warehouse(root, day, products):
+    try:
+        prior = read_json(dated_path(root, day), default={})
+        field = prior.get('warehouse_field')
+        if (field not in ('WindPy.wsd.st_stock', 'WindPy.wss.st_stock')
+                or prior.get('warehouse_unit') != 'Wind_native_product_specific'):
+            return
+        validate(prior, day)
+    except (AttributeError, KeyError, TypeError, ValueError, OSError, EOFError):
+        return
+    prior_rows = {r['source_code']: r for r in prior['products']}
+    for item in products:
+        row = prior_rows.get(item['source_code'])
+        if (item['previous_warehouse_quantity'] is None and row and row['warehouse_quantity'] is not None
+                and all(item[k] == row[k] for k in ('exchange', 'product', 'contract'))):
+            item['previous_warehouse_quantity'] = row['warehouse_quantity']
+            item['previous_warehouse_source_endpoint'] = field.removesuffix('.st_stock')
+
+
 def coverage(products, books, contract_basis):
     return dict(expected_products=len(products),
                 warehouse_products=sum(p['warehouse_quantity'] is not None for p in products),
@@ -231,6 +273,7 @@ def collect(api, day, root):
         previous = saved.get(item['source_code'])
         if previous and all(previous[k] == item[k] for k in ('exchange','product','contract')):
             item.update(previous)
+    reuse_previous_warehouse(root, prior_date, products)
     for name, field, target in [('warehouse_quantity','st_stock',day),
                                 ('previous_warehouse_quantity','st_stock',prior_date)]:
         missing = [r['source_code'] for r in products if r[name] is None]
@@ -238,6 +281,8 @@ def collect(api, day, root):
         for item in products:
             if item['source_code'] in values:
                 item[name] = values[item['source_code']]
+                if name == 'previous_warehouse_quantity' and item[name] is not None:
+                    item['previous_warehouse_source_endpoint'] = 'WindPy.wsd'
     basis = {r['source_code']: old.get('contract_basis', {}).get(r['source_code'])
              for r in futures['futures_contracts']}
     missing_basis = sorted(code for code, value in basis.items() if value is None)
@@ -248,9 +293,7 @@ def collect(api, day, root):
         for side in RANK_FIELDS:
             if not item[side]:
                 item[side] = member_list(api, item['source_code'], side, day)
-    saved_books = old.get('option_books', {})
-    books = {code: saved_books[code] if code in saved_books else option_book(api, code, day)
-             for code in sorted(codes)}
+    books = option_books(api, codes, day, old.get('option_books', {}))
     payload = dict(schema_version=1, trade_date=day, source_provider='wind',
                    generated_at=datetime.now(ZONE).isoformat(), previous_trade_date=prior_date,
                    checked_after_trade_date=datetime.now(ZONE).date().isoformat() > day,

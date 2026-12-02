@@ -9,6 +9,17 @@ from china_commodities.storage import write_json_atomic
 
 
 class DailyPlanTests(unittest.TestCase):
+    def test_historical_book_worker_count_is_bounded(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/'config.json'
+            self.assertEqual(config(path)['option_book_workers'],2)
+            write_json_atomic(path,{'option_book_workers':1})
+            self.assertEqual(config(path)['option_book_workers'],1)
+            for bad in (True,0,3,2.0):
+                write_json_atomic(path,{'option_book_workers':bad})
+                with self.assertRaisesRegex(ValueError,'option_book_workers'):
+                    config(path)
+
     def setUp(self):
         self.enterContext(patch('china_commodities.wind_index.complete',return_value=True))
         self.enterContext(patch('china_commodities.wind_treasury.complete',return_value=True))

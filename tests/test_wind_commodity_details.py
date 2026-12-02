@@ -2,7 +2,8 @@ from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import Mock
+from threading import Barrier
+from unittest.mock import Mock, patch
 
 from china_commodities import wind_commodity_details as details
 from china_commodities.storage import write_json_gzip_atomic
@@ -18,6 +19,45 @@ def ticks(times, data):
 
 
 class CommodityDetailsTests(unittest.TestCase):
+    def test_verified_warehouse_reuse_requires_same_contract_date_and_unit(self):
+        sample = dict(source_code='CU2701.SHF',exchange='SHFE',product='CU',contract='CU2701',
+                      warehouse_quantity=0,previous_warehouse_quantity=None,vendor_basis=None,long=[],short=[])
+        basis = {sample['source_code']:None}
+        payload = dict(schema_version=1,source_provider='wind',trade_date=DAY,previous_trade_date='2026-11-25',
+                       execution_ready=False,warehouse_field='WindPy.wss.st_stock',
+                       warehouse_unit='Wind_native_product_specific',products=[sample],option_books={},
+                       contract_basis=basis,coverage=details.coverage([sample],{},basis))
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            where = details.dated_path(root,DAY)
+            write_json_gzip_atomic(where,payload)
+            match, rolled, saved = dict(sample), dict(sample,contract='CU2702',source_code='CU2702.SHF'), dict(sample,previous_warehouse_quantity=8)
+            details.reuse_previous_warehouse(root,DAY,[match,rolled,saved])
+            self.assertEqual((match['previous_warehouse_quantity'],match['previous_warehouse_source_endpoint']),(0,'WindPy.wss'))
+            self.assertIsNone(rolled['previous_warehouse_quantity'])
+            self.assertEqual(saved['previous_warehouse_quantity'],8)
+            for key,value in [('trade_date','2026-11-25'),('warehouse_unit','unknown')]:
+                write_json_gzip_atomic(where,dict(payload,**{key:value}))
+                row = dict(sample)
+                details.reuse_previous_warehouse(root,DAY,[row])
+                self.assertIsNone(row['previous_warehouse_quantity'])
+
+    def test_two_books_overlap_only_missing_contracts_and_preserve_order(self):
+        api = Mock(option_book_workers=2)
+        barrier = Barrier(2)
+        saved = {'B': {'book_state':'one_sided'}, 'obsolete':{}}
+        def get(client, code, day):
+            self.assertIs(client, api)
+            self.assertEqual(day, DAY)
+            self.assertIn(code, ('A','C'))
+            barrier.wait(timeout=3)
+            return {'code':code}
+        with patch.object(details, 'option_book', side_effect=get) as called:
+            result = details.option_books(api, ['C','B','A'], DAY, saved)
+        self.assertEqual(list(result), ['A','B','C'])
+        self.assertEqual(result, {'A':{'code':'A'},'B':saved['B'],'C':{'code':'C'}})
+        self.assertEqual(called.call_count, 2)
+
     def test_summaries_preserve_current_and_previous_quote_sources(self):
         item = dict(exchange='SHFE', product='CU', contract='CU2701', source_code='CU2701.SHF',
                     warehouse_quantity=12, previous_warehouse_quantity=10, previous_warehouse_source_endpoint='WindPy.wsd',

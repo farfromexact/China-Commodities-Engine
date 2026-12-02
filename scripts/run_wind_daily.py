@@ -106,7 +106,7 @@ def finish(cache, phase, **details):
     return payload
 
 
-def once(settings, cache, now=None,excluded_funding=(),history_budget=None,attempted=()):
+def once(settings, cache, now=None,excluded_funding=(),history_budget=None,attempted=(),denied_requests=None):
     now = now or datetime.now(ZONE)
     cache = Path(cache)
     cache.mkdir(parents=True, exist_ok=True)
@@ -130,7 +130,9 @@ def once(settings, cache, now=None,excluded_funding=(),history_budget=None,attem
         if started.ErrorCode or not sdk.isconnected():
             raise RuntimeError(f'Wind 连接失败（{started.ErrorCode}），请登录官方 Wind 后重新启动。')
     # Vendor errors are handled by CachedWind; do not probe the desktop/session per request.
-    api = CachedWind(sdk, cache / 'raw', lambda: None, settings['request_interval_seconds'],batch_quotes=True)
+    api = CachedWind(sdk, cache / 'raw', lambda: None, settings['request_interval_seconds'],
+                     batch_quotes=True, option_book_workers=settings.get('option_book_workers', 2),
+                     denied_requests=denied_requests)
     with tempfile.TemporaryDirectory(prefix='staging-', dir=cache) as temporary:
         stage = Path(temporary) / 'data'
         with measure('stage_copy'):
@@ -190,7 +192,8 @@ def once(settings, cache, now=None,excluded_funding=(),history_budget=None,attem
             results.append(measured_collect(module+'_fields:'+day,api,repair_fields,day,stage,module))
             checked_fields.append((module+'_fields',day))
         if results and all(r.get('mode')=='field_repair' and not r['updated_fields'] for r in results):
-            return finish(cache,'up_to_date',plan=work,results=results,attempted_fields=checked_fields)
+            return finish(cache,'up_to_date',plan=work,results=results,attempted_fields=checked_fields,
+                          wind_stop_reason=api.session_error)
         with measure('validation_and_report'):
             unavailable=update_unavailable(stage,results)
             errors = [] if work.get('intraday') else validate_snapshot(read_json(stage / 'latest.json'))
@@ -205,11 +208,11 @@ def once(settings, cache, now=None,excluded_funding=(),history_budget=None,attem
                 validate_join(stage, read_json(stage/'latest.json'))
         print('校验通过，提交并推送数据...', flush=True)
         with measure('git_publish'):
-            publisher.prepare(stage, base)
+            publisher.prepare(stage, base, take_ownership=True)
             publisher.recover()
     # Never stop/logout/cancel the shared Wind session.
     return finish(cache, 'published', plan=work, results=results,deferred_funding_dates=sorted(deferred),
-                  unavailable=unavailable,attempted_fields=checked_fields)
+                  unavailable=unavailable,attempted_fields=checked_fields,wind_stop_reason=api.session_error)
 
 
 def main(argv=None):
@@ -226,6 +229,7 @@ def main(argv=None):
     started_at = datetime.now(ZONE)
     deferred_funding=set()
     attempted=set()
+    denied_requests={}
     if not args.plan:
         TRACE=dict(started_at=started_at.isoformat(),clock=time.monotonic(),events=[],outcome='running',
             path=cache/'run-timings'/(started_at.strftime('%Y%m%d-%H%M%S-%f')+'.json'),
@@ -239,7 +243,8 @@ def main(argv=None):
             return 0
         history_budget = settings['max_history_days_per_run']
         while True:
-            result = once(settings, cache, now=started_at,excluded_funding=deferred_funding,history_budget=history_budget,attempted=attempted)
+            result = once(settings, cache, now=started_at,excluded_funding=deferred_funding,history_budget=history_budget,
+                          attempted=attempted,denied_requests=denied_requests)
             # Daily catch-up can have multiple batches. History allowance belongs
             # to this entire user launch, not each batch; never loop over its backlog.
             history_budget = 0
@@ -247,7 +252,8 @@ def main(argv=None):
             deferred_funding.update(result.get('deferred_funding_dates',[]))
             attempted.update(map(tuple,result.get('unavailable',[])))
             attempted.update(map(tuple,result.get('attempted_fields',[])))
-            if not any(result['plan'].get(key) for key in ('remaining_dates','remaining_index_dates','remaining_treasury_dates','remaining_funding_dates','remaining_commodity_detail_dates')):
+            remaining = any(result['plan'].get(key) for key in ('remaining_dates','remaining_index_dates','remaining_treasury_dates','remaining_funding_dates','remaining_commodity_detail_dates'))
+            if result.get('wind_stop_reason') or not remaining:
                 if TRACE is not None:
                     TRACE.update(outcome=result['phase'],deferred_funding_dates=sorted(deferred_funding))
                     save_timing()

@@ -1,4 +1,5 @@
 from pathlib import Path
+import shutil
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -61,17 +62,64 @@ class DailyGitTests(unittest.TestCase):
 
     def test_interrupted_cleanup_recovers_without_clone(self):
         self.publisher.prepare(self.stage,self.base)
-        from china_commodities.wind_daily_git import remove_checkout
-        def interrupted(path):
-            remove_checkout(path)
+        remove = self.publisher.remove_outbox
+        def interrupted(info):
+            remove(info)
             raise RuntimeError('interrupted cleanup')
-        with patch('china_commodities.wind_daily_git.remove_checkout',side_effect=interrupted):
+        with patch.object(self.publisher,'remove_outbox',side_effect=interrupted):
             with self.assertRaisesRegex(RuntimeError,'interrupted cleanup'):
                 self.publisher.recover()
         self.assertFalse(self.publisher.outbox.exists())
         self.assertTrue(self.publisher.recover())
         self.assertFalse(self.publisher.journal.exists())
         self.assertEqual((self.root/'data/value.txt').read_text(),'new')
+
+    def test_new_publisher_recovers_prepared_legacy_clone(self):
+        from china_commodities.wind_daily_git import digest
+        from china_commodities.storage import write_json_atomic
+        box = self.publisher.outbox
+        box.parent.mkdir()
+        git(self.root,'clone','--shared',str(self.root),str(box))
+        git(box,'remote','set-url','origin',str(self.remote))
+        git(box,'config','user.name','Test')
+        git(box,'config','user.email','test@example.invalid')
+        (box/'data/value.txt').write_text('new')
+        write_json_atomic(self.publisher.journal, dict(root=str(self.root.resolve()),base=self.base,
+                          phase='prepared',data_digest=digest(box/'data')))
+        self.assertTrue(self.publisher.recover())
+        self.assertEqual(git(self.remote,'rev-parse','main'),git(self.root,'rev-parse','HEAD'))
+        self.assertEqual((self.root/'data/value.txt').read_text(),'new')
+
+    def test_linked_checkout_preserves_main_index_and_rejects_tampering(self):
+        private = self.publisher.cache/'staging-test'/'data'
+        shutil.copytree(self.stage, private)
+        self.publisher.prepare(private,self.base,take_ownership=True)
+        self.assertFalse(private.exists())
+        self.assertEqual(git(self.root,'diff','--cached','--name-only'),'')
+        (self.publisher.outbox/'data/value.txt').write_text('unvalidated')
+        with self.assertRaisesRegex(RuntimeError,'changed'):
+            self.publisher.recover()
+        git(self.publisher.outbox, 'add', '--', 'data')
+        with self.assertRaisesRegex(RuntimeError,'changed'):
+            self.publisher.recover()
+        self.assertEqual(git(self.remote,'rev-parse','main'),self.base)
+
+    def test_transferred_stage_recovers_if_local_fast_forward_was_interrupted(self):
+        stage = self.publisher.cache/'staging-test'/'data'
+        shutil.copytree(self.stage, stage)
+        self.publisher.prepare(stage,self.base,take_ownership=True)
+        def interrupted(root,*args):
+            if args[0]=='merge' and root==self.publisher.root:
+                raise RuntimeError('local update interrupted')
+            return git(root,*args)
+        with patch('china_commodities.wind_daily_git.git',side_effect=interrupted):
+            with self.assertRaisesRegex(RuntimeError,'interrupted'):
+                self.publisher.recover()
+        target=git(self.remote,'rev-parse','main')
+        self.assertNotEqual(target,self.base)
+        self.assertTrue(self.publisher.recover())
+        self.assertEqual(git(self.root,'rev-parse','HEAD'),target)
+        self.assertFalse(self.publisher.outbox.exists())
 
     def test_dirty_local_code_is_not_auto_committed(self):
         (self.root/'source.py').write_text('user edit')

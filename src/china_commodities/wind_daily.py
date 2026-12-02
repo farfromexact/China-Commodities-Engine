@@ -16,7 +16,7 @@ from .night_session import _night_window
 
 ZONE=ZoneInfo('Asia/Shanghai')
 DEFAULTS=dict(start_date=None,max_days_per_run=5,request_interval_seconds=0.,
-              max_history_days_per_run=2,
+              max_history_days_per_run=2,option_book_workers=2,
               branch='main',sdk_dir=None,allowed_empty_products=['CZCE:LR'],
               desk_host='127.0.0.1',desk_port=8765,index_options_scope='report_v1')
 
@@ -33,6 +33,8 @@ def config(path):
     if isinstance(history_count,bool) or not isinstance(history_count,int) or not 0<=history_count<=10:
         raise ValueError('invalid configuration: max_history_days_per_run (0..10)')
     RequestPacer(result['request_interval_seconds'])
+    if type(result['option_book_workers']) is not int or result['option_book_workers'] not in (1, 2):
+        raise ValueError('invalid configuration: option_book_workers (1 or 2)')
     from .index_selection import SCOPES
     if result['index_options_scope'] not in SCOPES:
         raise ValueError('invalid configuration: index_options_scope')
@@ -199,11 +201,11 @@ def plan(root, settings, now=None, anchor=None, known_completed=(),excluded_fund
     index_missing=[]
     detail_missing=[]
     verified=[]
+    latest=read_json(root/'latest.json',default={}).get('trade_date','')
     while cursor<=closed:
         if is_trading_day(cursor):
             day=str(cursor)
             receipt=read_json(root/f'wind_daily/completed/{day}.json',default={})
-            latest=read_json(root/'latest.json',default={}).get('trade_date','')
             retained=all(p.exists() for p in (root/f'snapshots/{day}.json',root/f'options/snapshots/{day}.json.gz',root/f'night_session/{day}.json'))
             archived=(day<latest and not retained and (day in known_completed or
                       (receipt.get('trade_date')==day and receipt.get('provider')=='wind' and receipt.get('layers')==['futures','options','night'])))

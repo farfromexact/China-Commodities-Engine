@@ -8,6 +8,7 @@ from pathlib import Path
 import time
 import shutil
 import tempfile
+from threading import Lock
 from zoneinfo import ZoneInfo
 
 import pandas as pd
@@ -30,10 +31,14 @@ WIND_NO_DATA_AVAILABLE = -40520007
 
 
 class CachedWind:
-    def __init__(self, client, root, guard, interval=1., *, batch_quotes=False):
+    def __init__(self, client, root, guard, interval=1., *, batch_quotes=False, option_book_workers=1,
+                 denied_requests=None):
         self.client, self.root, self.guard, self.interval = client, Path(root), guard, interval
         self.batch_quotes = batch_quotes
+        self.option_book_workers = option_book_workers if interval == 0 else 1
+        self._state_lock = Lock()
         self.session_error = None
+        self._denied_requests = denied_requests if denied_requests is not None else {}
         self.last_request = 0.
         self.metrics = dict(cache_hits=0,sdk_requests=0,sdk_seconds=0.,sdk_exceptions=0,vendor_errors=0)
 
@@ -48,22 +53,42 @@ class CachedWind:
         self.guard()
         path=self.path(method,args)
         if path.exists():
-            self.metrics['cache_hits']+=1
+            with self._state_lock:
+                self.metrics['cache_hits']+=1
             return read_json(path)
-        if self.session_error:
-            raise WindUnavailable(self.session_error)
-        time.sleep(max(0.,self.interval-(time.monotonic()-self.last_request)))
+        # Authority can be specific to a table or field set. Other data classes
+        # remain eligible unless Wind explicitly reports a quota or session error.
+        request_class = (method, args[0] if method == 'wset' else args[1] if len(args) > 1 else '')
+        if self.interval:
+            if self.session_error or request_class in self._denied_requests:
+                raise WindUnavailable(self.session_error or self._denied_requests[request_class])
+            time.sleep(max(0.,self.interval-(time.monotonic()-self.last_request)))
         self.guard()
         started=time.monotonic()
-        self.metrics['sdk_requests']+=1
+        with self._state_lock:
+            if self.session_error or request_class in self._denied_requests:
+                raise WindUnavailable(self.session_error or self._denied_requests[request_class])
+            self.metrics['sdk_requests']+=1
         try:
             r=getattr(self.client,method)(*args)
+            if r.ErrorCode:
+                message = str(r.Data).casefold()
+                with self._state_lock:
+                    if r.ErrorCode in (-40520000,-40521000,-40521001):
+                        self.session_error=f'Wind session/transport error {r.ErrorCode}'
+                    elif r.ErrorCode == -40522017 or any(s in message for s in (
+                            'quota exceeded', 'exceeded quota', 'quota exhausted', '额度用尽', '超过限额', '额度已耗尽', '超出提取上限')):
+                        self.session_error=f'Wind quota exceeded ({r.ErrorCode})'
+                    elif 'authority error' in message or '403.200' in message:
+                        self._denied_requests[request_class]=f'Wind {method} error {r.ErrorCode}: authority denied'
         except Exception:
-            self.metrics['sdk_exceptions']+=1
+            with self._state_lock:
+                self.metrics['sdk_exceptions']+=1
             raise
         finally:
-            self.metrics['sdk_seconds']+=time.monotonic()-started
-        self.last_request=time.monotonic()
+            with self._state_lock:
+                self.last_request=time.monotonic()
+                self.metrics['sdk_seconds']+=self.last_request-started
         raw=clean(dict(error=r.ErrorCode,codes=list(r.Codes),fields=list(r.Fields),times=list(r.Times),data=r.Data))
         no_history = raw['error']==WIND_NO_DATA_AVAILABLE or (
             method=='wst' and raw['error']==-40520010 and
@@ -75,9 +100,8 @@ class CachedWind:
             raw=dict(error=0,vendor_error_code=raw['error'],no_data_available=True,
                      codes=[args[0]],fields=fields,times=[],data=[[] for _ in fields])
         if raw['error']:
-            self.metrics['vendor_errors']+=1
-            if raw['error'] in (-40520000,-40521000,-40521001):
-                self.session_error=f'Wind session/transport error {raw["error"]}'
+            with self._state_lock:
+                self.metrics['vendor_errors']+=1
             if no_history:
                 raise WindUnavailable(f'Wind {method} has no observations for this request')
             raise WindUnavailable(f'Wind {method} error {raw["error"]}')

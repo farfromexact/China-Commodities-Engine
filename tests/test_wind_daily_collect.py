@@ -67,6 +67,43 @@ class FakeWind:
 
 
 class CollectionTests(unittest.TestCase):
+    def test_authority_error_skips_only_the_denied_table_across_batches(self):
+        from unittest.mock import Mock
+        from china_commodities.wind_availability import WindUnavailable
+        with TemporaryDirectory() as tmp:
+            sdk = Mock()
+            failure = SimpleNamespace(ErrorCode=-40520010,Codes=[],Fields=[],Times=[],Data=[['Authority Error']])
+            sdk.wset.side_effect=[failure,response(['NAME'],[['ok']])]
+            denied={}
+            first=CachedWind(sdk,Path(tmp),lambda:None,0,denied_requests=denied)
+            with self.assertRaises(WindUnavailable):
+                first.call('wset','futureoir','first')
+            second=CachedWind(sdk,Path(tmp),lambda:None,0,denied_requests=denied)
+            with self.assertRaisesRegex(WindUnavailable,'authority'):
+                second.call('wset','futureoir','second')
+            self.assertEqual(second.call('wset','futurecc','second')['data'],[['ok']])
+            self.assertEqual(sdk.wset.call_count,2)
+
+    def test_quota_disables_further_sdk_calls_and_keeps_existing_receipts(self):
+        from unittest.mock import Mock
+        from china_commodities.wind_availability import WindUnavailable
+        from china_commodities.storage import write_json_atomic
+        with TemporaryDirectory() as tmp:
+            sdk = Mock()
+            sdk.wst.return_value = SimpleNamespace(ErrorCode=-40520010,Codes=[],Fields=[],Times=[],
+                                                    Data=[['WSTService: quota exceeded']])
+            api = CachedWind(sdk, Path(tmp), lambda:None, 0, option_book_workers=2)
+            with self.assertRaises(WindUnavailable):
+                api.call('wst','A','bid1','start','end','')
+            with self.assertRaisesRegex(WindUnavailable,'quota'):
+                api.call('wst','B','bid1','start','end','')
+            cached = ('C','bid1','start','end','')
+            write_json_atomic(api.path('wst',cached),{'cached':True})
+            self.assertEqual(api.call('wst',*cached),{'cached':True})
+            self.assertEqual(api.metrics['sdk_requests'],1)
+            self.assertEqual(api.metrics['cache_hits'],1)
+            self.assertEqual(CachedWind(sdk,Path(tmp),lambda:None,.1,option_book_workers=2).option_book_workers,1)
+
     def test_published_night_reused_without_local_raw_cache(self):
         with TemporaryDirectory() as tmp:
             root=Path(tmp); data=root/'data'; day='2026-11-11'

@@ -57,16 +57,18 @@ def fragments(value, path=()):
 
 def product_keys(value):
     found = set()
-    if isinstance(value, dict):
-        if value.get('product_key'):
-            found.add(str(value['product_key']))
-        elif value.get('exchange') and value.get('product'):
-            found.add(f"{value['exchange']}:{value['product']}")
-        for child in value.values():
-            found.update(product_keys(child))
-    elif isinstance(value, list):
-        for child in value:
-            found.update(product_keys(child))
+    def visit(node):
+        if isinstance(node, dict):
+            if node.get('product_key'):
+                found.add(str(node['product_key']))
+            elif node.get('exchange') and node.get('product'):
+                found.add(f"{node['exchange']}:{node['product']}")
+            for child in node.values():
+                visit(child)
+        elif isinstance(node, list):
+            for child in node:
+                visit(child)
+    visit(value)
     return sorted(found)
 
 
@@ -136,10 +138,17 @@ def export_chat_data(data_dir='data'):
         raw = source.read_bytes()
         payload = json.loads(gzip.decompress(raw) if source.suffix == '.gz' else raw)
         pages, current = [], []
+        empty_page_size = len(encode({'fragments': []}))
+        page_size = empty_page_size
         for item in fragments(payload):
-            if current and len(encode({'fragments': current + [item]})) > MAX_BYTES:
+            # Compact JSON adds the encoded item (without its newline) and one
+            # comma between items. Count UTF-8 bytes, including for non-ASCII.
+            item_size = len(encode(item)) - 1
+            if current and page_size + 1 + item_size > MAX_BYTES:
                 pages.append({'fragments': current})
                 current = []
+                page_size = empty_page_size
+            page_size += item_size + bool(current)
             current.append(item)
         if current:
             pages.append({'fragments': current})
