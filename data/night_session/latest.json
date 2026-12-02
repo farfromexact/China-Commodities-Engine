@@ -4,7 +4,7 @@
   "night_session_date": "2026-12-01",
   "session_start_date": "2026-12-01",
   "session_end_date": "2026-12-02",
-  "generated_at": "2026-12-02T08:25:41.546433+08:00",
+  "generated_at": "2026-12-02T08:27:03.582692+08:00",
   "frequency": "night_session_snapshot",
   "reference_eod_trade_date": "2026-12-01",
   "source": {
@@ -21,16 +21,13 @@
     "cache_hit_count": 0,
     "night_session_contract_count": 515,
     "outside_night_window_count": 0,
-    "no_night_trade_count": 290,
+    "no_night_trade_count": 291,
     "missing_timestamp_count": 0,
     "missing_price_count": 0,
     "missing_quote_count": 0,
-    "query_error_count": 1,
-    "unresolved_contract_count": 1,
-    "night_session_coverage_pct": 63.8958,
-    "partial_contracts": [
-      "WR2707.SHF"
-    ]
+    "query_error_count": 0,
+    "unresolved_contract_count": 0,
+    "night_session_coverage_pct": 63.8958
   },
   "records": [
     {
@@ -42375,9 +42372,9 @@
       "night_return_pct": null,
       "return_vs_close_pct": null,
       "return_vs_settlement_pct": null,
-      "record_state": "query_error",
-      "quality_state": "unavailable",
-      "missing_reason": "previous WSI request stalled after Lost Query EngineId; no completed response",
+      "record_state": "no_night_trade",
+      "quality_state": "not_applicable",
+      "missing_reason": "Wind historical query returned no positive-volume night bar",
       "cache_hit": false,
       "bar_count": 0,
       "traded_bar_count": 0,
