@@ -21763,7 +21763,7 @@
         "next_liquid_contract": "AD2701",
         "current": 3.623540856031129,
         "observations": 14,
-        "zscore": 0.80442265382261,
+        "zscore": 0.8044226538226101,
         "zscore_observations": 14,
         "pair_roll_flag": true
       },
@@ -21783,7 +21783,7 @@
         "curve_pressure": {
           "score": 0,
           "raw_value": 3.623540856031129,
-          "standardized_value": 0.80442265382261,
+          "standardized_value": 0.8044226538226101,
           "rule": "raw_value is near-minus-deferred curve percent; positive means backwardation; standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
         },
         "activity": {
@@ -24000,7 +24000,7 @@
       "oi_level_zscore_observations": 20,
       "delta_OI_1D": 2430.0,
       "delta_OI_pct_1D": 1.4030347121180629,
-      "oi_change_zscore": -0.3346787828782751,
+      "oi_change_zscore": -0.3346787828782752,
       "oi_change_zscore_observations": 19,
       "volume_oi": 0.8623780078120552,
       "attribution_clue": "price_down_oi_up",
@@ -24023,7 +24023,7 @@
         "oi_impulse": {
           "score": 0,
           "raw_value": 1.4030347121180629,
-          "standardized_value": -0.3346787828782751,
+          "standardized_value": -0.3346787828782752,
           "rule": "raw_value is current 1D OI change percent; standardized_value is OI-change z-score; standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
         },
         "curve_pressure": {
