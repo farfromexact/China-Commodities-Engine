@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "trade_date": "2026-12-08",
-  "date": "2026-12-08",
+  "trade_date": "2026-12-09",
+  "date": "2026-12-09",
   "source_provider": "wind",
   "data_fresh": true,
   "option_price_basis": "wind_settlement_fallback_close",
@@ -13,36 +13,36 @@
         {
           "symbol": "HO2612",
           "expiry": "2026-12-18",
-          "forward": 2807.8032061382023,
-          "t_years": 0.0273972602739726,
+          "forward": 2808.6401745523704,
+          "t_years": 0.024657534246575342,
           "metrics": {
-            "atm_iv": 0.13348528889593247,
-            "call25_iv": 0.13275534285515567,
+            "atm_iv": 0.12891379283555499,
+            "call25_iv": 0.1298115212612052,
             "put25_iv": null,
-            "call10_iv": 0.14729235052246692,
-            "put10_iv": 0.16251924805463197,
+            "call10_iv": 0.1457313401125981,
+            "put10_iv": null,
             "rr25": null,
             "bf25": null,
             "gamma_peaks": [
               {
                 "strike": 2800.0,
-                "abs_gamma_1pct": 317638545.67624164
+                "abs_gamma_1pct": 348593236.04575247
               },
               {
                 "strike": 2850.0,
-                "abs_gamma_1pct": 264606519.85723206
+                "abs_gamma_1pct": 288015729.7801565
               },
               {
                 "strike": 2750.0,
-                "abs_gamma_1pct": 129267146.1869399
+                "abs_gamma_1pct": 133233881.55411425
               },
               {
                 "strike": 2900.0,
-                "abs_gamma_1pct": 104770676.54812938
+                "abs_gamma_1pct": 103600632.36030859
               },
               {
                 "strike": 2700.0,
-                "abs_gamma_1pct": 45443379.29056502
+                "abs_gamma_1pct": 44095154.38833164
               }
             ],
             "greek_contract_count": 14,
@@ -53,10 +53,10 @@
               {
                 "side": "C",
                 "target_delta": 0.5,
-                "observed_delta": 0.5542586359856748,
+                "observed_delta": 0.5643120433208071,
                 "strike": 2800.0,
-                "delta_distance": 0.05425863598567482,
-                "observed_iv": 0.13348528889593247,
+                "delta_distance": 0.06431204332080709,
+                "observed_iv": 0.12880727283738738,
                 "delta_tolerance": 0.15,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -64,10 +64,10 @@
               {
                 "side": "P",
                 "target_delta": -0.5,
-                "observed_delta": -0.4453304895422596,
+                "observed_delta": -0.4354105733772841,
                 "strike": 2800.0,
-                "delta_distance": 0.05466951045774038,
-                "observed_iv": 0.13348528889593247,
+                "delta_distance": 0.06458942662271588,
+                "observed_iv": 0.12902031283372262,
                 "delta_tolerance": 0.15,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -75,10 +75,10 @@
               {
                 "side": "C",
                 "target_delta": 0.25,
-                "observed_delta": 0.2520117637550622,
+                "observed_delta": 0.23970438112304188,
                 "strike": 2850.0,
-                "delta_distance": 0.002011763755062179,
-                "observed_iv": 0.13275534285515567,
+                "delta_distance": 0.010295618876958124,
+                "observed_iv": 0.1298115212612052,
                 "delta_tolerance": 0.05,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -86,10 +86,10 @@
               {
                 "side": "P",
                 "target_delta": -0.25,
-                "observed_delta": -0.18825586978543044,
+                "observed_delta": -0.17619846789745322,
                 "strike": 2750.0,
-                "delta_distance": 0.061744130214569565,
-                "observed_iv": 0.14409866211663977,
+                "delta_distance": 0.07380153210254678,
+                "observed_iv": 0.1463377974612915,
                 "delta_tolerance": 0.05,
                 "target_ready": false,
                 "quality_state": "delta_too_far"
@@ -97,10 +97,10 @@
               {
                 "side": "C",
                 "target_delta": 0.1,
-                "observed_delta": 0.09455122786545386,
+                "observed_delta": 0.0826326530660185,
                 "strike": 2900.0,
-                "delta_distance": 0.005448772134546143,
-                "observed_iv": 0.14729235052246692,
+                "delta_distance": 0.01736734693398151,
+                "observed_iv": 0.1457313401125981,
                 "delta_tolerance": 0.03,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -108,27 +108,27 @@
               {
                 "side": "P",
                 "target_delta": -0.1,
-                "observed_delta": -0.07090848396118264,
+                "observed_delta": -0.06666293103169851,
                 "strike": 2700.0,
-                "delta_distance": 0.029091516038817364,
-                "observed_iv": 0.16251924805463197,
+                "delta_distance": 0.03333706896830149,
+                "observed_iv": 0.16886989351128975,
                 "delta_tolerance": 0.03,
-                "target_ready": true,
-                "quality_state": "qualified_nearest"
+                "target_ready": false,
+                "quality_state": "delta_too_far"
               }
             ],
             "approximate_metrics": {
-              "atm_iv": 0.13348528889593247,
-              "call25_iv": 0.13275534285515567,
-              "put25_iv": 0.14409866211663977,
-              "call10_iv": 0.14729235052246692,
-              "put10_iv": 0.16251924805463197,
-              "rr25": -0.011343319261484103,
-              "bf25": 0.0049417135899652576
+              "atm_iv": 0.12891379283555499,
+              "call25_iv": 0.1298115212612052,
+              "put25_iv": 0.1463377974612915,
+              "call10_iv": 0.1457313401125981,
+              "put10_iv": 0.16886989351128975,
+              "rr25": -0.016526276200086287,
+              "bf25": 0.009160866525693367
             },
             "atm_ready": true,
             "skew_ready": false,
-            "wings10_ready": true,
+            "wings10_ready": false,
             "analytics_version": "delta_quality_v2",
             "pcr_scope": "selected_strikes_only",
             "gamma_scope": "selected_strikes_valid_greeks_only",
@@ -148,50 +148,50 @@
               "HO2612-P-2900.CFE",
               "HO2612-P-2950.CFE"
             ],
-            "call_oi": 18505.0,
-            "call_volume": 10597.0,
-            "call_oi_change": 123.0,
-            "put_oi": 10347.0,
-            "put_volume": 6055.0,
-            "put_oi_change": 153.0,
-            "pcr_oi": 0.5591461767089976,
-            "pcr_volume": 0.5713881287156742
+            "call_oi": 18711.0,
+            "call_volume": 10395.0,
+            "call_oi_change": 206.0,
+            "put_oi": 10626.0,
+            "put_volume": 5347.0,
+            "put_oi_change": 279.0,
+            "pcr_oi": 0.5679012345679012,
+            "pcr_volume": 0.5143819143819144
           },
           "analytics_state": "ok"
         },
         {
           "symbol": "HO2701",
           "expiry": "2027-01-15",
-          "forward": 2788.2255843958646,
-          "t_years": 0.10410958904109589,
+          "forward": 2785.073442200482,
+          "t_years": 0.10136986301369863,
           "metrics": {
-            "atm_iv": 0.13527382136527544,
+            "atm_iv": 0.13677169044551996,
             "call25_iv": null,
-            "put25_iv": 0.1431685108661922,
-            "call10_iv": 0.15660528453188316,
+            "put25_iv": 0.13796088319752248,
+            "call10_iv": 0.1557320440642817,
             "put10_iv": null,
             "rr25": null,
             "bf25": null,
             "gamma_peaks": [
               {
                 "strike": 2800.0,
-                "abs_gamma_1pct": 36198960.321336016
+                "abs_gamma_1pct": 37787420.95826317
               },
               {
                 "strike": 2750.0,
-                "abs_gamma_1pct": 25113358.864350043
+                "abs_gamma_1pct": 28750548.48091246
               },
               {
                 "strike": 2850.0,
-                "abs_gamma_1pct": 24910705.299549304
+                "abs_gamma_1pct": 25885734.437783778
               },
               {
                 "strike": 2900.0,
-                "abs_gamma_1pct": 14884126.073948903
+                "abs_gamma_1pct": 14662759.838189496
               },
               {
                 "strike": 2700.0,
-                "abs_gamma_1pct": 14058926.426951492
+                "abs_gamma_1pct": 14604658.715183929
               }
             ],
             "greek_contract_count": 14,
@@ -202,10 +202,10 @@
               {
                 "side": "C",
                 "target_delta": 0.5,
-                "observed_delta": 0.46796448502217797,
+                "observed_delta": 0.4589100786983041,
                 "strike": 2800.0,
-                "delta_distance": 0.03203551497782203,
-                "observed_iv": 0.13101472110192847,
+                "delta_distance": 0.04108992130169592,
+                "observed_iv": 0.13635036951025384,
                 "delta_tolerance": 0.15,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -213,10 +213,10 @@
               {
                 "side": "P",
                 "target_delta": -0.5,
-                "observed_delta": -0.5275120083249202,
+                "observed_delta": -0.5392176589761496,
                 "strike": 2800.0,
-                "delta_distance": 0.02751200832492018,
-                "observed_iv": 0.13953292162862238,
+                "delta_distance": 0.039217658976149594,
+                "observed_iv": 0.13719301138078607,
                 "delta_tolerance": 0.15,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -224,10 +224,10 @@
               {
                 "side": "C",
                 "target_delta": 0.25,
-                "observed_delta": 0.19804717654986093,
-                "strike": 2900.0,
-                "delta_distance": 0.051952823450139074,
-                "observed_iv": 0.1400040974154898,
+                "observed_delta": 0.3048170399377706,
+                "strike": 2850.0,
+                "delta_distance": 0.054817039937770595,
+                "observed_iv": 0.13631565912484,
                 "delta_tolerance": 0.05,
                 "target_ready": false,
                 "quality_state": "delta_too_far"
@@ -235,10 +235,10 @@
               {
                 "side": "P",
                 "target_delta": -0.25,
-                "observed_delta": -0.23565838903985678,
+                "observed_delta": -0.23288365346641446,
                 "strike": 2700.0,
-                "delta_distance": 0.01434161096014322,
-                "observed_iv": 0.1431685108661922,
+                "delta_distance": 0.01711634653358554,
+                "observed_iv": 0.13796088319752248,
                 "delta_tolerance": 0.05,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -246,10 +246,10 @@
               {
                 "side": "C",
                 "target_delta": 0.1,
-                "observed_delta": 0.07717397094560323,
+                "observed_delta": 0.07007029632802675,
                 "strike": 3000.0,
-                "delta_distance": 0.022826029054396776,
-                "observed_iv": 0.15660528453188316,
+                "delta_distance": 0.029929703671973257,
+                "observed_iv": 0.1557320440642817,
                 "delta_tolerance": 0.03,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -257,23 +257,23 @@
               {
                 "side": "P",
                 "target_delta": -0.1,
-                "observed_delta": -0.13692976864716375,
+                "observed_delta": -0.13388667701963286,
                 "strike": 2650.0,
-                "delta_distance": 0.03692976864716374,
-                "observed_iv": 0.14734674789901753,
+                "delta_distance": 0.033886677019632855,
+                "observed_iv": 0.14400083135635544,
                 "delta_tolerance": 0.03,
                 "target_ready": false,
                 "quality_state": "delta_too_far"
               }
             ],
             "approximate_metrics": {
-              "atm_iv": 0.13527382136527544,
-              "call25_iv": 0.1400040974154898,
-              "put25_iv": 0.1431685108661922,
-              "call10_iv": 0.15660528453188316,
-              "put10_iv": 0.14734674789901753,
-              "rr25": -0.003164413450702397,
-              "bf25": 0.006312482775565564
+              "atm_iv": 0.13677169044551996,
+              "call25_iv": 0.13631565912484,
+              "put25_iv": 0.13796088319752248,
+              "call10_iv": 0.1557320440642817,
+              "put10_iv": 0.14400083135635544,
+              "rr25": -0.0016452240726824718,
+              "bf25": 0.00036658071566128547
             },
             "atm_ready": true,
             "skew_ready": false,
@@ -297,14 +297,14 @@
               "HO2701-P-2900.CFE",
               "HO2701-P-3000.CFE"
             ],
-            "call_oi": 3877.0,
-            "call_volume": 862.0,
-            "call_oi_change": 267.0,
-            "put_oi": 2840.0,
-            "put_volume": 463.0,
-            "put_oi_change": 197.0,
-            "pcr_oi": 0.7325251483105494,
-            "pcr_volume": 0.537122969837587
+            "call_oi": 3947.0,
+            "call_volume": 816.0,
+            "call_oi_change": 70.0,
+            "put_oi": 3017.0,
+            "put_volume": 698.0,
+            "put_oi_change": 177.0,
+            "pcr_oi": 0.7643780086141373,
+            "pcr_volume": 0.8553921568627451
           },
           "analytics_state": "ok"
         }
@@ -315,36 +315,36 @@
         {
           "symbol": "IO2612",
           "expiry": "2026-12-18",
-          "forward": 3997.1577447426653,
-          "t_years": 0.0273972602739726,
+          "forward": 3975.8280408017463,
+          "t_years": 0.024657534246575342,
           "metrics": {
-            "atm_iv": 0.18295879890390487,
-            "call25_iv": 0.19264178338695553,
-            "put25_iv": 0.19214970057662253,
-            "call10_iv": 0.21253148964721685,
-            "put10_iv": 0.2004456631342431,
-            "rr25": 0.0004920828103329999,
-            "bf25": 0.009436943077884175,
+            "atm_iv": 0.17721483896992568,
+            "call25_iv": null,
+            "put25_iv": 0.18302931165023287,
+            "call10_iv": 0.2072895637032902,
+            "put10_iv": null,
+            "rr25": null,
+            "bf25": null,
             "gamma_peaks": [
               {
-                "strike": 4100.0,
-                "abs_gamma_1pct": 703774707.8351555
-              },
-              {
                 "strike": 4000.0,
-                "abs_gamma_1pct": 693442272.6997807
+                "abs_gamma_1pct": 761058612.1448544
               },
               {
-                "strike": 4050.0,
-                "abs_gamma_1pct": 421641686.50243074
+                "strike": 4100.0,
+                "abs_gamma_1pct": 594443041.2588766
               },
               {
                 "strike": 3950.0,
-                "abs_gamma_1pct": 312647537.46449137
+                "abs_gamma_1pct": 370922772.19227743
+              },
+              {
+                "strike": 3900.0,
+                "abs_gamma_1pct": 315058844.2875508
               },
               {
                 "strike": 4200.0,
-                "abs_gamma_1pct": 299991196.5762558
+                "abs_gamma_1pct": 245758167.12154773
               }
             ],
             "greek_contract_count": 14,
@@ -355,10 +355,10 @@
               {
                 "side": "C",
                 "target_delta": 0.5,
-                "observed_delta": 0.49651107349993623,
+                "observed_delta": 0.4185996391387655,
                 "strike": 4000.0,
-                "delta_distance": 0.0034889265000637715,
-                "observed_iv": 0.18341570101101795,
+                "delta_distance": 0.08140036086123448,
+                "observed_iv": 0.1763188404756119,
                 "delta_tolerance": 0.15,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -366,10 +366,10 @@
               {
                 "side": "P",
                 "target_delta": -0.5,
-                "observed_delta": -0.5031549580944176,
+                "observed_delta": -0.5801152891339455,
                 "strike": 4000.0,
-                "delta_distance": 0.0031549580944175704,
-                "observed_iv": 0.1825018967967918,
+                "delta_distance": 0.0801152891339455,
+                "observed_iv": 0.17811083746423945,
                 "delta_tolerance": 0.15,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -377,21 +377,21 @@
               {
                 "side": "C",
                 "target_delta": 0.25,
-                "observed_delta": 0.21738692742596752,
+                "observed_delta": 0.16283824920521753,
                 "strike": 4100.0,
-                "delta_distance": 0.03261307257403248,
-                "observed_iv": 0.19264178338695553,
+                "delta_distance": 0.08716175079478247,
+                "observed_iv": 0.19623911739327082,
                 "delta_tolerance": 0.05,
-                "target_ready": true,
-                "quality_state": "qualified_nearest"
+                "target_ready": false,
+                "quality_state": "delta_too_far"
               },
               {
                 "side": "P",
                 "target_delta": -0.25,
-                "observed_delta": -0.2147955339569571,
+                "observed_delta": -0.24677610741966954,
                 "strike": 3900.0,
-                "delta_distance": 0.03520446604304289,
-                "observed_iv": 0.19214970057662253,
+                "delta_distance": 0.0032238925803304563,
+                "observed_iv": 0.18302931165023287,
                 "delta_tolerance": 0.05,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -399,10 +399,10 @@
               {
                 "side": "C",
                 "target_delta": 0.1,
-                "observed_delta": 0.08229901625557043,
-                "strike": 4200.0,
-                "delta_distance": 0.017700983744429577,
-                "observed_iv": 0.21253148964721685,
+                "observed_delta": 0.09660470172074948,
+                "strike": 4150.0,
+                "delta_distance": 0.0033952982792505304,
+                "observed_iv": 0.2072895637032902,
                 "delta_tolerance": 0.03,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -410,27 +410,27 @@
               {
                 "side": "P",
                 "target_delta": -0.1,
-                "observed_delta": -0.12560419502807463,
+                "observed_delta": -0.1410417283238989,
                 "strike": 3850.0,
-                "delta_distance": 0.025604195028074622,
-                "observed_iv": 0.2004456631342431,
+                "delta_distance": 0.04104172832389891,
+                "observed_iv": 0.1931660806387016,
                 "delta_tolerance": 0.03,
-                "target_ready": true,
-                "quality_state": "qualified_nearest"
+                "target_ready": false,
+                "quality_state": "delta_too_far"
               }
             ],
             "approximate_metrics": {
-              "atm_iv": 0.18295879890390487,
-              "call25_iv": 0.19264178338695553,
-              "put25_iv": 0.19214970057662253,
-              "call10_iv": 0.21253148964721685,
-              "put10_iv": 0.2004456631342431,
-              "rr25": 0.0004920828103329999,
-              "bf25": 0.009436943077884175
+              "atm_iv": 0.17721483896992568,
+              "call25_iv": 0.19623911739327082,
+              "put25_iv": 0.18302931165023287,
+              "call10_iv": 0.2072895637032902,
+              "put10_iv": 0.1931660806387016,
+              "rr25": 0.013209805743037956,
+              "bf25": 0.01241937555182615
             },
             "atm_ready": true,
-            "skew_ready": true,
-            "wings10_ready": true,
+            "skew_ready": false,
+            "wings10_ready": false,
             "analytics_version": "delta_quality_v2",
             "pcr_scope": "selected_strikes_only",
             "gamma_scope": "selected_strikes_valid_greeks_only",
@@ -439,61 +439,61 @@
               "IO2612-C-3900.CFE",
               "IO2612-C-3950.CFE",
               "IO2612-C-4000.CFE",
-              "IO2612-C-4050.CFE",
               "IO2612-C-4100.CFE",
+              "IO2612-C-4150.CFE",
               "IO2612-C-4200.CFE",
               "IO2612-P-3850.CFE",
               "IO2612-P-3900.CFE",
               "IO2612-P-3950.CFE",
               "IO2612-P-4000.CFE",
-              "IO2612-P-4050.CFE",
               "IO2612-P-4100.CFE",
+              "IO2612-P-4150.CFE",
               "IO2612-P-4200.CFE"
             ],
-            "call_oi": 50701.0,
-            "call_volume": 37104.0,
+            "call_oi": 50492.0,
+            "call_volume": 27114.0,
             "call_oi_change": null,
-            "put_oi": 26320.0,
-            "put_volume": 19795.0,
+            "put_oi": 23358.0,
+            "put_volume": 19562.0,
             "put_oi_change": null,
-            "pcr_oi": 0.5191219108104377,
-            "pcr_volume": 0.5335004312203536
+            "pcr_oi": 0.46260793789115107,
+            "pcr_volume": 0.7214723021317401
           },
           "analytics_state": "ok"
         },
         {
           "symbol": "IO2701",
           "expiry": "2027-01-15",
-          "forward": 3972.4790343390673,
-          "t_years": 0.10410958904109589,
+          "forward": 3951.19405724246,
+          "t_years": 0.10136986301369863,
           "metrics": {
-            "atm_iv": 0.18225149214623593,
-            "call25_iv": null,
-            "put25_iv": 0.18877178961746163,
-            "call10_iv": 0.20837002223814677,
+            "atm_iv": 0.18144769922498077,
+            "call25_iv": 0.1878196498454251,
+            "put25_iv": null,
+            "call10_iv": 0.2104198523375304,
             "put10_iv": null,
             "rr25": null,
             "bf25": null,
             "gamma_peaks": [
               {
                 "strike": 4000.0,
-                "abs_gamma_1pct": 90364480.8189815
-              },
-              {
-                "strike": 4100.0,
-                "abs_gamma_1pct": 77014073.12553331
+                "abs_gamma_1pct": 111894292.58526346
               },
               {
                 "strike": 4200.0,
-                "abs_gamma_1pct": 60281305.909237884
+                "abs_gamma_1pct": 60918130.96420958
               },
               {
-                "strike": 4050.0,
-                "abs_gamma_1pct": 54825087.76770638
+                "strike": 3950.0,
+                "abs_gamma_1pct": 48198453.47405961
               },
               {
                 "strike": 3850.0,
-                "abs_gamma_1pct": 29281015.423107903
+                "abs_gamma_1pct": 34056192.42625613
+              },
+              {
+                "strike": 4150.0,
+                "abs_gamma_1pct": 33033178.785497963
               }
             ],
             "greek_contract_count": 14,
@@ -504,10 +504,10 @@
               {
                 "side": "C",
                 "target_delta": 0.5,
-                "observed_delta": 0.46379425153365045,
-                "strike": 4000.0,
-                "delta_distance": 0.03620574846634955,
-                "observed_iv": 0.18095180847023243,
+                "observed_delta": 0.5128385082212522,
+                "strike": 3950.0,
+                "delta_distance": 0.01283850822125221,
+                "observed_iv": 0.18165511752654936,
                 "delta_tolerance": 0.15,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -515,10 +515,10 @@
               {
                 "side": "P",
                 "target_delta": -0.5,
-                "observed_delta": -0.5338144937731176,
-                "strike": 4000.0,
-                "delta_distance": 0.033814493773117626,
-                "observed_iv": 0.1835511758222394,
+                "observed_delta": -0.4856636278637895,
+                "strike": 3950.0,
+                "delta_distance": 0.014336372136210473,
+                "observed_iv": 0.1812402809234122,
                 "delta_tolerance": 0.15,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -526,32 +526,32 @@
               {
                 "side": "C",
                 "target_delta": 0.25,
-                "observed_delta": 0.19384242608747398,
-                "strike": 4200.0,
-                "delta_distance": 0.056157573912526015,
-                "observed_iv": 0.1931025167215436,
-                "delta_tolerance": 0.05,
-                "target_ready": false,
-                "quality_state": "delta_too_far"
-              },
-              {
-                "side": "P",
-                "target_delta": -0.25,
-                "observed_delta": -0.29255124791546694,
-                "strike": 3850.0,
-                "delta_distance": 0.04255124791546694,
-                "observed_iv": 0.18877178961746163,
+                "observed_delta": 0.21413950774786442,
+                "strike": 4150.0,
+                "delta_distance": 0.035860492252135584,
+                "observed_iv": 0.1878196498454251,
                 "delta_tolerance": 0.05,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
               },
               {
+                "side": "P",
+                "target_delta": -0.25,
+                "observed_delta": -0.31851067366784425,
+                "strike": 3850.0,
+                "delta_distance": 0.06851067366784425,
+                "observed_iv": 0.18473782722827467,
+                "delta_tolerance": 0.05,
+                "target_ready": false,
+                "quality_state": "delta_too_far"
+              },
+              {
                 "side": "C",
                 "target_delta": 0.1,
-                "observed_delta": 0.0938227744733948,
+                "observed_delta": 0.08036398150419183,
                 "strike": 4350.0,
-                "delta_distance": 0.006177225526605212,
-                "observed_iv": 0.20837002223814677,
+                "delta_distance": 0.019636018495808177,
+                "observed_iv": 0.2104198523375304,
                 "delta_tolerance": 0.03,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -559,23 +559,23 @@
               {
                 "side": "P",
                 "target_delta": -0.1,
-                "observed_delta": -0.1303619071398924,
+                "observed_delta": -0.1376253606546395,
                 "strike": 3700.0,
-                "delta_distance": 0.030361907139892397,
-                "observed_iv": 0.20182546265455156,
+                "delta_distance": 0.037625360654639506,
+                "observed_iv": 0.19479573998596866,
                 "delta_tolerance": 0.03,
                 "target_ready": false,
                 "quality_state": "delta_too_far"
               }
             ],
             "approximate_metrics": {
-              "atm_iv": 0.18225149214623593,
-              "call25_iv": 0.1931025167215436,
-              "put25_iv": 0.18877178961746163,
-              "call10_iv": 0.20837002223814677,
-              "put10_iv": 0.20182546265455156,
-              "rr25": 0.004330727104081972,
-              "bf25": 0.008685661023266678
+              "atm_iv": 0.18144769922498077,
+              "call25_iv": 0.1878196498454251,
+              "put25_iv": 0.18473782722827467,
+              "call10_iv": 0.2104198523375304,
+              "put10_iv": 0.19479573998596866,
+              "rr25": 0.003081822617150426,
+              "bf25": 0.004831039311869123
             },
             "atm_ready": true,
             "skew_ready": false,
@@ -586,27 +586,27 @@
             "contract_codes": [
               "IO2701-C-3700.CFE",
               "IO2701-C-3850.CFE",
+              "IO2701-C-3950.CFE",
               "IO2701-C-4000.CFE",
-              "IO2701-C-4050.CFE",
-              "IO2701-C-4100.CFE",
+              "IO2701-C-4150.CFE",
               "IO2701-C-4200.CFE",
               "IO2701-C-4350.CFE",
               "IO2701-P-3700.CFE",
               "IO2701-P-3850.CFE",
+              "IO2701-P-3950.CFE",
               "IO2701-P-4000.CFE",
-              "IO2701-P-4050.CFE",
-              "IO2701-P-4100.CFE",
+              "IO2701-P-4150.CFE",
               "IO2701-P-4200.CFE",
               "IO2701-P-4350.CFE"
             ],
-            "call_oi": 10487.0,
-            "call_volume": 4742.0,
+            "call_oi": 9622.0,
+            "call_volume": 4589.0,
             "call_oi_change": null,
-            "put_oi": 4958.0,
-            "put_volume": 1293.0,
+            "put_oi": 5320.0,
+            "put_volume": 2104.0,
             "put_oi_change": null,
-            "pcr_oi": 0.4727758176790312,
-            "pcr_volume": 0.27266975959510753
+            "pcr_oi": 0.5528996050717107,
+            "pcr_volume": 0.45848768794944433
           },
           "analytics_state": "ok"
         }
@@ -617,36 +617,36 @@
         {
           "symbol": "MO2612",
           "expiry": "2026-12-18",
-          "forward": 6169.828690826478,
-          "t_years": 0.0273972602739726,
+          "forward": 6098.214442398998,
+          "t_years": 0.024657534246575342,
           "metrics": {
-            "atm_iv": 0.3567105388632217,
-            "call25_iv": 0.36610603576651823,
-            "put25_iv": 0.3916090653693448,
-            "call10_iv": 0.37784426366033463,
-            "put10_iv": 0.4183471821273188,
-            "rr25": -0.025503029602826577,
-            "bf25": 0.02214701170470984,
+            "atm_iv": 0.37864870385064975,
+            "call25_iv": 0.3904169983236212,
+            "put25_iv": 0.3978886532560772,
+            "call10_iv": 0.39904452445717753,
+            "put10_iv": null,
+            "rr25": -0.0074716549324559955,
+            "bf25": 0.015504121939199478,
             "gamma_peaks": [
               {
-                "strike": 6200.0,
-                "abs_gamma_1pct": 653290957.0682663
+                "strike": 6000.0,
+                "abs_gamma_1pct": 608008789.1090823
               },
               {
                 "strike": 6500.0,
-                "abs_gamma_1pct": 563509947.227446
-              },
-              {
-                "strike": 6000.0,
-                "abs_gamma_1pct": 562770905.6915983
+                "abs_gamma_1pct": 498249489.0413471
               },
               {
                 "strike": 6100.0,
-                "abs_gamma_1pct": 429460422.62504554
+                "abs_gamma_1pct": 438383271.1003014
+              },
+              {
+                "strike": 6400.0,
+                "abs_gamma_1pct": 392520512.9741382
               },
               {
                 "strike": 5900.0,
-                "abs_gamma_1pct": 235569325.2016973
+                "abs_gamma_1pct": 264550507.84652442
               }
             ],
             "greek_contract_count": 14,
@@ -657,10 +657,10 @@
               {
                 "side": "C",
                 "target_delta": 0.5,
-                "observed_delta": 0.47862317808625143,
-                "strike": 6200.0,
-                "delta_distance": 0.021376821913748567,
-                "observed_iv": 0.3566600216085716,
+                "observed_delta": 0.5097533587031587,
+                "strike": 6100.0,
+                "delta_distance": 0.009753358703158743,
+                "observed_iv": 0.37993863890955315,
                 "delta_tolerance": 0.15,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -668,10 +668,10 @@
               {
                 "side": "P",
                 "target_delta": -0.5,
-                "observed_delta": -0.5209532987775909,
-                "strike": 6200.0,
-                "delta_distance": 0.02095329877759089,
-                "observed_iv": 0.3567610561178718,
+                "observed_delta": -0.48997097417223207,
+                "strike": 6100.0,
+                "delta_distance": 0.010029025827767934,
+                "observed_iv": 0.3773587687917463,
                 "delta_tolerance": 0.15,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -679,10 +679,10 @@
               {
                 "side": "C",
                 "target_delta": 0.25,
-                "observed_delta": 0.20319316555833805,
-                "strike": 6500.0,
-                "delta_distance": 0.04680683444166195,
-                "observed_iv": 0.36610603576651823,
+                "observed_delta": 0.2243732496569407,
+                "strike": 6400.0,
+                "delta_distance": 0.025626750343059307,
+                "observed_iv": 0.3904169983236212,
                 "delta_tolerance": 0.05,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -690,10 +690,10 @@
               {
                 "side": "P",
                 "target_delta": -0.25,
-                "observed_delta": -0.23495693599445205,
+                "observed_delta": -0.28759473430814886,
                 "strike": 5900.0,
-                "delta_distance": 0.015043064005547946,
-                "observed_iv": 0.3916090653693448,
+                "delta_distance": 0.03759473430814886,
+                "observed_iv": 0.3978886532560772,
                 "delta_tolerance": 0.05,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -701,10 +701,10 @@
               {
                 "side": "C",
                 "target_delta": 0.1,
-                "observed_delta": 0.09903377202891882,
-                "strike": 6700.0,
-                "delta_distance": 0.0009662279710811877,
-                "observed_iv": 0.37784426366033463,
+                "observed_delta": 0.1091957941238532,
+                "strike": 6600.0,
+                "delta_distance": 0.009195794123853199,
+                "observed_iv": 0.39904452445717753,
                 "delta_tolerance": 0.03,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -712,27 +712,27 @@
               {
                 "side": "P",
                 "target_delta": -0.1,
-                "observed_delta": -0.11925900368371423,
+                "observed_delta": -0.1516253982040767,
                 "strike": 5700.0,
-                "delta_distance": 0.01925900368371422,
-                "observed_iv": 0.4183471821273188,
+                "delta_distance": 0.05162539820407669,
+                "observed_iv": 0.43207192183964094,
                 "delta_tolerance": 0.03,
-                "target_ready": true,
-                "quality_state": "qualified_nearest"
+                "target_ready": false,
+                "quality_state": "delta_too_far"
               }
             ],
             "approximate_metrics": {
-              "atm_iv": 0.3567105388632217,
-              "call25_iv": 0.36610603576651823,
-              "put25_iv": 0.3916090653693448,
-              "call10_iv": 0.37784426366033463,
-              "put10_iv": 0.4183471821273188,
-              "rr25": -0.025503029602826577,
-              "bf25": 0.02214701170470984
+              "atm_iv": 0.37864870385064975,
+              "call25_iv": 0.3904169983236212,
+              "put25_iv": 0.3978886532560772,
+              "call10_iv": 0.39904452445717753,
+              "put10_iv": 0.43207192183964094,
+              "rr25": -0.0074716549324559955,
+              "bf25": 0.015504121939199478
             },
             "atm_ready": true,
             "skew_ready": true,
-            "wings10_ready": true,
+            "wings10_ready": false,
             "analytics_version": "delta_quality_v2",
             "pcr_scope": "selected_strikes_only",
             "gamma_scope": "selected_strikes_valid_greeks_only",
@@ -741,61 +741,61 @@
               "MO2612-C-5900.CFE",
               "MO2612-C-6000.CFE",
               "MO2612-C-6100.CFE",
-              "MO2612-C-6200.CFE",
+              "MO2612-C-6400.CFE",
               "MO2612-C-6500.CFE",
-              "MO2612-C-6700.CFE",
+              "MO2612-C-6600.CFE",
               "MO2612-P-5700.CFE",
               "MO2612-P-5900.CFE",
               "MO2612-P-6000.CFE",
               "MO2612-P-6100.CFE",
-              "MO2612-P-6200.CFE",
+              "MO2612-P-6400.CFE",
               "MO2612-P-6500.CFE",
-              "MO2612-P-6700.CFE"
+              "MO2612-P-6600.CFE"
             ],
-            "call_oi": 49501.0,
-            "call_volume": 146018.0,
+            "call_oi": 54353.0,
+            "call_volume": 107316.0,
             "call_oi_change": null,
-            "put_oi": 35401.0,
-            "put_volume": 95465.0,
+            "put_oi": 33017.0,
+            "put_volume": 110347.0,
             "put_oi_change": null,
-            "pcr_oi": 0.71515726955011,
-            "pcr_volume": 0.6537892588584969
+            "pcr_oi": 0.6074549702868287,
+            "pcr_volume": 1.0282436915278244
           },
           "analytics_state": "ok"
         },
         {
           "symbol": "MO2701",
           "expiry": "2027-01-15",
-          "forward": 6118.985668223757,
-          "t_years": 0.10410958904109589,
+          "forward": 6041.792166957266,
+          "t_years": 0.10136986301369863,
           "metrics": {
-            "atm_iv": 0.3520414495297689,
-            "call25_iv": null,
-            "put25_iv": 0.37853153185266536,
-            "call10_iv": null,
-            "put10_iv": 0.4178968248882899,
-            "rr25": null,
-            "bf25": null,
+            "atm_iv": 0.3637931571510038,
+            "call25_iv": 0.34720628445971946,
+            "put25_iv": 0.382995243644733,
+            "call10_iv": 0.3548320697549886,
+            "put10_iv": null,
+            "rr25": -0.035788959185013514,
+            "bf25": 0.0013076069012224467,
             "gamma_peaks": [
               {
                 "strike": 6000.0,
-                "abs_gamma_1pct": 98971987.24363059
+                "abs_gamma_1pct": 107397162.6937429
               },
               {
                 "strike": 6500.0,
-                "abs_gamma_1pct": 98219725.56542009
+                "abs_gamma_1pct": 99727780.5037764
               },
               {
-                "strike": 6200.0,
-                "abs_gamma_1pct": 83849459.63733536
+                "strike": 6100.0,
+                "abs_gamma_1pct": 76696571.54221633
               },
               {
                 "strike": 5700.0,
-                "abs_gamma_1pct": 58067670.794239365
+                "abs_gamma_1pct": 58755084.906004176
               },
               {
-                "strike": 6800.0,
-                "abs_gamma_1pct": 31987441.042370036
+                "strike": 6600.0,
+                "abs_gamma_1pct": 51310522.78473361
               }
             ],
             "greek_contract_count": 14,
@@ -806,10 +806,10 @@
               {
                 "side": "C",
                 "target_delta": 0.5,
-                "observed_delta": 0.4759916916824663,
-                "strike": 6200.0,
-                "delta_distance": 0.0240083083175337,
-                "observed_iv": 0.3533712382019758,
+                "observed_delta": 0.4888024338941803,
+                "strike": 6100.0,
+                "delta_distance": 0.011197566105819678,
+                "observed_iv": 0.3603463399766348,
                 "delta_tolerance": 0.15,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -817,10 +817,10 @@
               {
                 "side": "P",
                 "target_delta": -0.5,
-                "observed_delta": -0.5229663373333282,
-                "strike": 6200.0,
-                "delta_distance": 0.0229663373333282,
-                "observed_iv": 0.35071166085756195,
+                "observed_delta": -0.5086164679256671,
+                "strike": 6100.0,
+                "delta_distance": 0.00861646792566706,
+                "observed_iv": 0.36723997432537286,
                 "delta_tolerance": 0.15,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -828,21 +828,21 @@
               {
                 "side": "C",
                 "target_delta": 0.25,
-                "observed_delta": 0.3112857934480186,
-                "strike": 6500.0,
-                "delta_distance": 0.0612857934480186,
-                "observed_iv": 0.3427936650138768,
+                "observed_delta": 0.2280563035309874,
+                "strike": 6600.0,
+                "delta_distance": 0.02194369646901259,
+                "observed_iv": 0.34720628445971946,
                 "delta_tolerance": 0.05,
-                "target_ready": false,
-                "quality_state": "delta_too_far"
+                "target_ready": true,
+                "quality_state": "qualified_nearest"
               },
               {
                 "side": "P",
                 "target_delta": -0.25,
-                "observed_delta": -0.2600914804959082,
+                "observed_delta": -0.2946553715514553,
                 "strike": 5700.0,
-                "delta_distance": 0.01009148049590819,
-                "observed_iv": 0.37853153185266536,
+                "delta_distance": 0.044655371551455325,
+                "observed_iv": 0.382995243644733,
                 "delta_tolerance": 0.05,
                 "target_ready": true,
                 "quality_state": "qualified_nearest"
@@ -850,37 +850,37 @@
               {
                 "side": "C",
                 "target_delta": 0.1,
-                "observed_delta": 0.06568380169269973,
-                "strike": 7300.0,
-                "delta_distance": 0.034316198307300275,
-                "observed_iv": 0.349635474764162,
+                "observed_delta": 0.08488508365174811,
+                "strike": 7100.0,
+                "delta_distance": 0.015114916348251892,
+                "observed_iv": 0.3548320697549886,
                 "delta_tolerance": 0.03,
-                "target_ready": false,
-                "quality_state": "delta_too_far"
+                "target_ready": true,
+                "quality_state": "qualified_nearest"
               },
               {
                 "side": "P",
                 "target_delta": -0.1,
-                "observed_delta": -0.12839393073644814,
+                "observed_delta": -0.14774253324982156,
                 "strike": 5300.0,
-                "delta_distance": 0.028393930736448136,
-                "observed_iv": 0.4178968248882899,
+                "delta_distance": 0.047742533249821556,
+                "observed_iv": 0.4205837295598839,
                 "delta_tolerance": 0.03,
-                "target_ready": true,
-                "quality_state": "qualified_nearest"
+                "target_ready": false,
+                "quality_state": "delta_too_far"
               }
             ],
             "approximate_metrics": {
-              "atm_iv": 0.3520414495297689,
-              "call25_iv": 0.3427936650138768,
-              "put25_iv": 0.37853153185266536,
-              "call10_iv": 0.349635474764162,
-              "put10_iv": 0.4178968248882899,
-              "rr25": -0.035737866838788546,
-              "bf25": 0.008621148903502185
+              "atm_iv": 0.3637931571510038,
+              "call25_iv": 0.34720628445971946,
+              "put25_iv": 0.382995243644733,
+              "call10_iv": 0.3548320697549886,
+              "put10_iv": 0.4205837295598839,
+              "rr25": -0.035788959185013514,
+              "bf25": 0.0013076069012224467
             },
             "atm_ready": true,
-            "skew_ready": false,
+            "skew_ready": true,
             "wings10_ready": false,
             "analytics_version": "delta_quality_v2",
             "pcr_scope": "selected_strikes_only",
@@ -889,26 +889,26 @@
               "MO2701-C-5300.CFE",
               "MO2701-C-5700.CFE",
               "MO2701-C-6000.CFE",
-              "MO2701-C-6200.CFE",
+              "MO2701-C-6100.CFE",
               "MO2701-C-6500.CFE",
-              "MO2701-C-6800.CFE",
-              "MO2701-C-7300.CFE",
+              "MO2701-C-6600.CFE",
+              "MO2701-C-7100.CFE",
               "MO2701-P-5300.CFE",
               "MO2701-P-5700.CFE",
               "MO2701-P-6000.CFE",
-              "MO2701-P-6200.CFE",
+              "MO2701-P-6100.CFE",
               "MO2701-P-6500.CFE",
-              "MO2701-P-6800.CFE",
-              "MO2701-P-7300.CFE"
+              "MO2701-P-6600.CFE",
+              "MO2701-P-7100.CFE"
             ],
-            "call_oi": 11804.0,
-            "call_volume": 14028.0,
+            "call_oi": 13125.0,
+            "call_volume": 13942.0,
             "call_oi_change": null,
-            "put_oi": 10881.0,
-            "put_volume": 8447.0,
+            "put_oi": 11706.0,
+            "put_volume": 10478.0,
             "put_oi_change": null,
-            "pcr_oi": 0.9218061674008811,
-            "pcr_volume": 0.6021528371827773
+            "pcr_oi": 0.8918857142857143,
+            "pcr_volume": 0.7515421029981352
           },
           "analytics_state": "ok"
         }
@@ -919,8 +919,8 @@
     "IH": {
       "status": "ok",
       "front_contract": {
-        "trade_date": "2026-12-08",
-        "source_trade_date": "2026-12-08",
+        "trade_date": "2026-12-09",
+        "source_trade_date": "2026-12-09",
         "source_date_match": true,
         "source_date_basis": "WindPy.wsd.Times",
         "source_provider": "wind",
@@ -934,22 +934,22 @@
         "product": "IH",
         "listed_date": "2026-04-20",
         "expiry_date": "2026-12-18",
-        "open": 2808.0,
-        "high": 2816.8,
-        "low": 2787.6,
-        "close": 2806.0,
-        "settle": 2809.7993,
-        "pre_settle": 2801.2,
-        "volume": 27075.0,
-        "open_interest": 52415.0,
-        "turnover": 22782201900.0,
+        "open": 2804.0,
+        "high": 2813.2,
+        "low": 2796.4,
+        "close": 2809.6,
+        "settle": 2809.4,
+        "pre_settle": 2809.6,
+        "volume": 25777.0,
+        "open_interest": 50060.0,
+        "turnover": 21700518180.0,
         "turnover_unit": "CNY",
-        "close_vs_pre_settle_pct": 0.17135513351420606,
-        "oi_change": -3.0
+        "close_vs_pre_settle_pct": 0.0,
+        "oi_change": -2355.0
       },
       "main_contract": {
-        "trade_date": "2026-12-08",
-        "source_trade_date": "2026-12-08",
+        "trade_date": "2026-12-09",
+        "source_trade_date": "2026-12-09",
         "source_date_match": true,
         "source_date_basis": "WindPy.wsd.Times",
         "source_provider": "wind",
@@ -963,22 +963,22 @@
         "product": "IH",
         "listed_date": "2026-04-20",
         "expiry_date": "2026-12-18",
-        "open": 2808.0,
-        "high": 2816.8,
-        "low": 2787.6,
-        "close": 2806.0,
-        "settle": 2809.7993,
-        "pre_settle": 2801.2,
-        "volume": 27075.0,
-        "open_interest": 52415.0,
-        "turnover": 22782201900.0,
+        "open": 2804.0,
+        "high": 2813.2,
+        "low": 2796.4,
+        "close": 2809.6,
+        "settle": 2809.4,
+        "pre_settle": 2809.6,
+        "volume": 25777.0,
+        "open_interest": 50060.0,
+        "turnover": 21700518180.0,
         "turnover_unit": "CNY",
-        "close_vs_pre_settle_pct": 0.17135513351420606,
-        "oi_change": -3.0
+        "close_vs_pre_settle_pct": 0.0,
+        "oi_change": -2355.0
       },
       "next_contract": {
-        "trade_date": "2026-12-08",
-        "source_trade_date": "2026-12-08",
+        "trade_date": "2026-12-09",
+        "source_trade_date": "2026-12-09",
         "source_date_match": true,
         "source_date_basis": "WindPy.wsd.Times",
         "source_provider": "wind",
@@ -992,35 +992,35 @@
         "product": "IH",
         "listed_date": "2026-11-23",
         "expiry_date": "2027-01-15",
-        "open": 2780.8,
-        "high": 2791.6,
-        "low": 2764.0,
-        "close": 2781.2,
-        "settle": 2784.546,
-        "pre_settle": 2777.2,
-        "volume": 2084.0,
-        "open_interest": 6077.0,
-        "turnover": 1738568580.0,
+        "open": 2774.4,
+        "high": 2788.0,
+        "low": 2773.8,
+        "close": 2783.4,
+        "settle": 2783.2,
+        "pre_settle": 2784.4,
+        "volume": 2098.0,
+        "open_interest": 6214.0,
+        "turnover": 1750371120.0,
         "turnover_unit": "CNY",
-        "close_vs_pre_settle_pct": 0.1440299582313065,
-        "oi_change": -3.0
+        "close_vs_pre_settle_pct": -0.03591438011779635,
+        "oi_change": 137.0
       },
-      "total_volume": 40540.0,
-      "total_open_interest": 104426.0,
-      "total_oi_change": 2561.0,
-      "main_volume_share": 0.6678589047853971,
-      "main_oi_share": 0.5019343841572023,
-      "next_minus_main_points": -24.800000000000182,
-      "annualized_roll_pct_inferred": -0.11521230017309987,
+      "total_volume": 39298.0,
+      "total_open_interest": 102762.0,
+      "total_oi_change": -1664.0,
+      "main_volume_share": 0.6559366888900199,
+      "main_oi_share": 0.48714505361904203,
+      "next_minus_main_points": -26.199999999999818,
+      "annualized_roll_pct_inferred": -0.12156026277253473,
       "cash_index_code": "000016.SH",
-      "cash_index_close": 2820.3774,
-      "cash_basis_points": -14.377399999999852,
-      "cash_basis_pct": -0.00509768657201687,
-      "annualized_cash_basis_pct_inferred": -0.18606555987861578,
+      "cash_index_close": 2823.6918,
+      "cash_basis_points": -14.091800000000148,
+      "cash_basis_pct": -0.004990558813819606,
+      "annualized_cash_basis_pct_inferred": -0.20239488522712848,
       "cash_basis_note": "close minus cash index; calendar DTE; no dividend or financing adjustment",
       "reference_etf": {
         "source_code": "510050.SH",
-        "source_trade_date": "2026-12-08",
+        "source_trade_date": "2026-12-09",
         "source_endpoint": "WindPy.wsd",
         "share_field": "unit_total",
         "share_unit": "Wind_native_unverified",
@@ -1030,11 +1030,11 @@
         "estimated_net_creation_redemption_cny": null,
         "flow_method": "share_change * market_close; disabled until share unit verified",
         "status": "unit_pending",
-        "close": 2.887,
+        "close": 2.891,
         "price_unit": "CNY_per_fund_unit",
-        "total_shares_raw": 25213266800.0,
-        "previous_total_shares_raw": 25213266800.0,
-        "previous_date": "2026-12-07",
+        "total_shares_raw": 24921666800.0,
+        "previous_total_shares_raw": 24921666800.0,
+        "previous_date": "2026-12-08",
         "share_change_raw": 0.0,
         "share_change_pct": 0.0,
         "share_change_pct_unit": "fraction"
@@ -1043,8 +1043,8 @@
     "IF": {
       "status": "ok",
       "front_contract": {
-        "trade_date": "2026-12-08",
-        "source_trade_date": "2026-12-08",
+        "trade_date": "2026-12-09",
+        "source_trade_date": "2026-12-09",
         "source_date_match": true,
         "source_date_basis": "WindPy.wsd.Times",
         "source_provider": "wind",
@@ -1058,22 +1058,22 @@
         "product": "IF",
         "listed_date": "2026-04-20",
         "expiry_date": "2026-12-18",
-        "open": 3976.2,
-        "high": 4011.4,
-        "low": 3952.6,
-        "close": 3995.0,
-        "settle": 3998.7875,
-        "pre_settle": 3970.8,
-        "volume": 59749.0,
-        "open_interest": 130107.0,
-        "turnover": 71469463140.0,
+        "open": 3978.8,
+        "high": 3988.4,
+        "low": 3960.0,
+        "close": 3974.8,
+        "settle": 3980.4,
+        "pre_settle": 3998.8,
+        "volume": 50768.0,
+        "open_interest": 122550.0,
+        "turnover": 60559966200.0,
         "turnover_unit": "CNY",
-        "close_vs_pre_settle_pct": 0.609448977536009,
-        "oi_change": -7985.0
+        "close_vs_pre_settle_pct": -0.6001800540162083,
+        "oi_change": -7557.0
       },
       "main_contract": {
-        "trade_date": "2026-12-08",
-        "source_trade_date": "2026-12-08",
+        "trade_date": "2026-12-09",
+        "source_trade_date": "2026-12-09",
         "source_date_match": true,
         "source_date_basis": "WindPy.wsd.Times",
         "source_provider": "wind",
@@ -1087,22 +1087,22 @@
         "product": "IF",
         "listed_date": "2026-04-20",
         "expiry_date": "2026-12-18",
-        "open": 3976.2,
-        "high": 4011.4,
-        "low": 3952.6,
-        "close": 3995.0,
-        "settle": 3998.7875,
-        "pre_settle": 3970.8,
-        "volume": 59749.0,
-        "open_interest": 130107.0,
-        "turnover": 71469463140.0,
+        "open": 3978.8,
+        "high": 3988.4,
+        "low": 3960.0,
+        "close": 3974.8,
+        "settle": 3980.4,
+        "pre_settle": 3998.8,
+        "volume": 50768.0,
+        "open_interest": 122550.0,
+        "turnover": 60559966200.0,
         "turnover_unit": "CNY",
-        "close_vs_pre_settle_pct": 0.609448977536009,
-        "oi_change": -7985.0
+        "close_vs_pre_settle_pct": -0.6001800540162083,
+        "oi_change": -7557.0
       },
       "next_contract": {
-        "trade_date": "2026-12-08",
-        "source_trade_date": "2026-12-08",
+        "trade_date": "2026-12-09",
+        "source_trade_date": "2026-12-09",
         "source_date_match": true,
         "source_date_basis": "WindPy.wsd.Times",
         "source_provider": "wind",
@@ -1116,35 +1116,35 @@
         "product": "IF",
         "listed_date": "2026-11-23",
         "expiry_date": "2027-01-15",
-        "open": 3950.2,
-        "high": 3982.4,
-        "low": 3926.0,
-        "close": 3965.6,
-        "settle": 3969.6086,
-        "pre_settle": 3942.6,
-        "volume": 9872.0,
-        "open_interest": 21491.0,
-        "turnover": 11729774879.999998,
+        "open": 3954.0,
+        "high": 3959.8,
+        "low": 3930.2,
+        "close": 3946.8,
+        "settle": 3952.6,
+        "pre_settle": 3969.6,
+        "volume": 6499.0,
+        "open_interest": 22033.0,
+        "turnover": 7696952100.0,
         "turnover_unit": "CNY",
-        "close_vs_pre_settle_pct": 0.5833713792928519,
-        "oi_change": 3009.0
+        "close_vs_pre_settle_pct": -0.5743651753325252,
+        "oi_change": 542.0
       },
-      "total_volume": 98604.0,
-      "total_open_interest": 297937.0,
-      "total_oi_change": -5022.0,
-      "main_volume_share": 0.6059490487201331,
-      "main_oi_share": 0.4366929921426342,
-      "next_minus_main_points": -29.40000000000009,
-      "annualized_roll_pct_inferred": -0.09593241551939988,
+      "total_volume": 82263.0,
+      "total_open_interest": 292709.0,
+      "total_oi_change": -5228.0,
+      "main_volume_share": 0.6171425792883799,
+      "main_oi_share": 0.4186752030173312,
+      "next_minus_main_points": -28.0,
+      "annualized_roll_pct_inferred": -0.09182851967394619,
       "cash_index_code": "000300.SH",
-      "cash_index_close": 4013.8429,
-      "cash_basis_points": -18.8429000000001,
-      "cash_basis_pct": -0.004694478700200274,
-      "annualized_cash_basis_pct_inferred": -0.17134847255731,
+      "cash_index_close": 3995.8478,
+      "cash_basis_points": -21.047799999999825,
+      "cash_basis_pct": -0.005267417843091978,
+      "annualized_cash_basis_pct_inferred": -0.21362305696984132,
       "cash_basis_note": "close minus cash index; calendar DTE; no dividend or financing adjustment",
       "reference_etf": {
         "source_code": "510300.SH",
-        "source_trade_date": "2026-12-08",
+        "source_trade_date": "2026-12-09",
         "source_endpoint": "WindPy.wsd",
         "share_field": "unit_total",
         "share_unit": "Wind_native_unverified",
@@ -1154,11 +1154,11 @@
         "estimated_net_creation_redemption_cny": null,
         "flow_method": "share_change * market_close; disabled until share unit verified",
         "status": "unit_pending",
-        "close": 4.088,
+        "close": 4.069,
         "price_unit": "CNY_per_fund_unit",
-        "total_shares_raw": 59671387699.99999,
-        "previous_total_shares_raw": 59671387699.99999,
-        "previous_date": "2026-12-07",
+        "total_shares_raw": 59453587699.99999,
+        "previous_total_shares_raw": 59453587699.99999,
+        "previous_date": "2026-12-08",
         "share_change_raw": 0.0,
         "share_change_pct": 0.0,
         "share_change_pct_unit": "fraction"
@@ -1167,8 +1167,8 @@
     "IC": {
       "status": "ok",
       "front_contract": {
-        "trade_date": "2026-12-08",
-        "source_trade_date": "2026-12-08",
+        "trade_date": "2026-12-09",
+        "source_trade_date": "2026-12-09",
         "source_date_match": true,
         "source_date_basis": "WindPy.wsd.Times",
         "source_provider": "wind",
@@ -1182,22 +1182,22 @@
         "product": "IC",
         "listed_date": "2026-04-20",
         "expiry_date": "2026-12-18",
-        "open": 6325.0,
-        "high": 6523.0,
-        "low": 6275.4,
-        "close": 6502.8,
-        "settle": 6494.7807,
-        "pre_settle": 6326.2,
-        "volume": 107054.0,
-        "open_interest": 141347.0,
-        "turnover": 137498327400.0,
+        "open": 6467.0,
+        "high": 6508.8,
+        "low": 6390.2,
+        "close": 6475.0,
+        "settle": 6479.6,
+        "pre_settle": 6494.6,
+        "volume": 95158.0,
+        "open_interest": 130454.0,
+        "turnover": 122751734760.0,
         "turnover_unit": "CNY",
-        "close_vs_pre_settle_pct": 2.791565236634952,
-        "oi_change": -4605.0
+        "close_vs_pre_settle_pct": -0.30178917870231636,
+        "oi_change": -10893.0
       },
       "main_contract": {
-        "trade_date": "2026-12-08",
-        "source_trade_date": "2026-12-08",
+        "trade_date": "2026-12-09",
+        "source_trade_date": "2026-12-09",
         "source_date_match": true,
         "source_date_basis": "WindPy.wsd.Times",
         "source_provider": "wind",
@@ -1211,22 +1211,22 @@
         "product": "IC",
         "listed_date": "2026-04-20",
         "expiry_date": "2026-12-18",
-        "open": 6325.0,
-        "high": 6523.0,
-        "low": 6275.4,
-        "close": 6502.8,
-        "settle": 6494.7807,
-        "pre_settle": 6326.2,
-        "volume": 107054.0,
-        "open_interest": 141347.0,
-        "turnover": 137498327400.0,
+        "open": 6467.0,
+        "high": 6508.8,
+        "low": 6390.2,
+        "close": 6475.0,
+        "settle": 6479.6,
+        "pre_settle": 6494.6,
+        "volume": 95158.0,
+        "open_interest": 130454.0,
+        "turnover": 122751734760.0,
         "turnover_unit": "CNY",
-        "close_vs_pre_settle_pct": 2.791565236634952,
-        "oi_change": -4605.0
+        "close_vs_pre_settle_pct": -0.30178917870231636,
+        "oi_change": -10893.0
       },
       "next_contract": {
-        "trade_date": "2026-12-08",
-        "source_trade_date": "2026-12-08",
+        "trade_date": "2026-12-09",
+        "source_trade_date": "2026-12-09",
         "source_date_match": true,
         "source_date_basis": "WindPy.wsd.Times",
         "source_provider": "wind",
@@ -1240,35 +1240,35 @@
         "product": "IC",
         "listed_date": "2026-11-23",
         "expiry_date": "2027-01-15",
-        "open": 6268.2,
-        "high": 6452.6,
-        "low": 6209.6,
-        "close": 6441.0,
-        "settle": 6429.4626,
-        "pre_settle": 6259.4,
-        "volume": 11654.0,
-        "open_interest": 18052.0,
-        "turnover": 14832565040.0,
+        "open": 6428.0,
+        "high": 6443.0,
+        "low": 6325.0,
+        "close": 6414.4,
+        "settle": 6415.4,
+        "pre_settle": 6429.4,
+        "volume": 9878.0,
+        "open_interest": 18529.0,
+        "turnover": 12615839720.0,
         "turnover_unit": "CNY",
-        "close_vs_pre_settle_pct": 2.901236540243479,
-        "oi_change": 2452.0
+        "close_vs_pre_settle_pct": -0.2333032631349763,
+        "oi_change": 477.0
       },
-      "total_volume": 183857.0,
-      "total_open_interest": 303362.0,
-      "total_oi_change": 1608.0,
-      "main_volume_share": 0.5822677406897752,
-      "main_oi_share": 0.46593508745327367,
-      "next_minus_main_points": -61.80000000000018,
-      "annualized_roll_pct_inferred": -0.12388619407903487,
+      "total_volume": 160841.0,
+      "total_open_interest": 293407.0,
+      "total_oi_change": -9955.0,
+      "main_volume_share": 0.5916277566043484,
+      "main_oi_share": 0.44461788573551414,
+      "next_minus_main_points": -60.600000000000364,
+      "annualized_roll_pct_inferred": -0.12200220628792081,
       "cash_index_code": "000905.SH",
-      "cash_index_close": 6523.3915,
-      "cash_basis_points": -20.59149999999954,
-      "cash_basis_pct": -0.003156563575863804,
-      "annualized_cash_basis_pct_inferred": -0.11521457051902884,
+      "cash_index_close": 6494.1575,
+      "cash_basis_points": -19.157500000000255,
+      "cash_basis_pct": -0.0029499592518352465,
+      "annualized_cash_basis_pct_inferred": -0.11963723632442945,
       "cash_basis_note": "close minus cash index; calendar DTE; no dividend or financing adjustment",
       "reference_etf": {
         "source_code": "510500.SH",
-        "source_trade_date": "2026-12-08",
+        "source_trade_date": "2026-12-09",
         "source_endpoint": "WindPy.wsd",
         "share_field": "unit_total",
         "share_unit": "Wind_native_unverified",
@@ -1278,11 +1278,11 @@
         "estimated_net_creation_redemption_cny": null,
         "flow_method": "share_change * market_close; disabled until share unit verified",
         "status": "unit_pending",
-        "close": 6.559,
+        "close": 6.532,
         "price_unit": "CNY_per_fund_unit",
-        "total_shares_raw": 14471768600.000002,
-        "previous_total_shares_raw": 14471768600.000002,
-        "previous_date": "2026-12-07",
+        "total_shares_raw": 14578168600.000002,
+        "previous_total_shares_raw": 14578168600.000002,
+        "previous_date": "2026-12-08",
         "share_change_raw": 0.0,
         "share_change_pct": 0.0,
         "share_change_pct_unit": "fraction"
@@ -1291,8 +1291,8 @@
     "IM": {
       "status": "ok",
       "front_contract": {
-        "trade_date": "2026-12-08",
-        "source_trade_date": "2026-12-08",
+        "trade_date": "2026-12-09",
+        "source_trade_date": "2026-12-09",
         "source_date_match": true,
         "source_date_basis": "WindPy.wsd.Times",
         "source_provider": "wind",
@@ -1306,22 +1306,22 @@
         "product": "IM",
         "listed_date": "2026-04-20",
         "expiry_date": "2026-12-18",
-        "open": 5972.0,
-        "high": 6185.2,
-        "low": 5921.2,
-        "close": 6172.0,
-        "settle": null,
-        "pre_settle": 5959.6,
-        "volume": 239246.0,
-        "open_interest": 250536.0,
-        "turnover": 290899288400.0,
+        "open": 6123.0,
+        "high": 6162.0,
+        "low": 6021.4,
+        "close": 6104.6,
+        "settle": 6114.2,
+        "pre_settle": 6156.0,
+        "volume": 212011.0,
+        "open_interest": 226135.0,
+        "turnover": 258405585799.99997,
         "turnover_unit": "CNY",
-        "close_vs_pre_settle_pct": 3.5639975837304494,
-        "oi_change": -7056.0
+        "close_vs_pre_settle_pct": -0.8349577647823181,
+        "oi_change": -24401.0
       },
       "main_contract": {
-        "trade_date": "2026-12-08",
-        "source_trade_date": "2026-12-08",
+        "trade_date": "2026-12-09",
+        "source_trade_date": "2026-12-09",
         "source_date_match": true,
         "source_date_basis": "WindPy.wsd.Times",
         "source_provider": "wind",
@@ -1335,22 +1335,22 @@
         "product": "IM",
         "listed_date": "2026-04-20",
         "expiry_date": "2026-12-18",
-        "open": 5972.0,
-        "high": 6185.2,
-        "low": 5921.2,
-        "close": 6172.0,
-        "settle": null,
-        "pre_settle": 5959.6,
-        "volume": 239246.0,
-        "open_interest": 250536.0,
-        "turnover": 290899288400.0,
+        "open": 6123.0,
+        "high": 6162.0,
+        "low": 6021.4,
+        "close": 6104.6,
+        "settle": 6114.2,
+        "pre_settle": 6156.0,
+        "volume": 212011.0,
+        "open_interest": 226135.0,
+        "turnover": 258405585799.99997,
         "turnover_unit": "CNY",
-        "close_vs_pre_settle_pct": 3.5639975837304494,
-        "oi_change": -7056.0
+        "close_vs_pre_settle_pct": -0.8349577647823181,
+        "oi_change": -24401.0
       },
       "next_contract": {
-        "trade_date": "2026-12-08",
-        "source_trade_date": "2026-12-08",
+        "trade_date": "2026-12-09",
+        "source_trade_date": "2026-12-09",
         "source_date_match": true,
         "source_date_basis": "WindPy.wsd.Times",
         "source_provider": "wind",
@@ -1364,35 +1364,35 @@
         "product": "IM",
         "listed_date": "2026-11-23",
         "expiry_date": "2027-01-15",
-        "open": 5898.2,
-        "high": 6131.2,
-        "low": 5861.0,
-        "close": 6119.8,
-        "settle": null,
-        "pre_settle": 5899.4,
-        "volume": 28663.0,
-        "open_interest": 36960.0,
-        "turnover": 34537292320.0,
+        "open": 6102.0,
+        "high": 6104.0,
+        "low": 5969.0,
+        "close": 6044.8,
+        "settle": 6055.6,
+        "pre_settle": 6096.2,
+        "volume": 24528.0,
+        "open_interest": 37486.0,
+        "turnover": 29605142720.0,
         "turnover_unit": "CNY",
-        "close_vs_pre_settle_pct": 3.7359731498118443,
-        "oi_change": 5671.0
+        "close_vs_pre_settle_pct": -0.8431481906761573,
+        "oi_change": 526.0
       },
-      "total_volume": 407086.0,
-      "total_open_interest": 547409.0,
-      "total_oi_change": 9493.0,
-      "main_volume_share": 0.5877038267098352,
-      "main_oi_share": 0.4576760703605531,
-      "next_minus_main_points": -52.19999999999982,
-      "annualized_roll_pct_inferred": -0.11025020831404451,
+      "total_volume": 369149.0,
+      "total_open_interest": 525577.0,
+      "total_oi_change": -21832.0,
+      "main_volume_share": 0.574323647091012,
+      "main_oi_share": 0.43026045660293355,
+      "next_minus_main_points": -59.80000000000018,
+      "annualized_roll_pct_inferred": -0.1276964443674797,
       "cash_index_code": "000852.SH",
-      "cash_index_close": 6175.0593,
-      "cash_basis_points": -3.0592999999998938,
-      "cash_basis_pct": -0.0004954284406628927,
-      "annualized_cash_basis_pct_inferred": -0.018083138084195583,
+      "cash_index_close": 6115.9225,
+      "cash_basis_points": -11.322499999999309,
+      "cash_basis_pct": -0.0018513151531922305,
+      "annualized_cash_basis_pct_inferred": -0.07508111454612935,
       "cash_basis_note": "close minus cash index; calendar DTE; no dividend or financing adjustment",
       "reference_etf": {
         "source_code": "512100.SH",
-        "source_trade_date": "2026-12-08",
+        "source_trade_date": "2026-12-09",
         "source_endpoint": "WindPy.wsd",
         "share_field": "unit_total",
         "share_unit": "Wind_native_unverified",
@@ -1402,11 +1402,11 @@
         "estimated_net_creation_redemption_cny": null,
         "flow_method": "share_change * market_close; disabled until share unit verified",
         "status": "unit_pending",
-        "close": 2.515,
+        "close": 2.491,
         "price_unit": "CNY_per_fund_unit",
-        "total_shares_raw": 33159217599.999996,
-        "previous_total_shares_raw": 33159217599.999996,
-        "previous_date": "2026-12-07",
+        "total_shares_raw": 34061217599.999996,
+        "previous_total_shares_raw": 34061217599.999996,
+        "previous_date": "2026-12-08",
         "share_change_raw": 0.0,
         "share_change_pct": 0.0,
         "share_change_pct_unit": "fraction"
@@ -1414,46 +1414,46 @@
     }
   },
   "cash_market": {
-    "trade_date": "2026-12-08",
+    "trade_date": "2026-12-09",
     "source_provider": "wind",
     "indices": {
       "IH": {
         "source_code": "000016.SH",
-        "source_trade_date": "2026-12-08",
+        "source_trade_date": "2026-12-09",
         "source_endpoint": "WindPy.wsd",
-        "close": 2820.3774,
-        "pre_close": 2822.0789,
-        "turnover": 120475979900.0,
+        "close": 2823.6918,
+        "pre_close": 2820.3774,
+        "turnover": 120437470276.0,
         "turnover_unit": "CNY",
         "status": "ok"
       },
       "IF": {
         "source_code": "000300.SH",
-        "source_trade_date": "2026-12-08",
+        "source_trade_date": "2026-12-09",
         "source_endpoint": "WindPy.wsd",
-        "close": 4013.8429,
-        "pre_close": 3994.1096,
-        "turnover": 397348678100.0,
+        "close": 3995.8478,
+        "pre_close": 4013.8429,
+        "turnover": 362830241284.0,
         "turnover_unit": "CNY",
         "status": "ok"
       },
       "IC": {
         "source_code": "000905.SH",
-        "source_trade_date": "2026-12-08",
+        "source_trade_date": "2026-12-09",
         "source_endpoint": "WindPy.wsd",
-        "close": 6523.3915,
-        "pre_close": 6354.942,
-        "turnover": 298812625800.0,
+        "close": 6494.1575,
+        "pre_close": 6523.3915,
+        "turnover": 262369088670.0,
         "turnover_unit": "CNY",
         "status": "ok"
       },
       "IM": {
         "source_code": "000852.SH",
-        "source_trade_date": "2026-12-08",
+        "source_trade_date": "2026-12-09",
         "source_endpoint": "WindPy.wsd",
-        "close": 6175.0593,
-        "pre_close": 5980.2456,
-        "turnover": 307778921300.0,
+        "close": 6115.9225,
+        "pre_close": 6175.0593,
+        "turnover": 274847677292.0,
         "turnover_unit": "CNY",
         "status": "ok"
       }
@@ -1461,7 +1461,7 @@
     "etfs": {
       "IH": {
         "source_code": "510050.SH",
-        "source_trade_date": "2026-12-08",
+        "source_trade_date": "2026-12-09",
         "source_endpoint": "WindPy.wsd",
         "share_field": "unit_total",
         "share_unit": "Wind_native_unverified",
@@ -1471,18 +1471,18 @@
         "estimated_net_creation_redemption_cny": null,
         "flow_method": "share_change * market_close; disabled until share unit verified",
         "status": "unit_pending",
-        "close": 2.887,
+        "close": 2.891,
         "price_unit": "CNY_per_fund_unit",
-        "total_shares_raw": 25213266800.0,
-        "previous_total_shares_raw": 25213266800.0,
-        "previous_date": "2026-12-07",
+        "total_shares_raw": 24921666800.0,
+        "previous_total_shares_raw": 24921666800.0,
+        "previous_date": "2026-12-08",
         "share_change_raw": 0.0,
         "share_change_pct": 0.0,
         "share_change_pct_unit": "fraction"
       },
       "IF": {
         "source_code": "510300.SH",
-        "source_trade_date": "2026-12-08",
+        "source_trade_date": "2026-12-09",
         "source_endpoint": "WindPy.wsd",
         "share_field": "unit_total",
         "share_unit": "Wind_native_unverified",
@@ -1492,18 +1492,18 @@
         "estimated_net_creation_redemption_cny": null,
         "flow_method": "share_change * market_close; disabled until share unit verified",
         "status": "unit_pending",
-        "close": 4.088,
+        "close": 4.069,
         "price_unit": "CNY_per_fund_unit",
-        "total_shares_raw": 59671387699.99999,
-        "previous_total_shares_raw": 59671387699.99999,
-        "previous_date": "2026-12-07",
+        "total_shares_raw": 59453587699.99999,
+        "previous_total_shares_raw": 59453587699.99999,
+        "previous_date": "2026-12-08",
         "share_change_raw": 0.0,
         "share_change_pct": 0.0,
         "share_change_pct_unit": "fraction"
       },
       "IC": {
         "source_code": "510500.SH",
-        "source_trade_date": "2026-12-08",
+        "source_trade_date": "2026-12-09",
         "source_endpoint": "WindPy.wsd",
         "share_field": "unit_total",
         "share_unit": "Wind_native_unverified",
@@ -1513,18 +1513,18 @@
         "estimated_net_creation_redemption_cny": null,
         "flow_method": "share_change * market_close; disabled until share unit verified",
         "status": "unit_pending",
-        "close": 6.559,
+        "close": 6.532,
         "price_unit": "CNY_per_fund_unit",
-        "total_shares_raw": 14471768600.000002,
-        "previous_total_shares_raw": 14471768600.000002,
-        "previous_date": "2026-12-07",
+        "total_shares_raw": 14578168600.000002,
+        "previous_total_shares_raw": 14578168600.000002,
+        "previous_date": "2026-12-08",
         "share_change_raw": 0.0,
         "share_change_pct": 0.0,
         "share_change_pct_unit": "fraction"
       },
       "IM": {
         "source_code": "512100.SH",
-        "source_trade_date": "2026-12-08",
+        "source_trade_date": "2026-12-09",
         "source_endpoint": "WindPy.wsd",
         "share_field": "unit_total",
         "share_unit": "Wind_native_unverified",
@@ -1534,11 +1534,11 @@
         "estimated_net_creation_redemption_cny": null,
         "flow_method": "share_change * market_close; disabled until share unit verified",
         "status": "unit_pending",
-        "close": 2.515,
+        "close": 2.491,
         "price_unit": "CNY_per_fund_unit",
-        "total_shares_raw": 33159217599.999996,
-        "previous_total_shares_raw": 33159217599.999996,
-        "previous_date": "2026-12-07",
+        "total_shares_raw": 34061217599.999996,
+        "previous_total_shares_raw": 34061217599.999996,
+        "previous_date": "2026-12-08",
         "share_change_raw": 0.0,
         "share_change_pct": 0.0,
         "share_change_pct_unit": "fraction"
@@ -1552,15 +1552,15 @@
       "direct_option_product": "HO",
       "matched_option_symbol": "HO2612",
       "linkage_status": "same_month",
-      "option_forward": 2807.8032061382023,
-      "future_minus_option_forward_points": -1.803206138202313
+      "option_forward": 2808.6401745523704,
+      "future_minus_option_forward_points": 0.9598254476295551
     },
     "IF": {
       "direct_option_product": "IO",
       "matched_option_symbol": "IO2612",
       "linkage_status": "same_month",
-      "option_forward": 3997.1577447426653,
-      "future_minus_option_forward_points": -2.1577447426652725
+      "option_forward": 3975.8280408017463,
+      "future_minus_option_forward_points": -1.0280408017461014
     },
     "IC": {
       "direct_option_product": null,
@@ -1573,8 +1573,8 @@
       "direct_option_product": "MO",
       "matched_option_symbol": "MO2612",
       "linkage_status": "same_month",
-      "option_forward": 6169.828690826478,
-      "future_minus_option_forward_points": 2.171309173521877
+      "option_forward": 6098.214442398998,
+      "future_minus_option_forward_points": 6.385557601002802
     }
   },
   "coverage": {
@@ -1593,17 +1593,10 @@
     "option_contract_count": 84,
     "option_directory_contract_count": 764,
     "field_availability": {
-      "status": "partial",
+      "status": "complete",
       "contract_count": 100,
-      "complete_contract_count": 96,
-      "missing_by_field": {
-        "settle": [
-          "IM2612.CFE",
-          "IM2701.CFE",
-          "IM2703.CFE",
-          "IM2706.CFE"
-        ]
-      }
+      "complete_contract_count": 100,
+      "missing_by_field": {}
     }
   },
   "limitations": [
