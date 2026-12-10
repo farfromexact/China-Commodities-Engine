@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "snapshot_schema_version": 1,
-  "trade_date": "2026-12-09",
-  "generated_at": "2026-12-09T23:01:44.797686+08:00",
+  "trade_date": "2026-12-10",
+  "generated_at": "2026-12-10T15:28:17.439139+08:00",
   "source_provider": "wind",
   "universe_source": "wind_optionchain_active_underlying",
   "collection_scope": "core_v1",
@@ -19,25 +19,25 @@
       "selected_contract_count": 6,
       "underlying_contract": "A2701",
       "expiry_date": "2026-12-16",
-      "selection_forward": 5191.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 5198.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.14629999999999999,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
             "strike": 5100.0,
-            "selection_delta_proxy": -0.29869836445791353,
+            "selection_delta_proxy": -0.1528962253639663,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
             "strike": 5300.0,
-            "selection_delta_proxy": 0.27997614049286346,
+            "selection_delta_proxy": 0.15229717209308546,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -58,7 +58,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:A",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -72,18 +72,18 @@
       "selected_contract_count": 4,
       "underlying_contract": "B2701",
       "expiry_date": "2026-12-16",
-      "selection_forward": 3868.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 3897.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.13915,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 3800.0,
-            "selection_delta_proxy": -0.2981904592310939,
+            "strike": 3850.0,
+            "selection_delta_proxy": -0.24539810861186195,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -110,7 +110,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:B",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -124,25 +124,25 @@
       "selected_contract_count": 6,
       "underlying_contract": "BZ2701",
       "expiry_date": "2026-12-16",
-      "selection_forward": 7579.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 7576.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.33015,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
             "strike": 7400.0,
-            "selection_delta_proxy": -0.2395735985075117,
+            "selection_delta_proxy": -0.2821511675406152,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
             "strike": 7800.0,
-            "selection_delta_proxy": 0.20814143000091706,
+            "selection_delta_proxy": 0.25231898954646975,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -163,53 +163,53 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:BZ",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
     },
     {
       "profile": "core_v1",
-      "directory_contract_count": 122,
+      "directory_contract_count": 126,
       "selector_version": 3,
       "series_type": "standard",
       "contract_budget": 12,
       "selected_contract_count": 12,
       "underlying_contract": "C2703",
       "expiry_date": "2027-02-25",
-      "selection_forward": 2128.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 2142.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.09165000000000001,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 1980.0,
-            "selection_delta_proxy": -0.2477676711693546,
+            "strike": 2080.0,
+            "selection_delta_proxy": -0.236131136638017,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 2320.0,
-            "selection_delta_proxy": 0.24519502405467558,
+            "strike": 2200.0,
+            "selection_delta_proxy": 0.26972535282845567,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 1940.0,
-            "selection_delta_proxy": -0.19541138394795898,
+            "strike": 2040.0,
+            "selection_delta_proxy": -0.11898139625080206,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.1,
-            "strike": 2480.0,
-            "selection_delta_proxy": 0.10262074340542415,
+            "strike": 2260.0,
+            "selection_delta_proxy": 0.10513008655605716,
             "state": "selected_proxy_not_observed_delta"
           }
         ],
@@ -218,7 +218,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:C",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -232,12 +232,12 @@
       "selected_contract_count": 2,
       "underlying_contract": "CS2703",
       "expiry_date": "2027-02-25",
-      "selection_forward": 2379.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 2390.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.072,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
@@ -269,7 +269,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:CS",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -283,32 +283,32 @@
       "selected_contract_count": 8,
       "underlying_contract": "EB2701",
       "expiry_date": "2026-12-16",
-      "selection_forward": 8782.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 8762.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.29905000000000004,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 8600.0,
-            "selection_delta_proxy": -0.26690566235552304,
+            "strike": 8500.0,
+            "selection_delta_proxy": -0.20869902176262745,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
             "strike": 9000.0,
-            "selection_delta_proxy": 0.2448026060002057,
+            "selection_delta_proxy": 0.24831098120404416,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 8400.0,
-            "selection_delta_proxy": -0.09648322958794275,
+            "strike": 8300.0,
+            "selection_delta_proxy": -0.07607862111542663,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -323,7 +323,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:EB",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -337,32 +337,32 @@
       "selected_contract_count": 8,
       "underlying_contract": "EG2701",
       "expiry_date": "2026-12-16",
-      "selection_forward": 5143.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 5183.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.32830000000000004,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
             "strike": 5000.0,
-            "selection_delta_proxy": -0.20276073066302103,
+            "selection_delta_proxy": -0.19077755844018962,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
             "strike": 5300.0,
-            "selection_delta_proxy": 0.19731837757942444,
+            "selection_delta_proxy": 0.3052757238115644,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
             "strike": 4900.0,
-            "selection_delta_proxy": -0.07848503656176187,
+            "selection_delta_proxy": -0.08770886585616988,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -377,7 +377,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:EG",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -391,18 +391,18 @@
       "selected_contract_count": 4,
       "underlying_contract": "I2705",
       "expiry_date": "2027-04-20",
-      "selection_forward": 645.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 645.5,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.1866,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 590.0,
-            "selection_delta_proxy": -0.2520654308059257,
+            "strike": 600.0,
+            "selection_delta_proxy": -0.2389256285729071,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -429,7 +429,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:I",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -443,18 +443,18 @@
       "selected_contract_count": 4,
       "underlying_contract": "JD2702",
       "expiry_date": "2027-01-19",
-      "selection_forward": 2764.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 2762.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.1982,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 2600.0,
-            "selection_delta_proxy": -0.22008248288159105,
+            "strike": 2650.0,
+            "selection_delta_proxy": -0.2534370617267824,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -481,7 +481,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:JD",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -495,32 +495,32 @@
       "selected_contract_count": 8,
       "underlying_contract": "JM2701",
       "expiry_date": "2026-12-16",
-      "selection_forward": 1498.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 1496.5,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.26585000000000003,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
             "strike": 1460.0,
-            "selection_delta_proxy": -0.22378596299348785,
+            "selection_delta_proxy": -0.22920106414695696,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
             "strike": 1540.0,
-            "selection_delta_proxy": 0.21729059261144873,
+            "selection_delta_proxy": 0.20508430323078153,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
             "strike": 1440.0,
-            "selection_delta_proxy": -0.12345740555866747,
+            "selection_delta_proxy": -0.12586604716349603,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -535,7 +535,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:JM",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -549,32 +549,32 @@
       "selected_contract_count": 8,
       "underlying_contract": "L2701",
       "expiry_date": "2026-12-16",
-      "selection_forward": 8682.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 8674.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.28205,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
             "strike": 8500.0,
-            "selection_delta_proxy": -0.26459596793734264,
+            "selection_delta_proxy": -0.28148307298723396,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
             "strike": 8900.0,
-            "selection_delta_proxy": 0.24227782714434193,
+            "selection_delta_proxy": 0.24409450187153242,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
             "strike": 8300.0,
-            "selection_delta_proxy": -0.09392150820657386,
+            "selection_delta_proxy": -0.10806563469790009,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -589,7 +589,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:L",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -604,11 +604,11 @@
       "underlying_contract": "LG2701",
       "expiry_date": "2026-12-16",
       "selection_forward": 796.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.0833,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
@@ -640,46 +640,47 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:LG",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
     },
     {
       "profile": "core_v1",
-      "directory_contract_count": 78,
+      "directory_contract_count": 80,
       "selector_version": 3,
       "series_type": "standard",
-      "contract_budget": 6,
-      "selected_contract_count": 6,
+      "contract_budget": 8,
+      "selected_contract_count": 8,
       "underlying_contract": "LH2703",
       "expiry_date": "2027-02-25",
-      "selection_forward": 8995.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 8945.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.2937,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 8400.0,
-            "selection_delta_proxy": -0.25785875287287996,
+            "strike": 8200.0,
+            "selection_delta_proxy": -0.238203941782841,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 9800.0,
-            "selection_delta_proxy": 0.24702493855305446,
+            "strike": 9900.0,
+            "selection_delta_proxy": 0.2468196971535786,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": null,
-            "state": "budget_or_directory_limit"
+            "strike": 8100.0,
+            "selection_delta_proxy": -0.2109727073412727,
+            "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
@@ -693,7 +694,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:LH",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -707,25 +708,25 @@
       "selected_contract_count": 6,
       "underlying_contract": "M2705",
       "expiry_date": "2027-04-20",
-      "selection_forward": 2912.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 2932.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.12935,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 2650.0,
-            "selection_delta_proxy": -0.241253054591551,
+            "strike": 2800.0,
+            "selection_delta_proxy": -0.26330127615700727,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 3250.0,
-            "selection_delta_proxy": 0.2561494406425586,
+            "strike": 3100.0,
+            "selection_delta_proxy": 0.2481687813832975,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -746,39 +747,40 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:M",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
     },
     {
       "profile": "core_v1",
-      "directory_contract_count": 58,
+      "directory_contract_count": 60,
       "selector_version": 3,
       "series_type": "standard",
-      "contract_budget": 4,
-      "selected_contract_count": 4,
+      "contract_budget": 6,
+      "selected_contract_count": 6,
       "underlying_contract": "P2705",
       "expiry_date": "2027-04-20",
-      "selection_forward": 8621.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 8767.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.2562,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 7900.0,
-            "selection_delta_proxy": -0.2558793321524073,
+            "strike": 8000.0,
+            "selection_delta_proxy": -0.25039881959858235,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": null,
-            "state": "budget_or_directory_limit"
+            "strike": 9800.0,
+            "selection_delta_proxy": 0.2581766755241147,
+            "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
@@ -798,7 +800,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:P",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -812,39 +814,39 @@
       "selected_contract_count": 12,
       "underlying_contract": "PG2702",
       "expiry_date": "2027-01-19",
-      "selection_forward": 5587.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 5637.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.39215,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 5300.0,
-            "selection_delta_proxy": -0.25102017986267844,
+            "strike": 5200.0,
+            "selection_delta_proxy": -0.24620005262457867,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 5950.0,
-            "selection_delta_proxy": 0.2390427191481565,
+            "strike": 6200.0,
+            "selection_delta_proxy": 0.25193824348168525,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 5050.0,
-            "selection_delta_proxy": -0.10602385292597649,
+            "strike": 4800.0,
+            "selection_delta_proxy": -0.09627516693222726,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.1,
-            "strike": 6200.0,
-            "selection_delta_proxy": 0.11495361225179052,
+            "strike": 6700.0,
+            "selection_delta_proxy": 0.10278521149759257,
             "state": "selected_proxy_not_observed_delta"
           }
         ],
@@ -853,7 +855,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:PG",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -867,32 +869,32 @@
       "selected_contract_count": 8,
       "underlying_contract": "PP2701",
       "expiry_date": "2026-12-16",
-      "selection_forward": 9191.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 9268.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.28785,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
             "strike": 9000.0,
-            "selection_delta_proxy": -0.2663533497118844,
+            "selection_delta_proxy": -0.2079569728308066,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 9400.0,
-            "selection_delta_proxy": 0.26364618723173044,
+            "strike": 9500.0,
+            "selection_delta_proxy": 0.25737065465926534,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
             "strike": 8800.0,
-            "selection_delta_proxy": -0.10151157469488858,
+            "selection_delta_proxy": -0.07744722161434703,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -907,7 +909,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:PP",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -921,25 +923,25 @@
       "selected_contract_count": 6,
       "underlying_contract": "V2701",
       "expiry_date": "2026-12-16",
-      "selection_forward": 5024.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 4986.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.18955,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
             "strike": 4900.0,
-            "selection_delta_proxy": -0.2299057593202396,
+            "selection_delta_proxy": -0.23328430288019586,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 5200.0,
-            "selection_delta_proxy": 0.16422787317036958,
+            "strike": 5100.0,
+            "selection_delta_proxy": 0.17929384925466363,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -960,7 +962,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:V",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -974,32 +976,32 @@
       "selected_contract_count": 8,
       "underlying_contract": "Y2705",
       "expiry_date": "2027-04-20",
-      "selection_forward": 8243.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 8357.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.1584,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 7500.0,
-            "selection_delta_proxy": -0.24087820630411705,
+            "strike": 7900.0,
+            "selection_delta_proxy": -0.2610645295503735,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 9200.0,
-            "selection_delta_proxy": 0.25609749970814893,
+            "strike": 9000.0,
+            "selection_delta_proxy": 0.23157260260256757,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 7200.0,
-            "selection_delta_proxy": -0.1647781909947006,
+            "strike": 7400.0,
+            "selection_delta_proxy": -0.09191303439663923,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -1014,7 +1016,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "DCE:Y",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -1028,32 +1030,32 @@
       "selected_contract_count": 8,
       "underlying_contract": "AP705",
       "expiry_date": "2027-03-29",
-      "selection_forward": 4834.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 4806.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.3418,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 4450.0,
-            "selection_delta_proxy": -0.25088287016992405,
+            "strike": 4300.0,
+            "selection_delta_proxy": -0.2454112261456276,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 5400.0,
-            "selection_delta_proxy": 0.23020941827837382,
+            "strike": 5500.0,
+            "selection_delta_proxy": 0.26475871280798835,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
             "strike": 4250.0,
-            "selection_delta_proxy": -0.15702079621821197,
+            "selection_delta_proxy": -0.22613998474256813,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -1068,7 +1070,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:AP",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -1082,18 +1084,18 @@
       "selected_contract_count": 4,
       "underlying_contract": "CF705",
       "expiry_date": "2027-04-13",
-      "selection_forward": 15125.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 15235.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.1097,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 13800.0,
-            "selection_delta_proxy": -0.24202456397300653,
+            "strike": 14600.0,
+            "selection_delta_proxy": -0.24264692210016892,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -1120,7 +1122,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:CF",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -1134,39 +1136,39 @@
       "selected_contract_count": 10,
       "underlying_contract": "CJ705",
       "expiry_date": "2027-03-29",
-      "selection_forward": 5535.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 5490.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.27055,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 5100.0,
-            "selection_delta_proxy": -0.2530198888113828,
+            "strike": 5000.0,
+            "selection_delta_proxy": -0.240011257217551,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
             "strike": 6100.0,
-            "selection_delta_proxy": 0.2612191099319815,
+            "selection_delta_proxy": 0.2615073470806243,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
             "strike": 4900.0,
-            "selection_delta_proxy": -0.16940740359214823,
+            "selection_delta_proxy": -0.19963888263141305,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.1,
             "strike": 6700.0,
-            "selection_delta_proxy": 0.09288645707510884,
+            "selection_delta_proxy": 0.10146128728725612,
             "state": "selected_proxy_not_observed_delta"
           }
         ],
@@ -1175,7 +1177,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:CJ",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -1189,39 +1191,39 @@
       "selected_contract_count": 10,
       "underlying_contract": "FG701",
       "expiry_date": "2026-12-11",
-      "selection_forward": 871.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 877.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.21735,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 860.0,
-            "selection_delta_proxy": -0.2432015111145266,
+            "strike": 870.0,
+            "selection_delta_proxy": -0.23882222598152048,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 880.0,
-            "selection_delta_proxy": 0.2924491308131214,
+            "strike": 890.0,
+            "selection_delta_proxy": 0.09892391517378502,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 850.0,
-            "selection_delta_proxy": -0.09207907786192782,
+            "strike": 860.0,
+            "selection_delta_proxy": -0.04214783764651009,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.1,
-            "strike": 890.0,
-            "selection_delta_proxy": 0.12366921773784106,
+            "strike": 900.0,
+            "selection_delta_proxy": 0.011608773165543207,
             "state": "selected_proxy_not_observed_delta"
           }
         ],
@@ -1230,7 +1232,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:FG",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -1244,32 +1246,32 @@
       "selected_contract_count": 8,
       "underlying_contract": "MA703",
       "expiry_date": "2027-02-11",
-      "selection_forward": 3062.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 3116.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.34465,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
             "strike": 2850.0,
-            "selection_delta_proxy": -0.23034028816547036,
+            "selection_delta_proxy": -0.2435983544342588,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 3300.0,
-            "selection_delta_proxy": 0.25376101074852186,
+            "strike": 3450.0,
+            "selection_delta_proxy": 0.2612371934446923,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 2700.0,
-            "selection_delta_proxy": -0.10488410535279047,
+            "strike": 2600.0,
+            "selection_delta_proxy": -0.09078298543881957,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -1284,7 +1286,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:MA",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -1298,32 +1300,32 @@
       "selected_contract_count": 8,
       "underlying_contract": "OI703",
       "expiry_date": "2027-02-11",
-      "selection_forward": 9604.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 9714.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.1739,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 9000.0,
-            "selection_delta_proxy": -0.25052927617779464,
+            "strike": 9300.0,
+            "selection_delta_proxy": -0.26142323812381596,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 10400.0,
-            "selection_delta_proxy": 0.23938410615394806,
+            "strike": 10200.0,
+            "selection_delta_proxy": 0.2612156500235132,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 8600.0,
-            "selection_delta_proxy": -0.13412451728975427,
+            "strike": 8900.0,
+            "selection_delta_proxy": -0.10611257760188009,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -1338,7 +1340,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:OI",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -1352,18 +1354,18 @@
       "selected_contract_count": 4,
       "underlying_contract": "PF702",
       "expiry_date": "2027-01-13",
-      "selection_forward": 7676.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 7730.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.24285,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 7300.0,
-            "selection_delta_proxy": -0.2458932536611833,
+            "strike": 7400.0,
+            "selection_delta_proxy": -0.26575910538958336,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -1390,7 +1392,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:PF",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -1404,18 +1406,18 @@
       "selected_contract_count": 4,
       "underlying_contract": "PK703",
       "expiry_date": "2027-02-11",
-      "selection_forward": 7566.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 7582.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.0848,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 7100.0,
-            "selection_delta_proxy": -0.2547580046783471,
+            "strike": 7400.0,
+            "selection_delta_proxy": -0.2396985870306031,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -1442,7 +1444,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:PK",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -1456,8 +1458,8 @@
       "selected_contract_count": 4,
       "underlying_contract": "PL702",
       "expiry_date": "2027-01-13",
-      "selection_forward": 8678.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 8687.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
         "selection_sigma": 0.25,
@@ -1467,7 +1469,7 @@
             "side": "P",
             "target_delta": -0.25,
             "strike": 8300.0,
-            "selection_delta_proxy": -0.2696116480452925,
+            "selection_delta_proxy": -0.26257895229491524,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -1494,7 +1496,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:PL",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -1508,18 +1510,18 @@
       "selected_contract_count": 4,
       "underlying_contract": "PR701",
       "expiry_date": "2026-12-11",
-      "selection_forward": 7916.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 8048.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.23559999999999998,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 7800.0,
-            "selection_delta_proxy": -0.20984379713013057,
+            "strike": 7900.0,
+            "selection_delta_proxy": -0.06535870335344574,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -1546,7 +1548,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:PR",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -1560,25 +1562,25 @@
       "selected_contract_count": 6,
       "underlying_contract": "PX703",
       "expiry_date": "2027-01-27",
-      "selection_forward": 8114.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 8194.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.291,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
             "strike": 7700.0,
-            "selection_delta_proxy": -0.2684404555212889,
+            "selection_delta_proxy": -0.2604334443802465,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 8700.0,
-            "selection_delta_proxy": 0.23715803623313547,
+            "strike": 8800.0,
+            "selection_delta_proxy": 0.26652516199151266,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -1599,7 +1601,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:PX",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -1613,39 +1615,39 @@
       "selected_contract_count": 10,
       "underlying_contract": "RM703",
       "expiry_date": "2027-02-11",
-      "selection_forward": 2221.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 2243.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.1668,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 2075.0,
-            "selection_delta_proxy": -0.24137793447692912,
+            "strike": 2150.0,
+            "selection_delta_proxy": -0.2592280632215235,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 2400.0,
-            "selection_delta_proxy": 0.24570049881875294,
+            "strike": 2350.0,
+            "selection_delta_proxy": 0.2617935154634552,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 1950.0,
-            "selection_delta_proxy": -0.09759286071909701,
+            "strike": 2050.0,
+            "selection_delta_proxy": -0.0912623538178503,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.1,
-            "strike": 2550.0,
-            "selection_delta_proxy": 0.10254222880358349,
+            "strike": 2450.0,
+            "selection_delta_proxy": 0.10763905813799718,
             "state": "selected_proxy_not_observed_delta"
           }
         ],
@@ -1654,7 +1656,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:RM",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -1668,32 +1670,32 @@
       "selected_contract_count": 8,
       "underlying_contract": "SA701",
       "expiry_date": "2026-12-11",
-      "selection_forward": 966.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 961.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.20345000000000002,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
             "strike": 950.0,
-            "selection_delta_proxy": -0.18094459508447014,
+            "selection_delta_proxy": -0.13865129763529194,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 980.0,
-            "selection_delta_proxy": 0.22116290960326762,
+            "strike": 970.0,
+            "selection_delta_proxy": 0.19214303440511193,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
             "strike": 940.0,
-            "selection_delta_proxy": -0.06895795025988127,
+            "selection_delta_proxy": -0.018757638940084198,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -1708,7 +1710,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:SA",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -1722,12 +1724,12 @@
       "selected_contract_count": 2,
       "underlying_contract": "SF703",
       "expiry_date": "2027-02-11",
-      "selection_forward": 5742.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 5738.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.1099,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
@@ -1759,22 +1761,22 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:SF",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
     },
     {
       "profile": "core_v1",
-      "directory_contract_count": 104,
+      "directory_contract_count": 74,
       "selector_version": 3,
       "series_type": "standard",
-      "contract_budget": 10,
-      "selected_contract_count": 10,
-      "underlying_contract": "SH701",
-      "expiry_date": "2026-12-11",
-      "selection_forward": 1597.0,
-      "selection_forward_date": "2026-12-09",
+      "contract_budget": 6,
+      "selected_contract_count": 6,
+      "underlying_contract": "SH703",
+      "expiry_date": "2027-02-11",
+      "selection_forward": 1543.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
         "selection_sigma": 0.25,
@@ -1783,30 +1785,28 @@
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 1580.0,
-            "selection_delta_proxy": -0.2784143874159255,
+            "strike": 1440.0,
+            "selection_delta_proxy": -0.2366602801306953,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 1620.0,
-            "selection_delta_proxy": 0.22260122355654982,
+            "strike": 1660.0,
+            "selection_delta_proxy": 0.25727496499763564,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 1560.0,
-            "selection_delta_proxy": -0.10098882533631626,
-            "state": "selected_proxy_not_observed_delta"
+            "strike": null,
+            "state": "budget_or_directory_limit"
           },
           {
             "side": "C",
             "target_delta": 0.1,
-            "strike": 1640.0,
-            "selection_delta_proxy": 0.07686536232945307,
-            "state": "selected_proxy_not_observed_delta"
+            "strike": null,
+            "state": "budget_or_directory_limit"
           }
         ],
         "selection_method": "reprojected_reference_and_IV_proxy_with_distinct_wings"
@@ -1814,7 +1814,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:SH",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -1828,12 +1828,12 @@
       "selected_contract_count": 2,
       "underlying_contract": "SM703",
       "expiry_date": "2027-02-11",
-      "selection_forward": 5776.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 5804.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.10570000000000002,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
@@ -1865,7 +1865,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:SM",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -1879,12 +1879,12 @@
       "selected_contract_count": 2,
       "underlying_contract": "SR705",
       "expiry_date": "2027-04-13",
-      "selection_forward": 5158.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 5171.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.1129,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
@@ -1916,7 +1916,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:SR",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -1930,25 +1930,25 @@
       "selected_contract_count": 6,
       "underlying_contract": "TA701",
       "expiry_date": "2026-12-11",
-      "selection_forward": 6064.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 6116.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.30169999999999997,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
             "strike": 6000.0,
-            "selection_delta_proxy": -0.2800828439528663,
+            "selection_delta_proxy": -0.11114083530478336,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
             "strike": 6200.0,
-            "selection_delta_proxy": 0.11716690869511215,
+            "selection_delta_proxy": 0.19602305709949208,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -1969,22 +1969,22 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:TA",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
     },
     {
       "profile": "core_v1",
-      "directory_contract_count": 68,
+      "directory_contract_count": 54,
       "selector_version": 3,
       "series_type": "standard",
-      "contract_budget": 6,
-      "selected_contract_count": 6,
-      "underlying_contract": "UR701",
-      "expiry_date": "2026-12-11",
-      "selection_forward": 1725.0,
-      "selection_forward_date": "2026-12-09",
+      "contract_budget": 4,
+      "selected_contract_count": 4,
+      "underlying_contract": "UR703",
+      "expiry_date": "2027-02-11",
+      "selection_forward": 1766.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
         "selection_sigma": 0.25,
@@ -1993,16 +1993,15 @@
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 1700.0,
-            "selection_delta_proxy": -0.21239793455177058,
+            "strike": 1660.0,
+            "selection_delta_proxy": -0.2585247074148467,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 1740.0,
-            "selection_delta_proxy": 0.32325962942641445,
-            "state": "selected_proxy_not_observed_delta"
+            "strike": null,
+            "state": "budget_or_directory_limit"
           },
           {
             "side": "P",
@@ -2022,7 +2021,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:UR",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2037,7 +2036,7 @@
       "underlying_contract": "ZC701",
       "expiry_date": "2026-12-11",
       "selection_forward": 801.4,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
         "selection_sigma": 0.25,
@@ -2047,28 +2046,28 @@
             "side": "P",
             "target_delta": -0.25,
             "strike": 790.0,
-            "selection_delta_proxy": -0.21667997866356803,
+            "selection_delta_proxy": -0.13535479556467078,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
             "strike": 810.0,
-            "selection_delta_proxy": 0.2851733546446068,
+            "selection_delta_proxy": 0.20920957115406713,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
             "strike": 780.0,
-            "selection_delta_proxy": -0.07053284592805409,
+            "selection_delta_proxy": -0.018995820901949623,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.1,
             "strike": 820.0,
-            "selection_delta_proxy": 0.10923994826599426,
+            "selection_delta_proxy": 0.04033202093447852,
             "state": "selected_proxy_not_observed_delta"
           }
         ],
@@ -2077,7 +2076,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "CZCE:ZC",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2091,32 +2090,32 @@
       "selected_contract_count": 8,
       "underlying_contract": "AD2702",
       "expiry_date": "2027-01-25",
-      "selection_forward": 19680.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 19525.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.1504,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 18600.0,
-            "selection_delta_proxy": -0.2501538356585452,
+            "strike": 18900.0,
+            "selection_delta_proxy": -0.2623789417638157,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 21000.0,
-            "selection_delta_proxy": 0.24863161058466454,
+            "strike": 20200.0,
+            "selection_delta_proxy": 0.2709799191779257,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 17600.0,
-            "selection_delta_proxy": -0.09852218865025453,
+            "strike": 18300.0,
+            "selection_delta_proxy": -0.10744161531658136,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -2131,7 +2130,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "SHFE:AD",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2145,39 +2144,39 @@
       "selected_contract_count": 30,
       "underlying_contract": "AG2702",
       "expiry_date": "2027-01-25",
-      "selection_forward": 10758.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 10944.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.5281,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 10200.0,
-            "selection_delta_proxy": -0.26155286014481505,
+            "strike": 9800.0,
+            "selection_delta_proxy": -0.24741153147164097,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 11500.0,
-            "selection_delta_proxy": 0.24239490733721808,
+            "strike": 12600.0,
+            "selection_delta_proxy": 0.25531784961511894,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 9600.0,
-            "selection_delta_proxy": -0.09436468938399023,
+            "strike": 8800.0,
+            "selection_delta_proxy": -0.10442070710530904,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.1,
-            "strike": 12100.0,
-            "selection_delta_proxy": 0.10283932526941042,
+            "strike": 14200.0,
+            "selection_delta_proxy": 0.09757397638505927,
             "state": "selected_proxy_not_observed_delta"
           }
         ],
@@ -2186,7 +2185,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "SHFE:AG",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2200,39 +2199,39 @@
       "selected_contract_count": 12,
       "underlying_contract": "AL2702",
       "expiry_date": "2027-01-25",
-      "selection_forward": 20040.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 19800.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.17335,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 18900.0,
-            "selection_delta_proxy": -0.2426774561302788,
+            "strike": 19000.0,
+            "selection_delta_proxy": -0.24166616323512569,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 21400.0,
-            "selection_delta_proxy": 0.2460214530838859,
+            "strike": 20600.0,
+            "selection_delta_proxy": 0.2699830655513249,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 17900.0,
-            "selection_delta_proxy": -0.09617143327542266,
+            "strike": 18300.0,
+            "selection_delta_proxy": -0.0949406049167526,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.1,
-            "strike": 22600.0,
-            "selection_delta_proxy": 0.09762019362142799,
+            "strike": 21400.0,
+            "selection_delta_proxy": 0.10897960586388361,
             "state": "selected_proxy_not_observed_delta"
           }
         ],
@@ -2241,7 +2240,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "SHFE:AL",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2255,18 +2254,18 @@
       "selected_contract_count": 4,
       "underlying_contract": "AO2702",
       "expiry_date": "2027-01-25",
-      "selection_forward": 2594.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 2608.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.15,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 2450.0,
-            "selection_delta_proxy": -0.24777956877806528,
+            "strike": 2500.0,
+            "selection_delta_proxy": -0.20586563149946313,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -2293,7 +2292,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "SHFE:AO",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2307,39 +2306,39 @@
       "selected_contract_count": 16,
       "underlying_contract": "AU2702",
       "expiry_date": "2027-01-25",
-      "selection_forward": 810.58,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 814.42,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.2765,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
             "strike": 768.0,
-            "selection_delta_proxy": -0.25902635091349246,
+            "selection_delta_proxy": -0.2588307979181015,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 864.0,
-            "selection_delta_proxy": 0.2525215180311453,
+            "strike": 872.0,
+            "selection_delta_proxy": 0.25885825437151866,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 728.0,
-            "selection_delta_proxy": -0.10700990349327799,
+            "strike": 720.0,
+            "selection_delta_proxy": -0.09604051185161988,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.1,
-            "strike": 912.0,
-            "selection_delta_proxy": 0.10217371722044233,
+            "strike": 928.0,
+            "selection_delta_proxy": 0.10010213468027279,
             "state": "selected_proxy_not_observed_delta"
           }
         ],
@@ -2348,7 +2347,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "SHFE:AU",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2362,25 +2361,25 @@
       "selected_contract_count": 6,
       "underlying_contract": "BR2702",
       "expiry_date": "2027-01-25",
-      "selection_forward": 16135.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 16295.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.34405,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
             "strike": 15200.0,
-            "selection_delta_proxy": -0.23876557238398155,
+            "selection_delta_proxy": -0.2641482553021519,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 17200.0,
-            "selection_delta_proxy": 0.25218037839433627,
+            "strike": 17800.0,
+            "selection_delta_proxy": 0.2539194263253496,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -2401,7 +2400,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "SHFE:BR",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2415,32 +2414,32 @@
       "selected_contract_count": 8,
       "underlying_contract": "BU2702",
       "expiry_date": "2027-01-25",
-      "selection_forward": 4200.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 4208.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.37929999999999997,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 3950.0,
-            "selection_delta_proxy": -0.23302101245291706,
+            "strike": 3900.0,
+            "selection_delta_proxy": -0.26375155253604865,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 4500.0,
-            "selection_delta_proxy": 0.23446918624605845,
+            "strike": 4650.0,
+            "selection_delta_proxy": 0.250018554229249,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 3750.0,
-            "selection_delta_proxy": -0.09541485532366956,
+            "strike": 3550.0,
+            "selection_delta_proxy": -0.09173789936118615,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -2455,7 +2454,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "SHFE:BU",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2469,18 +2468,18 @@
       "selected_contract_count": 4,
       "underlying_contract": "CU2701",
       "expiry_date": "2026-12-25",
-      "selection_forward": 93740.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 93690.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.2559,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
             "strike": 90000.0,
-            "selection_delta_proxy": -0.21068799575461472,
+            "selection_delta_proxy": -0.21170866765076024,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -2507,7 +2506,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "SHFE:CU",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2521,39 +2520,39 @@
       "selected_contract_count": 14,
       "underlying_contract": "FU2701",
       "expiry_date": "2026-12-18",
-      "selection_forward": 4008.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 3963.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.5126,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 3900.0,
-            "selection_delta_proxy": -0.23716484285048,
+            "strike": 3800.0,
+            "selection_delta_proxy": -0.27712969276015786,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 4100.0,
-            "selection_delta_proxy": 0.28825895879200003,
+            "strike": 4200.0,
+            "selection_delta_proxy": 0.23348153464789612,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 3800.0,
-            "selection_delta_proxy": -0.08423549403209929,
+            "strike": 3600.0,
+            "selection_delta_proxy": -0.09614343507560452,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.1,
-            "strike": 4200.0,
-            "selection_delta_proxy": 0.12053384955818602,
+            "strike": 4400.0,
+            "selection_delta_proxy": 0.09005241533877567,
             "state": "selected_proxy_not_observed_delta"
           }
         ],
@@ -2562,7 +2561,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "SHFE:FU",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2576,25 +2575,25 @@
       "selected_contract_count": 6,
       "underlying_contract": "NI2701",
       "expiry_date": "2026-12-25",
-      "selection_forward": 115420.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 116140.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.23575000000000002,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
             "strike": 112000.0,
-            "selection_delta_proxy": -0.27397812806479804,
+            "selection_delta_proxy": -0.2166984490891346,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
             "strike": 120000.0,
-            "selection_delta_proxy": 0.23660020494437684,
+            "selection_delta_proxy": 0.25455333246985967,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -2615,7 +2614,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "SHFE:NI",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2629,12 +2628,12 @@
       "selected_contract_count": 2,
       "underlying_contract": "OP2702",
       "expiry_date": "2027-01-25",
-      "selection_forward": 3552.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 3536.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.10865,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
@@ -2666,7 +2665,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "SHFE:OP",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2680,18 +2679,18 @@
       "selected_contract_count": 4,
       "underlying_contract": "PB2701",
       "expiry_date": "2026-12-25",
-      "selection_forward": 15415.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 15585.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.1466,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 14800.0,
-            "selection_delta_proxy": -0.21069594864163355,
+            "strike": 15200.0,
+            "selection_delta_proxy": -0.19585292227920026,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -2718,7 +2717,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "SHFE:PB",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2732,12 +2731,12 @@
       "selected_contract_count": 2,
       "underlying_contract": "RB2705",
       "expiry_date": "2027-04-26",
-      "selection_forward": 3022.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 3010.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.1076,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
@@ -2769,7 +2768,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "SHFE:RB",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2783,18 +2782,18 @@
       "selected_contract_count": 4,
       "underlying_contract": "RU2705",
       "expiry_date": "2027-04-26",
-      "selection_forward": 20005.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 20075.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.2396,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 18250.0,
-            "selection_delta_proxy": -0.2501054171292193,
+            "strike": 18500.0,
+            "selection_delta_proxy": -0.26434774958847873,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -2821,7 +2820,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "SHFE:RU",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2835,39 +2834,39 @@
       "selected_contract_count": 10,
       "underlying_contract": "SN2701",
       "expiry_date": "2026-12-25",
-      "selection_forward": 320420.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 320400.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.40779999999999994,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 310000.0,
-            "selection_delta_proxy": -0.2553371633153123,
+            "strike": 305000.0,
+            "selection_delta_proxy": -0.26200343637002665,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 335000.0,
-            "selection_delta_proxy": 0.2049811645434817,
+            "strike": 340000.0,
+            "selection_delta_proxy": 0.24923802327646777,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 300000.0,
-            "selection_delta_proxy": -0.09952956555554016,
+            "strike": 290000.0,
+            "selection_delta_proxy": -0.10616038070639777,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.1,
-            "strike": 345000.0,
-            "selection_delta_proxy": 0.08288697774175685,
+            "strike": 360000.0,
+            "selection_delta_proxy": 0.08560964358877454,
             "state": "selected_proxy_not_observed_delta"
           }
         ],
@@ -2876,7 +2875,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "SHFE:SN",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2890,18 +2889,18 @@
       "selected_contract_count": 4,
       "underlying_contract": "SP2703",
       "expiry_date": "2027-02-22",
-      "selection_forward": 4500.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 4496.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.1588,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 4200.0,
-            "selection_delta_proxy": -0.2528750178084609,
+            "strike": 4300.0,
+            "selection_delta_proxy": -0.25490580200350954,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -2928,7 +2927,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "SHFE:SP",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2942,25 +2941,25 @@
       "selected_contract_count": 6,
       "underlying_contract": "ZN2701",
       "expiry_date": "2026-12-25",
-      "selection_forward": 23620.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 23745.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.1629,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 22800.0,
-            "selection_delta_proxy": -0.24158521642895903,
+            "strike": 23200.0,
+            "selection_delta_proxy": -0.23587245537320667,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 24600.0,
-            "selection_delta_proxy": 0.22647794045691688,
+            "strike": 24200.0,
+            "selection_delta_proxy": 0.2883354639396154,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -2981,7 +2980,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "SHFE:ZN",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -2995,25 +2994,25 @@
       "selected_contract_count": 6,
       "underlying_contract": "BC2701",
       "expiry_date": "2026-12-25",
-      "selection_forward": 84060.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 84100.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.2504,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
             "strike": 81000.0,
-            "selection_delta_proxy": -0.2312868171400666,
+            "selection_delta_proxy": -0.22205772956457293,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
             "strike": 87000.0,
-            "selection_delta_proxy": 0.2641490908111758,
+            "selection_delta_proxy": 0.2602807012750844,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -3034,7 +3033,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "INE:BC",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -3048,18 +3047,18 @@
       "selected_contract_count": 4,
       "underlying_contract": "NR2702",
       "expiry_date": "2027-01-25",
-      "selection_forward": 17140.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 17280.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.26815,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
             "strike": 16200.0,
-            "selection_delta_proxy": -0.250287228281037,
+            "selection_delta_proxy": -0.23405294360403317,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -3086,7 +3085,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "INE:NR",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -3100,39 +3099,39 @@
       "selected_contract_count": 10,
       "underlying_contract": "SC2702",
       "expiry_date": "2027-01-13",
-      "selection_forward": 579.6,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 580.7,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.4338,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 550.0,
-            "selection_delta_proxy": -0.23704731891106978,
+            "strike": 540.0,
+            "selection_delta_proxy": -0.2692653668427438,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 610.0,
-            "selection_delta_proxy": 0.26709085297347057,
+            "strike": 640.0,
+            "selection_delta_proxy": 0.25200136565735176,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 530.0,
-            "selection_delta_proxy": -0.116179013953714,
+            "strike": 495.0,
+            "selection_delta_proxy": -0.1016456814205654,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.1,
-            "strike": 640.0,
-            "selection_delta_proxy": 0.1071578164522316,
+            "strike": 690.0,
+            "selection_delta_proxy": 0.10816149194497854,
             "state": "selected_proxy_not_observed_delta"
           }
         ],
@@ -3141,7 +3140,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "INE:SC",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -3155,39 +3154,39 @@
       "selected_contract_count": 18,
       "underlying_contract": "LC2705",
       "expiry_date": "2027-04-08",
-      "selection_forward": 83680.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 83060.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.3882,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 77000.0,
-            "selection_delta_proxy": -0.2571842595009366,
+            "strike": 73000.0,
+            "selection_delta_proxy": -0.24406823748851703,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 93000.0,
-            "selection_delta_proxy": 0.2530236113089771,
+            "strike": 99000.0,
+            "selection_delta_proxy": 0.24787614077999032,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 70000.0,
-            "selection_delta_proxy": -0.09392790800532458,
+            "strike": 65000.0,
+            "selection_delta_proxy": -0.1118152063465081,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.1,
-            "strike": 102000.0,
-            "selection_delta_proxy": 0.09519686658520721,
+            "strike": 114000.0,
+            "selection_delta_proxy": 0.0938088599510305,
             "state": "selected_proxy_not_observed_delta"
           }
         ],
@@ -3196,7 +3195,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "GFEX:LC",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -3210,39 +3209,39 @@
       "selected_contract_count": 18,
       "underlying_contract": "PD2702",
       "expiry_date": "2027-01-08",
-      "selection_forward": 223.6,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 223.55,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.4351,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 212.0,
-            "selection_delta_proxy": -0.21795751721841738,
+            "strike": 208.0,
+            "selection_delta_proxy": -0.258109809822463,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 236.0,
-            "selection_delta_proxy": 0.23662165589720152,
+            "strike": 244.0,
+            "selection_delta_proxy": 0.257070475748466,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 204.0,
-            "selection_delta_proxy": -0.0941201055752221,
+            "strike": 192.0,
+            "selection_delta_proxy": -0.09648667016260193,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.1,
-            "strike": 244.0,
-            "selection_delta_proxy": 0.11853705593185232,
+            "strike": 264.0,
+            "selection_delta_proxy": 0.09770075271590734,
             "state": "selected_proxy_not_observed_delta"
           }
         ],
@@ -3251,7 +3250,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "GFEX:PD",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -3265,32 +3264,32 @@
       "selected_contract_count": 8,
       "underlying_contract": "PS2704",
       "expiry_date": "2027-03-05",
-      "selection_forward": 30495.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 30845.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.31779999999999997,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 28500.0,
-            "selection_delta_proxy": -0.2682147750432733,
+            "strike": 28000.0,
+            "selection_delta_proxy": -0.23957392738476224,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 33500.0,
-            "selection_delta_proxy": 0.2376768140927275,
+            "strike": 34500.0,
+            "selection_delta_proxy": 0.2567109387857338,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 26500.0,
-            "selection_delta_proxy": -0.11165005740911005,
+            "strike": 25500.0,
+            "selection_delta_proxy": -0.09383327730482538,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -3305,7 +3304,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "GFEX:PS",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -3319,39 +3318,39 @@
       "selected_contract_count": 16,
       "underlying_contract": "PT2702",
       "expiry_date": "2027-01-08",
-      "selection_forward": 328.45,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 331.9,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.4486,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 312.0,
-            "selection_delta_proxy": -0.22580743636672373,
+            "strike": 308.0,
+            "selection_delta_proxy": -0.2564756316461233,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 344.0,
-            "selection_delta_proxy": 0.2710780919167347,
+            "strike": 364.0,
+            "selection_delta_proxy": 0.2524244237225818,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "P",
             "target_delta": -0.1,
-            "strike": 300.0,
-            "selection_delta_proxy": -0.09680996821707866,
+            "strike": 284.0,
+            "selection_delta_proxy": -0.09751844591206305,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.1,
-            "strike": 360.0,
-            "selection_delta_proxy": 0.10677548421207339,
+            "strike": 392.0,
+            "selection_delta_proxy": 0.10511108439499389,
             "state": "selected_proxy_not_observed_delta"
           }
         ],
@@ -3360,7 +3359,7 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "GFEX:PT",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
@@ -3374,25 +3373,25 @@
       "selected_contract_count": 6,
       "underlying_contract": "SI2702",
       "expiry_date": "2027-01-08",
-      "selection_forward": 8335.0,
-      "selection_forward_date": "2026-12-09",
+      "selection_forward": 8360.0,
+      "selection_forward_date": "2026-12-10",
       "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
       "sampling": {
-        "selection_sigma": 0.25,
-        "sigma_source": "fixed_25pct_selection_assumption",
+        "selection_sigma": 0.1382,
+        "sigma_source": "previous_sample_median_IV",
         "wing_selection": [
           {
             "side": "P",
             "target_delta": -0.25,
-            "strike": 8000.0,
-            "selection_delta_proxy": -0.27153163876286623,
+            "strike": 8100.0,
+            "selection_delta_proxy": -0.20311959809297275,
             "state": "selected_proxy_not_observed_delta"
           },
           {
             "side": "C",
             "target_delta": 0.25,
-            "strike": 8800.0,
-            "selection_delta_proxy": 0.2352674756196101,
+            "strike": 8600.0,
+            "selection_delta_proxy": 0.239751182433594,
             "state": "selected_proxy_not_observed_delta"
           },
           {
@@ -3413,15 +3412,15 @@
       "full_chain": false,
       "selection_price_field": "settle",
       "selection_price_timestamp": null,
-      "selection_open_interest_date": "2026-12-09",
+      "selection_open_interest_date": "2026-12-10",
       "product_key": "GFEX:SI",
       "directory_scope": "selected_active_underlying_only",
       "directory_source": "WindPy.wset.optionchain"
     }
   ],
-  "directory_contract_count": 5280,
-  "universe_contract_count": 474,
-  "quote_contract_count": 474,
+  "directory_contract_count": 5244,
+  "universe_contract_count": 472,
+  "quote_contract_count": 472,
   "quote_coverage_complete": true,
   "coverage": {
     "expected_product_count": 64,
@@ -3502,26 +3501,76 @@
     "skipped_products": [],
     "undated_contracts": [],
     "field_availability": {
-      "status": "complete",
-      "contract_count": 474,
-      "complete_contract_count": 474,
-      "missing_by_field": {}
+      "status": "partial",
+      "contract_count": 472,
+      "complete_contract_count": 425,
+      "missing_by_field": {
+        "close": [
+          "AP705C4250.CZC",
+          "AP705C4300.CZC",
+          "AP705P4300.CZC",
+          "AP705P5500.CZC",
+          "CJ705C4900.CZC",
+          "CJ705P6100.CZC",
+          "CJ705P6700.CZC",
+          "LC2705-C-65000.GFE",
+          "LC2705-C-70000.GFE",
+          "LC2705-C-73000.GFE",
+          "LC2705-C-99000.GFE",
+          "MA703C2600.CZC",
+          "MA703P3450.CZC",
+          "OI703C8900.CZC",
+          "OI703P10200.CZC",
+          "PD2702-C-192.GFE",
+          "PD2702-C-208.GFE",
+          "PD2702-C-216.GFE",
+          "PL702C8300.CZC",
+          "PL702P8300.CZC",
+          "PL702P8700.CZC",
+          "PS2704-C-25500.GFE",
+          "PT2702-C-284.GFE",
+          "PT2702-C-308.GFE",
+          "PT2702-P-284.GFE",
+          "PX703C7700.CZC",
+          "PX703C8200.CZC",
+          "PX703C8800.CZC",
+          "PX703P7700.CZC",
+          "PX703P8200.CZC",
+          "PX703P8800.CZC",
+          "RM703C2050.CZC",
+          "RM703P2350.CZC",
+          "RM703P2450.CZC",
+          "SH703C1440.CZC",
+          "SH703P1660.CZC",
+          "UR703C1660.CZC",
+          "ZC701C780.CZC",
+          "ZC701C790.CZC",
+          "ZC701C800.CZC",
+          "ZC701C810.CZC",
+          "ZC701C820.CZC",
+          "ZC701P780.CZC",
+          "ZC701P790.CZC",
+          "ZC701P800.CZC",
+          "ZC701P810.CZC",
+          "ZC701P820.CZC"
+        ]
+      }
     }
   },
   "quality": {
     "collection_scope": "core_v1",
     "analytics_scope": "sampled_strikes",
-    "trade_date": "2026-12-09",
-    "record_count": 474,
-    "unique_contract_count": 474,
+    "trade_date": "2026-12-10",
+    "record_count": 472,
+    "unique_contract_count": 472,
     "source_date_match_pct": 1.0,
     "underlying_settle_coverage": 1.0,
     "expiry_coverage": 1.0,
     "exercise_style_coverage": 1.0,
-    "iv_coverage": 0.7890295358649789,
-    "vendor_greeks_coverage": 0.9767932489451476,
+    "iv_coverage": 0.2563559322033898,
+    "vendor_greeks_coverage": 0.2966101694915254,
     "model_greeks_coverage": 0.0,
-    "bid_ask_coverage": 0.9409282700421941,
+    "bid_ask_coverage": 0.923728813559322,
     "open_interest_coverage": 1.0,
     "series_count": 64,
     "balanced_call_put_series_pct": 1.0,
@@ -3530,8 +3579,8 @@
     "successful_product_count": 64,
     "product_coverage": 1.0,
     "full_product_scope_verified": true,
-    "universe_contract_count": 474,
-    "quote_contract_count": 474,
+    "universe_contract_count": 472,
+    "quote_contract_count": 472,
     "quote_coverage_complete": true,
     "universe_source": "wind_optionchain_active_underlying",
     "all_inputs_ifind": false,
@@ -3541,13 +3590,14 @@
     "positioning_ready": false,
     "execution_ready": false,
     "model_greeks_ready": false,
-    "vendor_risk_available": true,
+    "vendor_risk_available": false,
     "vendor_risk_units_as_reported": false,
     "dealer_gamma_direction_known": false,
     "status": "core_available",
     "limitations": [
-      "surface_ready blocked: iv_coverage=0.7890 < 0.8000",
+      "surface_ready blocked: iv_coverage=0.2564 < 0.8000",
       "model_greeks_ready blocked: model_greeks_coverage=0.0000 < 0.8000",
+      "vendor_risk_available blocked: vendor_greeks_coverage=0.2966 < 0.8000",
       "vendor risk units: see per-record explicit conversion metadata",
       "dealer_gamma_direction_known=false; dealer Gamma direction is not observed or inferred",
       "IV surface and skew are not generated or inferred by this quality assessment",
@@ -3557,462 +3607,462 @@
   "book_scope": "core_v1 last observed day-session tick through 15:00 Asia/Shanghai",
   "storage_format": "product_shards_gzip",
   "records_sharded": true,
-  "record_count": 474,
+  "record_count": 472,
   "shard_count": 64,
   "full_snapshot": {
-    "path": "snapshots/2026-12-09.json.gz",
-    "record_count": 474,
-    "sha256": "5d8601fbc8a6fc27c2907bc023c80a8339ac4180b29de2b0152fa443626bd39e",
+    "path": "snapshots/2026-12-10.json.gz",
+    "record_count": 472,
+    "sha256": "b74facbb1bf5efadc4d311106a29501a0cbf53bb77ff6feff2012d89c7fda099",
     "retention_trading_days": 20
   },
   "shards": [
     {
       "exchange": "CZCE",
       "product": "AP",
-      "path": "latest_shards/2026-12-09/CZCE/AP.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/AP.json.gz",
       "record_count": 8,
-      "sha256": "d2e373f1b617ad03303cdbaeec891595e5bf0386e6d33b4ecfb57348946b8f93"
+      "sha256": "9fd662f845c0b5e2cba24c9b5b717e5e1bd56e89e78961fc63066fbc6953f506"
     },
     {
       "exchange": "CZCE",
       "product": "CF",
-      "path": "latest_shards/2026-12-09/CZCE/CF.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/CF.json.gz",
       "record_count": 4,
-      "sha256": "8a91df8c90463f3ca0848cfc86150c652d2496f9148349a2cbac5ad6372731d2"
+      "sha256": "e156151c5cd7b338db82cdd9967ec02cfb8da75f0ac46dcc0f163df665ef641c"
     },
     {
       "exchange": "CZCE",
       "product": "CJ",
-      "path": "latest_shards/2026-12-09/CZCE/CJ.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/CJ.json.gz",
       "record_count": 10,
-      "sha256": "14559b6c3dae40588a969aac22b8976540d20a9387a65cc29ba4324209e5b7d8"
+      "sha256": "08fbc748aeb132845d8b2714fe2bdf5253781515e9c999d0e22b72fa3186e589"
     },
     {
       "exchange": "CZCE",
       "product": "FG",
-      "path": "latest_shards/2026-12-09/CZCE/FG.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/FG.json.gz",
       "record_count": 10,
-      "sha256": "1a4b98e8f1f9275c5937aad0bba1eb994f011e445e371df4c5d6664d5b6ddcde"
+      "sha256": "6a2b8dc41a13bdaed0ba235df4ba25d1b1ab5c39176193e3093bfed779c36401"
     },
     {
       "exchange": "CZCE",
       "product": "MA",
-      "path": "latest_shards/2026-12-09/CZCE/MA.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/MA.json.gz",
       "record_count": 8,
-      "sha256": "e38dce36623ee877d164db106c4f7f055a48c427cb523212f9a06586ba84937d"
+      "sha256": "d98af1ef8438e4b90cb0447773eed8f24b7f4e48c14f006e099d412914aa42cb"
     },
     {
       "exchange": "CZCE",
       "product": "OI",
-      "path": "latest_shards/2026-12-09/CZCE/OI.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/OI.json.gz",
       "record_count": 8,
-      "sha256": "7c64032d5263e9eb9a633a281dee83ba55fd0eafa47a37a7b9ed3c8f872007f4"
+      "sha256": "5f2acd1d64d813b3f76584c36e228b8fd5dc74f679d3366f4f1dbaf3ef259863"
     },
     {
       "exchange": "CZCE",
       "product": "PF",
-      "path": "latest_shards/2026-12-09/CZCE/PF.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/PF.json.gz",
       "record_count": 4,
-      "sha256": "574dfdf97bf3417b2606a0744a3f5a8240682ba84c46bc4735437a0dfe5bc869"
+      "sha256": "e8f956afc586ac7b86232bfe6d147a5f7a415c36d66281d4436abaf69e35d975"
     },
     {
       "exchange": "CZCE",
       "product": "PK",
-      "path": "latest_shards/2026-12-09/CZCE/PK.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/PK.json.gz",
       "record_count": 4,
-      "sha256": "28c72ae7a87651f9cab939e4a3c14d3781264302cc8c886455d2f2f6ea1aa0ec"
+      "sha256": "db65b1c88475acba51419be3cfe9a67701fae94ce0b11112e6d58aad4b9cb550"
     },
     {
       "exchange": "CZCE",
       "product": "PL",
-      "path": "latest_shards/2026-12-09/CZCE/PL.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/PL.json.gz",
       "record_count": 4,
-      "sha256": "6557d0ed159ca70ff6be433817e06ddf01a22e83aebf04690d6ff45aecbc8889"
+      "sha256": "0cef59c292c839e5a8624a9f3c88f32a0418ccab9dcf5fbada108a98a0462e10"
     },
     {
       "exchange": "CZCE",
       "product": "PR",
-      "path": "latest_shards/2026-12-09/CZCE/PR.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/PR.json.gz",
       "record_count": 4,
-      "sha256": "79573bc725c31fb40c855b7806c117026a7798152c204688bee09d8331da1900"
+      "sha256": "d3e69ce90402c6fb691e08ac7c90e7267a91568680ca39e85c0531fe3b1e80d9"
     },
     {
       "exchange": "CZCE",
       "product": "PX",
-      "path": "latest_shards/2026-12-09/CZCE/PX.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/PX.json.gz",
       "record_count": 6,
-      "sha256": "a1291c4c46a90c1207394ce4de8d566dbcc70c7023baa5ced29d30c3d07f2226"
+      "sha256": "a50b76faa77c70ee6a67d6583299145e2ded4464ad8bd07a99d924a47123f516"
     },
     {
       "exchange": "CZCE",
       "product": "RM",
-      "path": "latest_shards/2026-12-09/CZCE/RM.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/RM.json.gz",
       "record_count": 10,
-      "sha256": "cf2c4b8e4257ebc487dee50a3dc23522286735b6f20a82c68100d4439ee69bf3"
+      "sha256": "767bb64b521cd6fade90fb81374229428d03541b822df4b9e03c8d288ed468be"
     },
     {
       "exchange": "CZCE",
       "product": "SA",
-      "path": "latest_shards/2026-12-09/CZCE/SA.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/SA.json.gz",
       "record_count": 8,
-      "sha256": "f6954d21e463ef2a6565ebe0489ed8dc5cc1ba645f3c67fef2ce60dd42fd962e"
+      "sha256": "aae2888d3387914afee3d3611ba31f542bf30454b092dc4b8dc5a6ef79e524b7"
     },
     {
       "exchange": "CZCE",
       "product": "SF",
-      "path": "latest_shards/2026-12-09/CZCE/SF.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/SF.json.gz",
       "record_count": 2,
-      "sha256": "809c9511f9336d78400e1a2990224c8a55d0131549eb76e494ebc912ebc2ee10"
+      "sha256": "ebf6256074549be221f239a9fd4e362cbf8566b28c9acf4d8fde0f87857739f1"
     },
     {
       "exchange": "CZCE",
       "product": "SH",
-      "path": "latest_shards/2026-12-09/CZCE/SH.json.gz",
-      "record_count": 10,
-      "sha256": "a28d6655243af98a9133b91f3f6ab70ab0cbc50004dc24b383c848e85c33daaf"
+      "path": "latest_shards/2026-12-10/CZCE/SH.json.gz",
+      "record_count": 6,
+      "sha256": "4e9ea1e85501f152218ae66d2276fa9c3075373d5cc90b56a1d4c988e96811a2"
     },
     {
       "exchange": "CZCE",
       "product": "SM",
-      "path": "latest_shards/2026-12-09/CZCE/SM.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/SM.json.gz",
       "record_count": 2,
-      "sha256": "2a497379e86938590acb82779b671793dc759c9b3412564bc96eebdee3f52632"
+      "sha256": "5974776e3db00c0b83a795d9c44db3bc572b3e464fd856754988dcea30bb76b1"
     },
     {
       "exchange": "CZCE",
       "product": "SR",
-      "path": "latest_shards/2026-12-09/CZCE/SR.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/SR.json.gz",
       "record_count": 2,
-      "sha256": "05f0a5bb9dbc1820c94c722c452174edf072b9d45b65dee5ef493f47f5cfdf8a"
+      "sha256": "7ec0cc8ae586a75b5c15b54ab3dc0b8f79a5b206c6cf55d5a4d84ef586be1874"
     },
     {
       "exchange": "CZCE",
       "product": "TA",
-      "path": "latest_shards/2026-12-09/CZCE/TA.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/TA.json.gz",
       "record_count": 6,
-      "sha256": "f08f864b0bdc51df59c75d4623efebb868bf6098a102722184f0ab65e1a56d47"
+      "sha256": "b0a0ab8e2869d2abe314ef34e4bc0b62c3f76efcf4d47d3defbb6e750b5fb5cd"
     },
     {
       "exchange": "CZCE",
       "product": "UR",
-      "path": "latest_shards/2026-12-09/CZCE/UR.json.gz",
-      "record_count": 6,
-      "sha256": "b377094f87c90a8407212cd9b433b28e57d90e188b52e09e65dda099126e9fae"
+      "path": "latest_shards/2026-12-10/CZCE/UR.json.gz",
+      "record_count": 4,
+      "sha256": "b2f543d042577ee11b856d670a574b8ea74d0e98f9f049e0a103fdf22e4e7b13"
     },
     {
       "exchange": "CZCE",
       "product": "ZC",
-      "path": "latest_shards/2026-12-09/CZCE/ZC.json.gz",
+      "path": "latest_shards/2026-12-10/CZCE/ZC.json.gz",
       "record_count": 10,
-      "sha256": "217c6b7747e132b778b4796505328226903a3e571d9fb93b3bb7b1a39b191eb4"
+      "sha256": "139a33e9d0b4b8fcec011f93fb3157066c087f6cc137c3b7bc8dcab2802a0bdf"
     },
     {
       "exchange": "DCE",
       "product": "A",
-      "path": "latest_shards/2026-12-09/DCE/A.json.gz",
+      "path": "latest_shards/2026-12-10/DCE/A.json.gz",
       "record_count": 6,
-      "sha256": "226974e95e8c421123e795410cb04444789580cf5b43a36a6f3370a5c3d9bf83"
+      "sha256": "b10feabb6b240fe386f7024b199fb4ba28708f7c2ad7d414b3c63b4f3e7a3b96"
     },
     {
       "exchange": "DCE",
       "product": "B",
-      "path": "latest_shards/2026-12-09/DCE/B.json.gz",
+      "path": "latest_shards/2026-12-10/DCE/B.json.gz",
       "record_count": 4,
-      "sha256": "bdafaf8f5e2cd5a624b047a5b6859f25a83e1eea1d3f58ef78c6749997893efb"
+      "sha256": "7e8b7fe3a8905de1ddd5a8433aa482a87880e465e0d8f89da1cbfe77cbfb72e8"
     },
     {
       "exchange": "DCE",
       "product": "BZ",
-      "path": "latest_shards/2026-12-09/DCE/BZ.json.gz",
+      "path": "latest_shards/2026-12-10/DCE/BZ.json.gz",
       "record_count": 6,
-      "sha256": "033409e79d0b531722b522c7ffc6a2356f4bd57ff8b840a8f04a7765ce5c6808"
+      "sha256": "db6d0811c4ed57ef761260bf086168e23dcb8b670c388ff6065412a7cb1f946e"
     },
     {
       "exchange": "DCE",
       "product": "C",
-      "path": "latest_shards/2026-12-09/DCE/C.json.gz",
+      "path": "latest_shards/2026-12-10/DCE/C.json.gz",
       "record_count": 12,
-      "sha256": "980ecbb026f48efeee97db005081cae4e37afe2a6bc7f24e850972717a13db11"
+      "sha256": "7746ef3489b5aa347cfced74d05de3e48532da3e6ff7a1a110ee73b33664897d"
     },
     {
       "exchange": "DCE",
       "product": "CS",
-      "path": "latest_shards/2026-12-09/DCE/CS.json.gz",
+      "path": "latest_shards/2026-12-10/DCE/CS.json.gz",
       "record_count": 2,
-      "sha256": "b40d2eecfec1c367ee50dc0cdc0f36723d7ed81e2dfb970791ff4bfb17c342f1"
+      "sha256": "2e523fe71edeafe47d22bc667090280174699f015654efeae55a8669fc17248a"
     },
     {
       "exchange": "DCE",
       "product": "EB",
-      "path": "latest_shards/2026-12-09/DCE/EB.json.gz",
+      "path": "latest_shards/2026-12-10/DCE/EB.json.gz",
       "record_count": 8,
-      "sha256": "73ca9b54e2e4343b05c47af47dd8121cac29c58d541e9e23fa016b32f1545b3b"
+      "sha256": "4f9ccf445f7b81d8af5203cb13e35f3af806687b3e39b1b9255b0b7d93561365"
     },
     {
       "exchange": "DCE",
       "product": "EG",
-      "path": "latest_shards/2026-12-09/DCE/EG.json.gz",
+      "path": "latest_shards/2026-12-10/DCE/EG.json.gz",
       "record_count": 8,
-      "sha256": "6511f7e2d27299226281184a21a02e51edb863130747b08a0f9bc69103b40adc"
+      "sha256": "791ac20debcf874770a2a6029e62a650cb5564461294a82c54f0e1d2a0f3e39c"
     },
     {
       "exchange": "DCE",
       "product": "I",
-      "path": "latest_shards/2026-12-09/DCE/I.json.gz",
+      "path": "latest_shards/2026-12-10/DCE/I.json.gz",
       "record_count": 4,
-      "sha256": "34ca3a255f51b1a91d358f2117fc63ae95eeef9ef3814537c7bb50502908c2cf"
+      "sha256": "97d955fc63cc5f28b4564a5791b23acd2e77989574d04f0828c354f4e4b9782b"
     },
     {
       "exchange": "DCE",
       "product": "JD",
-      "path": "latest_shards/2026-12-09/DCE/JD.json.gz",
+      "path": "latest_shards/2026-12-10/DCE/JD.json.gz",
       "record_count": 4,
-      "sha256": "4c72dfd929ebf8af73464e0645d41d28d7d8e7ea0637c7bdc4674ea0aae0e2be"
+      "sha256": "3d9fbfec711ddd316302678d680a65133c0fdcbaac48dcd4d952eacad6121735"
     },
     {
       "exchange": "DCE",
       "product": "JM",
-      "path": "latest_shards/2026-12-09/DCE/JM.json.gz",
+      "path": "latest_shards/2026-12-10/DCE/JM.json.gz",
       "record_count": 8,
-      "sha256": "05e17ef662c0c443e25d9879e399e4cfcb4f19ddb2cd458d6813a9d8aa9a1517"
+      "sha256": "0036c02e255c74984e5612d8e4fabe772b8ea865268d66c298ead7889497a325"
     },
     {
       "exchange": "DCE",
       "product": "L",
-      "path": "latest_shards/2026-12-09/DCE/L.json.gz",
+      "path": "latest_shards/2026-12-10/DCE/L.json.gz",
       "record_count": 8,
-      "sha256": "e3f0be8bf32d61fb5faa93f11689bef05137c6b60ec1c8e6d749530f56182930"
+      "sha256": "7d92603c6b7977d8db0d3ad62f4097a5f999c5246a1b1bb3fcdd99d7e91a1e1e"
     },
     {
       "exchange": "DCE",
       "product": "LG",
-      "path": "latest_shards/2026-12-09/DCE/LG.json.gz",
+      "path": "latest_shards/2026-12-10/DCE/LG.json.gz",
       "record_count": 2,
-      "sha256": "f780090619bf3ddb6daf165927f157ba8c048acdf6107fefa7671f27ded9675e"
+      "sha256": "7b2f6c3538022f1a58c2f4bcff858215eab7c5cbde42d7de677758419f9b2a35"
     },
     {
       "exchange": "DCE",
       "product": "LH",
-      "path": "latest_shards/2026-12-09/DCE/LH.json.gz",
-      "record_count": 6,
-      "sha256": "c9a0f27f4afe223645e835a71ed73e19f767d8babe7f21e78619fd4e1795ae54"
+      "path": "latest_shards/2026-12-10/DCE/LH.json.gz",
+      "record_count": 8,
+      "sha256": "4004d82f4621caf7836f2215b487e0a005a2f1b93a6e0bc3512f0c3bfb5bfdd1"
     },
     {
       "exchange": "DCE",
       "product": "M",
-      "path": "latest_shards/2026-12-09/DCE/M.json.gz",
+      "path": "latest_shards/2026-12-10/DCE/M.json.gz",
       "record_count": 6,
-      "sha256": "dc241fe01b057f355e19c207772d5d4f0f70d3afbdddf3ab916cff4faabe65b5"
+      "sha256": "fde46924e53b0a74733d6b8b7fecf17976780f63439c02acdffc2d5087e923d8"
     },
     {
       "exchange": "DCE",
       "product": "P",
-      "path": "latest_shards/2026-12-09/DCE/P.json.gz",
-      "record_count": 4,
-      "sha256": "93b6029d3f12b49982e4fb8d433b16aa23efe602e9f318f99b583d4680514bd8"
+      "path": "latest_shards/2026-12-10/DCE/P.json.gz",
+      "record_count": 6,
+      "sha256": "3a7ba86c921a4a5da6dfb437c1ccaf6cad50cf15a20dc0fe99f4b15029848903"
     },
     {
       "exchange": "DCE",
       "product": "PG",
-      "path": "latest_shards/2026-12-09/DCE/PG.json.gz",
+      "path": "latest_shards/2026-12-10/DCE/PG.json.gz",
       "record_count": 12,
-      "sha256": "ff09789467ae133368c9b72eecd00c49187cac16a22c6063294404d1d7c252e8"
+      "sha256": "662b9f98e82a6a8a069d420f3e438b397b2010c1a6e944cbb0a143c2e39b1f81"
     },
     {
       "exchange": "DCE",
       "product": "PP",
-      "path": "latest_shards/2026-12-09/DCE/PP.json.gz",
+      "path": "latest_shards/2026-12-10/DCE/PP.json.gz",
       "record_count": 8,
-      "sha256": "41e4961e652e4bde9daa31ebcfd379a42af9d195fb2a387e5fa0b4a76cc12740"
+      "sha256": "6343aae7e800b41f3796dd4f5160bd39705ff159dda69152236d445ac119ce5c"
     },
     {
       "exchange": "DCE",
       "product": "V",
-      "path": "latest_shards/2026-12-09/DCE/V.json.gz",
+      "path": "latest_shards/2026-12-10/DCE/V.json.gz",
       "record_count": 6,
-      "sha256": "b3e4a08b364838a7cfc7e5a24f78d1222645fe84397643cc4accdcbc0c882ee7"
+      "sha256": "9f99e1ece36bc124fc32eddfc4609aa0fdc091a7a14d1d295263b2fc51f6d83b"
     },
     {
       "exchange": "DCE",
       "product": "Y",
-      "path": "latest_shards/2026-12-09/DCE/Y.json.gz",
+      "path": "latest_shards/2026-12-10/DCE/Y.json.gz",
       "record_count": 8,
-      "sha256": "c5f96034a4c45f4b5440b39a690e821737786e30b93c02b9d335de4942c43942"
+      "sha256": "5919c1caeef72ae8caaf294172c8d6f121eb0af3a378e37176c11e69032a8307"
     },
     {
       "exchange": "GFEX",
       "product": "LC",
-      "path": "latest_shards/2026-12-09/GFEX/LC.json.gz",
+      "path": "latest_shards/2026-12-10/GFEX/LC.json.gz",
       "record_count": 18,
-      "sha256": "88d90b2066a0e767641c4523e085a172fdf76d4e4644f23a6ec83db04416563d"
+      "sha256": "bb6ca9699df800e900c4068bdff224f50675e4f306d84d7573aa7a4bd2a4a888"
     },
     {
       "exchange": "GFEX",
       "product": "PD",
-      "path": "latest_shards/2026-12-09/GFEX/PD.json.gz",
+      "path": "latest_shards/2026-12-10/GFEX/PD.json.gz",
       "record_count": 18,
-      "sha256": "480b6446ba69e9e28237233d67848379c3d5d8c4f8ad633a5723f53d9b30abb2"
+      "sha256": "0a1adf125875fb598229349b4b366700b3d6948b57549a28ff3ffb5bdd7361f9"
     },
     {
       "exchange": "GFEX",
       "product": "PS",
-      "path": "latest_shards/2026-12-09/GFEX/PS.json.gz",
+      "path": "latest_shards/2026-12-10/GFEX/PS.json.gz",
       "record_count": 8,
-      "sha256": "f37ad4ef426e58f770724f3869b82a7d2eeb82a3c7fe49c9226ce341444d466d"
+      "sha256": "96643d16bd28a05f287b2d16b43a6cac73d8d2640696c0cfab175a00a4e2c086"
     },
     {
       "exchange": "GFEX",
       "product": "PT",
-      "path": "latest_shards/2026-12-09/GFEX/PT.json.gz",
+      "path": "latest_shards/2026-12-10/GFEX/PT.json.gz",
       "record_count": 16,
-      "sha256": "a7d4c3929aeaf578f5405e392182e0c7f5b37cf3fc8ad8e903d0e31e8de9214c"
+      "sha256": "df845d73419e637a69507db06918391f49399271783ec686e56f0f3cd0c1d7ee"
     },
     {
       "exchange": "GFEX",
       "product": "SI",
-      "path": "latest_shards/2026-12-09/GFEX/SI.json.gz",
+      "path": "latest_shards/2026-12-10/GFEX/SI.json.gz",
       "record_count": 6,
-      "sha256": "15f7d000191b32ff479c39904734c6851e65c6ef903dd172474780a1b19de4c5"
+      "sha256": "c53f073a1b52020429405e6e7a75ab69b45cfb79a5cd829b49676b210b4b6993"
     },
     {
       "exchange": "INE",
       "product": "BC",
-      "path": "latest_shards/2026-12-09/INE/BC.json.gz",
+      "path": "latest_shards/2026-12-10/INE/BC.json.gz",
       "record_count": 6,
-      "sha256": "9f5ba767a2a0365181172ac65d944d53c72402cce7016b3039f19814c70547ac"
+      "sha256": "03c19f88e4be28c054ea05bf65fea4fd9bd54c45601273009e2bd35260de2e08"
     },
     {
       "exchange": "INE",
       "product": "NR",
-      "path": "latest_shards/2026-12-09/INE/NR.json.gz",
+      "path": "latest_shards/2026-12-10/INE/NR.json.gz",
       "record_count": 4,
-      "sha256": "cb468ab226b4cd02d73fc70fb87219748ffea4a261d9a4a1059a82022901520b"
+      "sha256": "a5e2b3f47efd00c3038be8faa5bcea391b71f0b6926090ee0db61f13b95b9ee6"
     },
     {
       "exchange": "INE",
       "product": "SC",
-      "path": "latest_shards/2026-12-09/INE/SC.json.gz",
+      "path": "latest_shards/2026-12-10/INE/SC.json.gz",
       "record_count": 10,
-      "sha256": "ccc964e3ea41dd7c80fbba4e66cc5e482377b0abe1a91e5fc1dff11f156f73f5"
+      "sha256": "cea3ca32a036a15971bc8ad0c8bef49bd49be555446066ae21c72c6a3d54d7d0"
     },
     {
       "exchange": "SHFE",
       "product": "AD",
-      "path": "latest_shards/2026-12-09/SHFE/AD.json.gz",
+      "path": "latest_shards/2026-12-10/SHFE/AD.json.gz",
       "record_count": 8,
-      "sha256": "ae14ca25b8ae82f3ceee7d71a3bd0c7f459b943cf53e4d8334d052097355d5c5"
+      "sha256": "55e1bebef4a4532a71beec36fd80b9697780b76f2cc7008c6aae69109da1ce2a"
     },
     {
       "exchange": "SHFE",
       "product": "AG",
-      "path": "latest_shards/2026-12-09/SHFE/AG.json.gz",
+      "path": "latest_shards/2026-12-10/SHFE/AG.json.gz",
       "record_count": 30,
-      "sha256": "f28e84c63e6a45b763325c766de21349c53fc0ad6e065a44a830b7d18ce61767"
+      "sha256": "9a81ad74f46fcc491686befc5dc569c23c9e24bcbd9f4a86512bd217d9cb76a7"
     },
     {
       "exchange": "SHFE",
       "product": "AL",
-      "path": "latest_shards/2026-12-09/SHFE/AL.json.gz",
+      "path": "latest_shards/2026-12-10/SHFE/AL.json.gz",
       "record_count": 12,
-      "sha256": "4a988b6556d62b68e4b853d3f25bed100b6045a6d5a3d1015f63bd23151b4666"
+      "sha256": "241ec27b7ef45d0940e6129fabf16df90496bbb51655bd944eeae1a7dc7762af"
     },
     {
       "exchange": "SHFE",
       "product": "AO",
-      "path": "latest_shards/2026-12-09/SHFE/AO.json.gz",
+      "path": "latest_shards/2026-12-10/SHFE/AO.json.gz",
       "record_count": 4,
-      "sha256": "76621f63c2c6511906ea4a3132c786ad59810f7aa371badfb198f5011a35a854"
+      "sha256": "7513e05dee1fad6f317d9c19dcf939c2e880a1cc71c1c636bcd4c95027d7d7b4"
     },
     {
       "exchange": "SHFE",
       "product": "AU",
-      "path": "latest_shards/2026-12-09/SHFE/AU.json.gz",
+      "path": "latest_shards/2026-12-10/SHFE/AU.json.gz",
       "record_count": 16,
-      "sha256": "b66fa5d56c8e9d9c2907d9fb3c08cb01e985426b0c2b6783afa774c9fc7dada7"
+      "sha256": "85d4a850ab58d5e7e3126aed710e9d99b42b6a004561204cdc64d62fb770791b"
     },
     {
       "exchange": "SHFE",
       "product": "BR",
-      "path": "latest_shards/2026-12-09/SHFE/BR.json.gz",
+      "path": "latest_shards/2026-12-10/SHFE/BR.json.gz",
       "record_count": 6,
-      "sha256": "2d77a0a8ec25471a130a6c3431e3b0636eef8c99b3a0beb4dbdbdfe56f91d274"
+      "sha256": "278ac4353ce361eb3bebcd6afc577e1af78a8c2e23b5274163b61fb993556b16"
     },
     {
       "exchange": "SHFE",
       "product": "BU",
-      "path": "latest_shards/2026-12-09/SHFE/BU.json.gz",
+      "path": "latest_shards/2026-12-10/SHFE/BU.json.gz",
       "record_count": 8,
-      "sha256": "bda2a404795daa22c84a7e0a4841c1a0f9552d2872c5c3a721df2430664b570b"
+      "sha256": "6855080862249fc9e45464126f3913a528f12b32750d31b8e0832e183f2baba7"
     },
     {
       "exchange": "SHFE",
       "product": "CU",
-      "path": "latest_shards/2026-12-09/SHFE/CU.json.gz",
+      "path": "latest_shards/2026-12-10/SHFE/CU.json.gz",
       "record_count": 4,
-      "sha256": "2aeb65908e5e2ed95b1deefd336911a591701ba5ce5ebaa2a1ad74b625245b32"
+      "sha256": "58cca2a8bef5d9ea5080e8e87d073da14cc2055b079fcc34875433353ab69ebd"
     },
     {
       "exchange": "SHFE",
       "product": "FU",
-      "path": "latest_shards/2026-12-09/SHFE/FU.json.gz",
+      "path": "latest_shards/2026-12-10/SHFE/FU.json.gz",
       "record_count": 14,
-      "sha256": "adc28d4d14d2404fabe88cd0840d5ccb87bab6401627793f8a00a46c181b6280"
+      "sha256": "c5bbbccea490e5ec759d31e7c369153755901eb262e5f0636b17c8d21349253c"
     },
     {
       "exchange": "SHFE",
       "product": "NI",
-      "path": "latest_shards/2026-12-09/SHFE/NI.json.gz",
+      "path": "latest_shards/2026-12-10/SHFE/NI.json.gz",
       "record_count": 6,
-      "sha256": "63c9aca6772fe01c1c66664578b2bacd3b2f97f9849a80157541604c4b331188"
+      "sha256": "23b0073112f9d63016adbf1977706a3c0a07569b93731e7eefc3e7d755eff1a3"
     },
     {
       "exchange": "SHFE",
       "product": "OP",
-      "path": "latest_shards/2026-12-09/SHFE/OP.json.gz",
+      "path": "latest_shards/2026-12-10/SHFE/OP.json.gz",
       "record_count": 2,
-      "sha256": "c78a45a94a8a4a19a1b7010b12c009522d9eb06dc3b14700948529d66113d8e8"
+      "sha256": "8efd64e02361f9da8dc764da57d74b08f3a0ba37f10d87c49027cab67aff87b2"
     },
     {
       "exchange": "SHFE",
       "product": "PB",
-      "path": "latest_shards/2026-12-09/SHFE/PB.json.gz",
+      "path": "latest_shards/2026-12-10/SHFE/PB.json.gz",
       "record_count": 4,
-      "sha256": "bad2f744bd298248e18321a8f3fbd5021f1c736525c173c7983c18b9c266902d"
+      "sha256": "bf830793d38352416e07be6852001203cccc351526b10e1b4d7bc770bac8ff20"
     },
     {
       "exchange": "SHFE",
       "product": "RB",
-      "path": "latest_shards/2026-12-09/SHFE/RB.json.gz",
+      "path": "latest_shards/2026-12-10/SHFE/RB.json.gz",
       "record_count": 2,
-      "sha256": "c7d123091440eb8a343a740d7e344de78a49077c359e1e007d75bde0e1e523dd"
+      "sha256": "2138d3fcc31efe88a47bc6da6e23081cdb8aed8a026ac9c42ecbe60049542cf6"
     },
     {
       "exchange": "SHFE",
       "product": "RU",
-      "path": "latest_shards/2026-12-09/SHFE/RU.json.gz",
+      "path": "latest_shards/2026-12-10/SHFE/RU.json.gz",
       "record_count": 4,
-      "sha256": "490dab00dc719a189fe7aa49c2ec406169d99f8b035222a171d026b0e8375d0f"
+      "sha256": "6405227723640220bfd5f40694702ad471c78e0b36b7cf204bbbe3264a97a4f4"
     },
     {
       "exchange": "SHFE",
       "product": "SN",
-      "path": "latest_shards/2026-12-09/SHFE/SN.json.gz",
+      "path": "latest_shards/2026-12-10/SHFE/SN.json.gz",
       "record_count": 10,
-      "sha256": "8aaf8ba77cfe7fb9d2f2f6afc337dcf057ea1513dfd1f27704ab08d06082190a"
+      "sha256": "546e91c7926a29b11c5ce5f5ae7b785870cdec8dd5889505710cda6f5a449ed8"
     },
     {
       "exchange": "SHFE",
       "product": "SP",
-      "path": "latest_shards/2026-12-09/SHFE/SP.json.gz",
+      "path": "latest_shards/2026-12-10/SHFE/SP.json.gz",
       "record_count": 4,
-      "sha256": "1614d05321d1d561ac06889ee3bfe410399b4fc930b1016c0030bcb78228b36c"
+      "sha256": "ef78ddfa782efd48a5ec70d7af2b4bb8c89ad38c9a6038fcf51945f17bb82f1b"
     },
     {
       "exchange": "SHFE",
       "product": "ZN",
-      "path": "latest_shards/2026-12-09/SHFE/ZN.json.gz",
+      "path": "latest_shards/2026-12-10/SHFE/ZN.json.gz",
       "record_count": 6,
-      "sha256": "7ddc9d4ed3ac41f026a9acca5cbb8b8ef274ad71692365394c618e27ae5b4a69"
+      "sha256": "12e43a055e4f88eeac7c18a47baa42c917e32e7e67c3e4fe58066b864e168856"
     }
   ]
 }
