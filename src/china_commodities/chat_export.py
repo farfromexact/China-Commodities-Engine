@@ -6,7 +6,8 @@ import hashlib
 import json
 from pathlib import Path
 
-from .commodity_screen import FORMAT as SCREEN_FORMAT, build_screen
+from .commodity_context import build_context
+from .commodity_screen import build_screen
 
 
 MAX_BYTES = 48 * 1024
@@ -119,19 +120,19 @@ def _pages(payload, source):
     return pages
 
 
-def _write_screen(screen, write):
+def _write_table(screen, write, name):
     # Keep one product per line for readers that expose line ranges.
     fields = [encode(key)[:-1] + b':' + encode(value)[:-1] for key, value in screen.items() if key != 'rows']
     rows = b',\n'.join(encode(row)[:-1] for row in screen['rows'])
     fields.append(b'"rows":[\n' + rows + b'\n]')
     raw = b'{\n' + b',\n'.join(fields) + b'\n}\n'
     if len(raw) <= MAX_BYTES:
-        return write('radar_screen.json', raw)
+        return write(f'{name}.json', raw)
     # Preserve all fields if a growing universe or quality record exceeds one file.
-    parts = [write(f'radar_screen/part-{number:03d}.json', page)
-             for number, page in enumerate(_pages(screen, 'radar_screen'), 1)]
-    return write('radar_screen.json', {
-        'format': SCREEN_FORMAT, 'layout': 'json_path_fragments_v1', 'product_count': screen['product_count'],
+    parts = [write(f'{name}/part-{number:03d}.json', page)
+             for number, page in enumerate(_pages(screen, name), 1)]
+    return write(f'{name}.json', {
+        'format': screen['format'], 'layout': 'json_path_fragments_v1', 'product_count': screen['product_count'],
         'content_sha256': sha(encode(screen)), 'parts': parts,
     })
 
@@ -169,7 +170,7 @@ def export_chat_data(data_dir='data'):
 
     indexes, missing = {}, []
     report_export = None
-    night_source = {}
+    context_inputs = {}
     for name, relative in sources.items():
         source = root / relative
         if not source.exists():
@@ -199,8 +200,8 @@ def export_chat_data(data_dir='data'):
         indexes[name] = write(f'{name}/index.json', index)
         if name == 'report':
             report_export = payload, index, pages
-        elif name == 'night':
-            night_source = payload
+        elif name in ('night', 'futures', 'contract_meta', 'options_index'):
+            context_inputs[name] = payload
 
     if report_export is None:
         raise FileNotFoundError(root / SOURCES['report'])
@@ -231,13 +232,17 @@ def export_chat_data(data_dir='data'):
         'notes': 'Lossless export, not new observations. Module dates and quality remain independent. Full source reconstruction uses all parts in index order.',
     }
     if report.get('schema_version') == 4 and report.get('products'):
-        screen = build_screen(report, overview, manifest, report_index, report_pages, night_source)
-        manifest['commodity_screen'] = _write_screen(screen, write)
-        write('radar_manifest.json', {
+        screen = build_screen(report, overview, manifest, report_index, report_pages, context_inputs.get('night', {}))
+        manifest['commodity_screen'] = _write_table(screen, write, 'radar_screen')
+        radar = {
             'schema_version': 1, 'domain': 'commodities', 'trade_date': screen['trade_date'],
             'as_of': screen['as_of'], 'screen': manifest['commodity_screen'],
             'source_manifest': 'data/chat/manifest.json',
-        })
+        }
+        context = build_context(root, screen, report, context_inputs, indexes)
+        if context is not None:
+            radar['commodity_context'] = _write_table(context, write, 'commodity_context')
+        write('radar_manifest.json', radar)
         manifest['read_order'] = ['commodity_screen', 'overview', 'candidate-specific source pages']
     else:
         manifest['commodity_screen_unavailable'] = (

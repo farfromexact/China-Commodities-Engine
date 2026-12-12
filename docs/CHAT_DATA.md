@@ -22,6 +22,20 @@
 
 若正文超过 48 KiB，固定的 `radar_screen.json` 返回 `layout="json_path_fragments_v1"` 和有序 `parts`。逐页核验 `path/bytes/sha256`，按下文的 JSON 路径还原完整正文，再校验 `content_sha256`（紧凑 UTF-8 JSON 加一个 LF）。日终、盘中、夜盘与历史修订随原件一起发布，重试沿用已校验的数据树。空商品集合或旧报告格式由原生清单的 `commodity_screen_unavailable` 说明。
 
+## 商品持仓、日夜盘与样本明细
+
+当日终期货已验证且与初筛日一致时，雷达清单可提供 `commodity_context`。按指针的 `path/bytes/sha256` 读取 `radar_commodity_context_v1`，超出 48 KiB 时沿用上方分片还原和哈希核验规则。可选文件缺失、校验失败或来自旧提交时，初筛 v2 仍可单独使用，明细沿同提交原生索引核对。该文件仅复用已经发布的快照与报告。旧报告缺交易所或品种标识时省略指针。
+
+每个 `rows` 数组按 `row_fields` 读取。除 `product_key` 与 `monthly_delta` 外，其余数组按 `columns[字段名]` 展开。先核对品种键唯一、总数与初筛一致，再按键关联。同一品种的 `day`、`night`、`parameters` 都针对 `oi.main`，曲线和期权分别核对自己的合约。
+
+- **持仓**　`product_eod_date` 与交易日历的 `previous_eod_date` 按交易所、品种和准确合约配对。`monthly_delta` 保存每个可比合约的本日持仓减前日持仓。`oi` 给出两日合约数、可比数、可比合计与变化、当前主力和原主力各自两日的持仓变化。最大增仓和减仓给出合约与有符号变化，并列时取合约代码排序首项。两张目录均核实、覆盖范围相同且合约数齐备时才列 `added`、`exited` 与整品种退出的 `exited_products`，它们只表示目录差异。`missing_oi` 按合约标出缺值日期侧，目录不可比时用 `unpaired` 标出无法归类的单侧合约。无有效对照的变化留空，真实零值保留。移仓解释须结合月差、成交和其他证据。
+- **日盘与曲线**　`day` 使用相邻日同合约实际收盘和结算，分别计算收盘对前收、收盘对前结、结算对前结的百分比。另列供应商昨结 `reported_pre_settle` 便于查差。`curve` 的月差百分比以近端结算减远端结算，再除以远端结算乘 100。两腿及换月标记来自同批 v2。
+- **夜盘**　以 `night_session.trading_date` 定归属，以会话起止和每行 `source_timestamp` 定实际时点。只使用已发布且通过校验的同合约已完成五分钟线末价。对 `reference_eod_trade_date` 的收盘、结算分别计算百分比。该价格未经交易所最终收盘确认。无成交、异日、缺合约、时段不符或参考价缺失时保留状态及空值。不得以成交最活跃的其他月份替代日盘主力。
+- **参数与执行**　核对 `contract_meta_date` 及 `parameters.source_date`。状态 `same_day` 只说明日期。过期、无日期、缺失的参数分别标记 `stale`、`undated`、`missing`，逐列空值表示未取得。历史报价和参数仅供研究，执行前须另核有效合约条款、即时可成交报价和执行校验。
+- **期权**　`option_sample` 记录样本范围和源日。`verified` 表示已核验分片哈希、合约身份、记录数和源日。日期错配、校验失败、缺少可验证索引和未取得分别标为 `date_mismatch`、`invalid`、`unverified`、`unavailable`，逐品种统计留空。品种 `options` 中列出全样本和有成交样本的 IV、Delta、Gamma 有效数，另列成交量未知数、历史双边盘口数、盘口状态未知数、标的与到期集合。`main_sample` 和 `main_positive_volume` 只统计标的等于当前期货主力的合约。品种存在样本时主力覆盖仍可能为零。`core_v1` 限所采合约，历史盘口只供复盘。
+
+追溯时用 `source.indexes` 找报告、当日期货、夜盘、参数和期权目录。前日期货见 `source.previous_futures`，JSON 原件按 LF 换行核验。期权分品种索引在 `source.manifest` 的 `sources` 下依 `option_index_key` 定位，gzip 原件按压缩字节核验。
+
 ## 文件内容
 
 分片为 `{"fragments":[{"path":["products",0],"value":{...}}]}`。
