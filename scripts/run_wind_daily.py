@@ -16,7 +16,9 @@ sys.path.insert(0, str(ROOT / 'src'))
 from china_commodities.wind_daily import config, plan, ZONE
 from china_commodities.wind_daily_git import Publisher, git
 from china_commodities.storage import read_json, write_json_atomic, write_json_if_changed, refresh_market_state
-from china_commodities.wind_availability import WindUnavailable, repair_fields
+from china_commodities.wind_availability import WindUnavailable
+from china_commodities.wind_field_audit import attempt_key, scan_fields
+from china_commodities.wind_field_repair import RepairBudget, run_repair
 from china_commodities.collectors.wind_runtime import load_wind
 from china_commodities.wind_daily_collect import CachedWind, collect_day
 from china_commodities.reporting import publish_report_input
@@ -116,8 +118,11 @@ def once(settings, cache, now=None,excluded_funding=(),history_budget=None,attem
         recovered = publisher.recover()
         publisher.sync()
     anchor = read_json(cache / 'anchor.json', default={})
+    checked_path = cache / 'field-checks.json'
+    last_checked = read_json(checked_path, default={})
     work = plan(ROOT / 'data', settings, now=now, anchor=anchor.get('start_date'),
-                known_completed=anchor.get('verified_dates', []),excluded_funding=excluded_funding,history_budget=history_budget,attempted=attempted)
+                known_completed=anchor.get('verified_dates', []),excluded_funding=excluded_funding,history_budget=history_budget,
+                attempted=attempted, last_checked=last_checked, include_fields=('field_budget','used') not in attempted)
     write_json_atomic(cache / 'anchor.json', dict(start_date=work['start_date'], verified_dates=work['verified_dates']))
     if not work['has_work']:
         return finish(cache, 'up_to_date', plan=work, recovered_push=recovered)
@@ -187,12 +192,26 @@ def once(settings, cache, now=None,excluded_funding=(),history_budget=None,attem
                 results.append(measured_collect('index_history:'+day,api,collect_index_eod,day,stage,
                                                 include_books=False,options_scope=settings['index_options_scope'],refresh_analytics=False))
         checked_fields=[]
+        budget=RepairBudget(api,settings)
         for task in work.get('field_repairs',[]):
+            if budget.exhausted:
+                break
             module,day=task['module'],task['date']
-            results.append(measured_collect(module+'_fields:'+day,api,repair_fields,day,stage,module))
+            used=budget.used
+            with measure(module+'_fields:'+day,api):
+                result=run_repair(budget,day,stage,task)
+            results.append(dict(result,collection_module=module+'_fields',target_date=day,requests=budget.used-used))
             checked_fields.append((module+'_fields',day))
-        if results and all(r.get('mode')=='field_repair' and not r['updated_fields'] for r in results):
-            return finish(cache,'up_to_date',plan=work,results=results,attempted_fields=checked_fields,
+            if budget.used > used:
+                last_checked[attempt_key(task)] = now.isoformat()
+        if checked_fields:
+            try:
+                write_json_atomic(checked_path,dict(sorted(last_checked.items(),key=lambda pair:pair[1])[-100:]))
+            except OSError as exc:
+                print(f'Field check history unavailable: {exc}', file=sys.stderr)
+        if results and all(r.get('mode')=='field_repair' and not r['updated_fields']
+                           and not r.get('added_products') for r in results):
+            return finish(cache,'no_new_fields',plan=work,results=results,attempted_fields=checked_fields,
                           wind_stop_reason=api.session_error)
         with measure('validation_and_report'):
             unavailable=update_unavailable(stage,results)
@@ -202,7 +221,12 @@ def once(settings, cache, now=None,excluded_funding=(),history_budget=None,attem
             # Upgrade computed quality even when the new observations belong to
             # another module; do this once per batch rather than once per day.
             refresh_market_state(stage)
-            rebuild_analytics(stage)
+            changed_index_days = {r['target_date'] for r in results
+                                  if r['collection_module'] in ('index_eod','index_history','index_derivatives_fields')
+                                  and r.get('updated_fields',1) and r.get('state')!='unavailable'}
+            rebuild_analytics(stage, changed_days=changed_index_days)
+            if work.get('latest_completed_eod'):
+                write_json_if_changed(stage/'wind_daily/field_quality.json',scan_fields(stage,work['latest_completed_eod']))
             publish_report_input(stage)
             if (stage/'commodity_details/latest.json.gz').exists():
                 validate_join(stage, read_json(stage/'latest.json'))
@@ -221,7 +245,7 @@ def main(argv=None):
         if hasattr(stream, 'reconfigure'):
             stream.reconfigure(encoding='utf-8', errors='replace')
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--plan', action='store_true', help='只查看缺失日期，不连接 Wind 或 Git')
+    parser.add_argument('--plan', action='store_true', help='只查看本地缺失日期及字段修复计划，不连接 Wind 或 Git')
     parser.add_argument('--once', action='store_true', help=argparse.SUPPRESS)
     parser.add_argument('--config', type=Path, default=ROOT / 'tmp/wind-daily/config.json')
     args = parser.parse_args(argv)
@@ -239,7 +263,7 @@ def main(argv=None):
         if args.plan:
             anchor = read_json(cache / 'anchor.json', default={})
             emit(plan(ROOT / 'data', settings, now=started_at, anchor=anchor.get('start_date'),
-                      known_completed=anchor.get('verified_dates', [])))
+                      known_completed=anchor.get('verified_dates', []),last_checked=read_json(cache/'field-checks.json', default={})))
             return 0
         history_budget = settings['max_history_days_per_run']
         while True:
@@ -252,6 +276,8 @@ def main(argv=None):
             deferred_funding.update(result.get('deferred_funding_dates',[]))
             attempted.update(map(tuple,result.get('unavailable',[])))
             attempted.update(map(tuple,result.get('attempted_fields',[])))
+            attempted.add(('field_budget','used'))
+            attempted.update(('commodity_details',d) for d in result['plan'].get('commodity_detail_dates',[]))
             remaining = any(result['plan'].get(key) for key in ('remaining_dates','remaining_index_dates','remaining_treasury_dates','remaining_funding_dates','remaining_commodity_detail_dates'))
             if result.get('wind_stop_reason') or not remaining:
                 if TRACE is not None:

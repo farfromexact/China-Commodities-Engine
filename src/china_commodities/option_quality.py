@@ -22,7 +22,7 @@ def _finite_number(value: Any, *, positive: bool = False) -> bool:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return False
     numeric = float(value)
-    if not math.isfinite(numeric):
+    if not math.isfinite(numeric) or abs(numeric) >= 1e300:
         return False
     return numeric > 0 if positive else numeric >= 0
 
@@ -82,6 +82,19 @@ def _record_source_date_matches(record: Mapping[str, Any], trade_date: Any) -> b
     return True
 
 
+def _valid_greek(field: str, value: Any) -> bool:
+    # Delta (notably for puts), theta, and rho can be negative. A quoted zero
+    # Gamma is legitimate, while a zero IV is unusable for volatility analysis.
+    if (isinstance(value, bool) or not isinstance(value, (int, float))
+            or not math.isfinite(value) or abs(value) >= 1e300):
+        return False
+    if field == "iv_percent":
+        return value > 0
+    if field == "delta":
+        return -1 <= value <= 1
+    return field in {"theta", "rho"} or value >= 0
+
+
 def _greek_source_available(record: Mapping[str, Any], source: str) -> bool:
     greeks = record.get("greeks")
     if not isinstance(greeks, Mapping):
@@ -89,7 +102,7 @@ def _greek_source_available(record: Mapping[str, Any], source: str) -> bool:
 
     source_values = greeks.get(source)
     if isinstance(source_values, Mapping) and any(
-        _finite_number(source_values.get(field)) for field in _GREEK_FIELDS
+        _valid_greek(field, source_values.get(field)) for field in _GREEK_FIELDS
     ):
         return True
 
@@ -108,18 +121,40 @@ def _greek_source_available(record: Mapping[str, Any], source: str) -> bool:
     return (
         quality in allowed
         and selected_source == source
-        and any(_finite_number(selected.get(field)) for field in _GREEK_FIELDS)
+        and any(_valid_greek(field, selected.get(field)) for field in _GREEK_FIELDS)
     )
 
 
-def _iv_available(record: Mapping[str, Any]) -> bool:
-    candidates: list[Any] = [record.get("iv_percent")]
-    greeks = record.get("greeks")
-    if isinstance(greeks, Mapping):
-        selected = greeks.get("selected")
-        if isinstance(selected, Mapping):
-            candidates.append(selected.get("iv_percent"))
-    return any(_finite_number(value, positive=True) for value in candidates)
+def _research_fields(records: list[Mapping[str, Any]], record_count: int) -> dict:
+    """Describe observed fields separately from the identity/coverage publication gate."""
+    sample = {"contract_count": record_count}
+    traded = {"contract_count": 0}
+    unknown_volume_count = record_count - len(records)
+    counts = {key: [0, 0] for key in ("iv_percent", "delta", "gamma")}
+    for record in records:
+        volume = record.get("volume")
+        has_volume = _finite_number(volume, positive=True)
+        traded["contract_count"] += has_volume
+        unknown_volume_count += not _finite_number(volume)
+        greeks = record.get("greeks")
+        selected = greeks.get("selected") if isinstance(greeks, Mapping) else None
+        for field, count in counts.items():
+            if _valid_greek(field, record.get(field)) or (
+                isinstance(selected, Mapping) and _valid_greek(field, selected.get(field))
+            ):
+                count[0] += 1
+                count[1] += has_volume
+    for index, group in enumerate((sample, traded)):
+        total = group["contract_count"]
+        for field, count in counts.items():
+            available = count[index]
+            group[field] = {
+                "available": available,
+                "coverage": _ratio(available, total) if total else None,
+                "status": ("not_applicable" if not total else "unavailable" if not available
+                           else "complete" if available == total else "partial"),
+            }
+    return {"sample": sample, "positive_volume": traded, "unknown_volume_count": unknown_volume_count}
 
 
 def _expiry(record: Mapping[str, Any]) -> str | None:
@@ -175,9 +210,10 @@ def _series_stats(
 
 
 def assess_option_snapshot_quality(snapshot: dict) -> dict:
-    """Assess whether an iFinD option snapshot is usable for each purpose.
+    """Assess whether an option snapshot is usable for each purpose.
 
-    Coverage values are fractions in the closed interval ``[0, 1]``.  A
+    Coverage values are fractions in the closed interval ``[0, 1]``.
+    Research-field coverage is null for groups with no contracts. A
     ``chain_only`` result means the chain is structurally verified but does
     not meet the evidence requirements for a surface.  No derived surface,
     skew, or dealer-Gamma direction is produced here.
@@ -210,9 +246,8 @@ def assess_option_snapshot_quality(snapshot: dict) -> dict:
     exercise_style_coverage = _ratio(
         sum(_exercise_style_available(record) for record in records), record_count
     )
-    iv_coverage = _ratio(
-        sum(_iv_available(record) for record in records), record_count
-    )
+    research_fields = _research_fields(records, record_count)
+    iv_coverage = research_fields["sample"]["iv_percent"]["coverage"] or 0.0
     vendor_greeks_coverage = _ratio(
         sum(_greek_source_available(record, "vendor") for record in records),
         record_count,
@@ -394,7 +429,7 @@ def assess_option_snapshot_quality(snapshot: dict) -> dict:
             "model_greeks_ready blocked: "
             f"model_greeks_coverage={model_greeks_coverage:.4f} < {_THRESHOLD:.4f}"
         )
-    if not vendor_risk_available:
+    if vendor_greeks_coverage < _THRESHOLD:
         limitations.append(
             f"vendor_risk_available blocked: vendor_greeks_coverage={vendor_greeks_coverage:.4f} "
             f"< {_THRESHOLD:.4f}"
@@ -465,6 +500,7 @@ def assess_option_snapshot_quality(snapshot: dict) -> dict:
         "expiry_coverage": expiry_coverage,
         "exercise_style_coverage": exercise_style_coverage,
         "iv_coverage": iv_coverage,
+        "research_fields": research_fields,
         "vendor_greeks_coverage": vendor_greeks_coverage,
         "model_greeks_coverage": model_greeks_coverage,
         "bid_ask_coverage": bid_ask_coverage,

@@ -4,6 +4,8 @@
 
 手动 `data go` 优先快速发布当次可取得的数据。股指查看 `coverage.field_availability`，国债查看 `field_availability`。其中 `missing_by_field` 按字段列出缺值合约；同一合约的收盘、成交和持仓等可用数据仍可读取。组合回购日终按独立时点发布。
 
+日终模式另查最近 20 个交易日的已发布字段。用 `scripts/run_wind_daily.py --plan` 离线查看 `field_review` 和 `field_repairs`。默认每次手动启动最多处理 6 个模块日期、24 次字段修复请求，20 秒后停止发新修复请求。正常日终、历史缺日和盘口有独立预算。详见[本地采集与修复规则](docs/LOCAL_WIND_DAILY.md)。
+
 **请区分“代码已接入”和“数据已采集成功”。** 新模块的数据文件可能尚未生成，已有文件也可能来自旧schema。当前范围以本说明及配置为准，实际可用数据以同一Git提交下的manifest、源文件日期、schema、采样范围和质量字段为准。
 
 ## 给外部AI的读取入口
@@ -27,7 +29,7 @@
 | 商品期权 | [产品配置](config/products.json)中的目标品种，默认`core_v1`活跃series核心样本 | Wind目录及报价；IV/Greeks/曲面能力按实际质量字段读取 | `data/options/` |
 | 已完成商品夜盘 | 有夜盘安排的商品合约，实际会话完成后采集，无夜盘明确记录 | Wind分钟数据与源时间；夜盘交易日与自然日期分开 | `data/night_session/` |
 | 股指期货 | IF、IH、IC、IM全部有效具体合约 | Wind报价；主力、期限结构、现金基差及同月期权联动 | `data/index_derivatives/` |
-| 股指期权 | IO、HO、MO；默认`report_v1`，通常84个、最多126个合约；全链显式可选 | 程序按结算价、平价远期、Black-76计算IV/Delta/Gamma及PCR/RR/BF | 同上；摘要`radar_latest.json`、`radar_history.json` |
+| 股指期权 | IO、HO、MO，默认 `report_v1`，通常 84 个、最多 126 个合约，可显式选择全链 | 收盘、结算分别按各自的平价远期和 Black-76 计算 IV、Delta、Gamma、RR、BF，默认收盘口径。PCR 限所选样本 | 同上，摘要见 `radar_latest.json`、`radar_history.json` |
 | 指数与ETF | 指数000016/000300/000905/000852；ETF510050/510300/510500/512100 | 指数/ETF行情和原始份额；份额单位未核实，人民币申赎估算禁用 | 股指EOD的`cash_market` |
 | 股指期权盘口 | 仅所选样本，独立WSQ观测 | 买一/卖一、挂单量及供应商日期/时钟；时间语义未确认，不参与EOD定价 | `data/index_derivatives/books/latest.json` |
 | 国债期货 | TS（2年）、TF（5年）、T（10年）、TL（30年），全部有效具体合约 | Wind报价；程序计算主力、同品种跨期价差和持仓变化 | `data/treasury_futures/` |
@@ -91,6 +93,7 @@ PCR包括认沽/认购持仓比和成交比；Gamma是程序重算，再结合�
 | `data/latest.json`、`data/snapshots/` | 商品日盘EOD，不混夜盘或国债 |
 | `data/night_session/` | 夜盘独立快照、日期和历史；按price_semantics/ohlcv_scope解释 |
 | `data/options/` | 商品期权样本、质量、曲面能力与历史 |
+| `data/wind_daily/field_quality.json` | 日终滚动核对明细。每个模块按日期列出缺值、结算价与次交易日昨结算差异、原始零值和已核对的修订，Chat 入口为 `field_quality` |
 | `data/index_derivatives/` | 股指期货/期权、分析、现金市场、摘要、历史及独立盘口 |
 | `data/treasury_futures/` | 国债EOD、逐日快照和独立分钟快照 |
 | `data/funding/` | 回购EOD面板、缺项状态、利差及独立交易所分钟快照 |
@@ -99,11 +102,15 @@ PCR包括认沽/认购持仓比和成交比；Gamma是程序重算，再结合�
 商品期货JSON快照保留21个交易日（含20日收益起点），紧凑历史及商品期权/夜盘JSON通常保留20日；期货/商品期权/夜盘长期Parquet通常252日；股指radar_history保留60个合格交易日。股指、国债和回购的dated snapshots不套用商品清理规则。
 商品Market State的端点收益与股指/回购的严格连续日比较使用不同口径，按各字段窗口、日期和说明读取，不将不同模块的同名变化直接混用。
 
-质量与有限历史回补（代码更新，尚未实机采集）：
+### 质量与有限历史回补
+
+- 商品期权的 `core_available` 表示合约身份和来源日期可用。另读 `quality.research_fields.sample` 和 `positive_volume`，两者分别统计全样本和有成交合约的 IV、Delta、Gamma。负的看跌 Delta 和零 Gamma 都有效。会员榜按多空两侧记录 `member_rank_status`，空结果不能推断为无持仓。
+- 期权日终结算零值留空，`raw_zero_fields` 保留异常记录。股指期权默认指标与 `*_close` 一致，`*_settle` 独立计算。跨日比较缺任何一端就留空。旧版本先核实 `analytics_version`，双口径版本为 `separate_prices_v3`。
+- 回看 `field_quality` 时先核对 `through`。同合约相邻交易日的 `settle` 与 `pre_settle` 一致记入 `confirmed`，仅表示两次观测相符。无次日对照为 `unconfirmed`，不一致的正值列入 `mismatches`，均不宣称交易所最终确认。该文件在采用新代码的日终发布后生成。
 
 - `realized_vol_20d_annualized_pct`只在同合约最近20个交易日收益齐全时给值；不足时为null。另保留`realized_vol_sample_annualized_pct`及`realized_vol_window`实际样本日期，不用跨缺日涨跌冒充单日收益。
 - 用户启动后的日终流程额外检查最近21个交易日的商品期货及股指历史，独立于本机`start_date`。默认每次启动最多两个“模块×日期”，剩余列在`deferred_history_tasks`，不会在同次启动循环补完；盘中不执行这项历史回补。
-- `max_history_days_per_run`可设0关闭额外历史回补，允许0—10。商品历史只取期货，按当日目录、最多200代码/单字段WSD批量请求，不重拉商品期权或夜盘、不把单层历史标为整批完成。股指历史不请求盘口；新补历史后离线重算相邻日指标，不回退latest。
+- `max_history_days_per_run` 可设 0 关闭额外的整日缺失回补，允许 0—10。商品缺日任务只取期货，按当日目录、最多 200 个代码分批查询单字段 WSD，不重拉商品期权或夜盘，也不把单层历史标为整批完成。股指缺日任务不请求盘口。新补历史后离线重算相邻日指标，不回退 latest。已发布日期的字段修复用 `max_field_requests_per_run` 单独控制。
 - 商品保持单期限`core_v1`及原数量预算；股指保持`report_v1`每月最多七对。使用当前参考价和前一交易日样本IV重新估计两翼位置，优先不同执行价，不为寻找合格Delta追加全链报价。选样假设不作为实际IV。
 
 旧股指schema 1/core_v1仍可读；升级前原样保留到`index_derivatives/legacy_core/snapshots/`。新股指schema 2按`options_scope`区分报告样本与全链。

@@ -16,6 +16,9 @@ from .wind_availability import WindUnavailable
 FIRST_DATE = '2026-11-26'
 BOOK_FIELDS = 'bid1,ask1,bsize1,asize1'
 RANK_FIELDS = {'long': 'long_position', 'short': 'short_position'}
+RANK_STATES = {'reported', 'empty_response', 'aggregate_only', 'outside_top20',
+               'query_unavailable', 'permission_denied', 'quota_exceeded', 'session_unavailable'}
+DEFERRED_BOOK_LIMIT = 8  # Per repaired day and explicit launch, at most two windows each.
 DAY_OPTIONS = 'Days=Trading;Fill=Blank'
 
 
@@ -59,16 +62,26 @@ def daily_values(api, codes, field, day):
     return values
 
 
-def member_list(api, code, side, day):
+def _member_result(api, code, side, day):
     metric = RANK_FIELDS[side]
     args = ('futureoir', f'startdate={day};enddate={day};wind_code={code};order_by={side};ranks=all')
     try:
         raw = api.call('wset', *args)
-    except WindUnavailable:
-        return []
+    except WindUnavailable as exc:
+        message = str(exc).casefold()
+        # Retain a safe explanation even when the raw result is not cacheable.
+        if 'no observations' in message:
+            return [], 'empty_response'
+        if 'authority denied' in message:
+            return [], 'permission_denied'
+        if 'quota exceeded' in message:
+            return [], 'quota_exceeded'
+        if 'session/transport' in message:
+            return [], 'session_unavailable'
+        return [], 'query_unavailable'
     if not raw['data'] or not any(raw['data']):
         api.discard('wset', *args)
-        return []
+        return [], 'empty_response'
     try:
         fields = [f.lower() for f in raw['fields']]
         required = {'date', 'ranks', 'member_name', metric, metric + '_increase'}
@@ -76,6 +89,7 @@ def member_list(api, code, side, day):
                 or len({len(col) for col in raw['data']}) != 1):
             raise ValueError('invalid member ranking fields or shape')
         rows = []
+        empty_reason = 'aggregate_only'
         for values in zip(*raw['data']):
             item = dict(zip(fields, values))
             if str(item['date'])[:10] != day:
@@ -86,6 +100,7 @@ def member_list(api, code, side, day):
             if not positive(rank) or rank != int(rank):
                 raise ValueError('invalid member rank')
             if rank > 20:
+                empty_reason = 'outside_top20'
                 continue
             name, quantity, change = item['member_name'], item[metric], item[metric + '_increase']
             if not isinstance(name, str) or not name.strip():
@@ -97,10 +112,14 @@ def member_list(api, code, side, day):
         validate_members(rows)
         if not rows:
             api.discard('wset', *args)
-        return rows
+        return rows, 'reported' if rows else empty_reason
     except (KeyError, ValueError):
         api.discard('wset', *args)
         raise
+
+
+def member_list(api, code, side, day):
+    return _member_result(api, code, side, day)[0]
 
 
 def last_tick(api, code, day, start, end):
@@ -164,6 +183,8 @@ def dated_path(root, day):
 def option_books(api, codes, day, saved):
     ordered = sorted(codes)
     missing = [code for code in ordered if code not in saved]
+    deferred = [code for code in ordered if saved.get(code, {}).get('book_state') == 'deferred']
+    missing.extend(deferred[:DEFERRED_BOOK_LIMIT])
     books = dict(saved)
     if len(missing) > 1 and getattr(api, 'option_book_workers', 1) == 2:
         # Only WST for distinct contracts overlaps. Each contract retains its own
@@ -202,15 +223,24 @@ def reuse_previous_warehouse(root, day, products):
 
 
 def coverage(products, books, contract_basis):
-    return dict(expected_products=len(products),
-                warehouse_products=sum(p['warehouse_quantity'] is not None for p in products),
-                basis_products=sum(p['vendor_basis'] is not None for p in products),
-                expected_basis_contracts=len(contract_basis),
-                basis_contracts=sum(v is not None for v in contract_basis.values()),
-                long_rank_products=sum(bool(p['long']) for p in products),
-                short_rank_products=sum(bool(p['short']) for p in products),
-                expected_option_contracts=len(books),
-                option_book_states=dict(sorted(Counter(b['book_state'] for b in books.values()).items())))
+    result = dict(expected_products=len(products),
+                  warehouse_products=sum(p['warehouse_quantity'] is not None for p in products),
+                  basis_products=sum(p['vendor_basis'] is not None for p in products),
+                  expected_basis_contracts=len(contract_basis),
+                  basis_contracts=sum(v is not None for v in contract_basis.values()),
+                  long_rank_products=sum(bool(p['long']) for p in products),
+                  short_rank_products=sum(bool(p['short']) for p in products),
+                  expected_option_contracts=len(books),
+                  option_book_states=dict(sorted(Counter(b['book_state'] for b in books.values()).items())))
+    if any('member_rank_status' in p for p in products):
+        if any(not isinstance(p.get('member_rank_status'), dict)
+               or p['member_rank_status'].keys() != RANK_FIELDS.keys() for p in products):
+            raise ValueError('incomplete member rank status')
+        result['member_rank_states'] = {
+            side: dict(sorted(Counter(p['member_rank_status'][side] for p in products).items()))
+            for side in RANK_FIELDS
+        }
+    return result
 
 
 def has_vendor_blanks(payload):
@@ -218,6 +248,59 @@ def has_vendor_blanks(payload):
     return (counts['basis_contracts'] < counts['expected_basis_contracts']
             or any(counts[k] < counts['expected_products'] for k in
                    ('warehouse_products', 'long_rank_products', 'short_rank_products')))
+
+
+def _recheck_blanks(payload, day, now):
+    return (not payload.get('checked_after_trade_date') and now.date().isoformat() > day
+            and has_vendor_blanks(payload))
+
+
+def _store_details(root, payload):
+    day = payload['trade_date']
+    write_json_gzip_if_changed(dated_path(root, day), payload)
+    latest = Path(root) / 'commodity_details/latest.json.gz'
+    if read_json(latest, default={}).get('trade_date', '') <= day:
+        write_json_gzip_if_changed(latest, payload)
+
+
+def align_repaired_books(root, day, options):
+    """Carry dated books into an expanded sample without requesting ticks during repair."""
+    root = Path(root)
+    payload = read_json(dated_path(root, day), default={})
+    if not payload:
+        return
+    rows = options['records']
+    codes = {r['source_code'] for r in rows if r['source_trade_date'] == day and r['source_provider'] == 'wind'}
+    if options['trade_date'] != day or options['source_provider'] != 'wind' or len(rows) != len(codes):
+        raise ValueError('option repair identity or source date mismatch')
+    books = payload['option_books']
+    validate(payload, day)
+    if not books.keys() <= codes:
+        raise ValueError('option repair would discard a published book')
+    new = codes - books.keys()
+    if new:
+        for code in sorted(new):
+            books[code] = dict(book_state='deferred', book_source_endpoint=None,
+                               book_source_timestamp=None, bid=None, ask=None,
+                               bid_size=None, ask_size=None)
+        payload['coverage'] = coverage(payload['products'], books, payload['contract_basis'])
+        path = root / 'snapshots' / (day + '.json')
+        futures = read_json(path)
+        if futures['trade_date'] != day or futures['source']['provider'] != 'wind' or not futures['verified']:
+            raise ValueError('option repair requires verified dated Wind futures')
+        validate(payload, day, set(main_contracts(futures)), codes)
+        if set(payload['contract_basis']) != {r['source_code'] for r in futures['futures_contracts']}:
+            raise ValueError('commodity basis universe differs from futures snapshot')
+        _store_details(root, payload)
+        futures['commodity_details_coverage'] = payload['coverage']
+        write_json_if_changed(path, futures)
+        latest = read_json(root / 'latest.json', default={})
+        if latest.get('trade_date') == day:
+            latest['commodity_details_coverage'] = payload['coverage']
+            write_json_if_changed(root / 'latest.json', latest)
+    for row in rows:
+        row.update(books[row['source_code']])
+    options['book_scope'] = payload['book_scope']
 
 
 def needs_collection(root, day, now):
@@ -234,8 +317,8 @@ def needs_collection(root, day, now):
             or set(payload['contract_basis']) != {r['source_code'] for r in futures['futures_contracts']}
             or set(payload['option_books']) != {r['source_code'] for r in options.get('records',[])}):
         return True
-    return (has_vendor_blanks(payload) and not payload['checked_after_trade_date']
-            and now.date().isoformat() > day)
+    return bool(payload['coverage']['option_book_states'].get('deferred')
+                or _recheck_blanks(payload, day, now))
 
 
 def collect(api, day, root):
@@ -266,6 +349,19 @@ def collect(api, day, root):
             validate(old, day)
         except (KeyError, TypeError, ValueError):
             old = {}  # Rebuild from dated vendor responses in the isolated publication stage.
+    now = datetime.now(ZONE)
+    if (old and old['coverage']['option_book_states'].get('deferred')
+            and codes == set(old['option_books'])
+            and set(mains) == {item['source_code'] for item in old['products']}
+            and set(old['contract_basis']) == {row['source_code'] for row in futures['futures_contracts']}
+            and not _recheck_blanks(old, day, now)):
+        # Only new sampled contracts need ticks. Do not query old member/basis blanks again.
+        old['option_books'] = option_books(api, codes, day, old['option_books'])
+        old['coverage'] = coverage(old['products'], old['option_books'], old['contract_basis'])
+        old['books_updated_at'] = datetime.now(ZONE).isoformat()
+        validate(old, day, set(mains), codes)
+        _store_details(root, old)
+        return old
     saved = {r['source_code']: r for r in old.get('products', [])}
     products = [dict(**identity, warehouse_quantity=None, previous_warehouse_quantity=None,
                      vendor_basis=None, long=[], short=[]) for identity in mains.values()]
@@ -290,9 +386,12 @@ def collect(api, day, root):
         basis.update(daily_values(api, missing_basis[i:i+200], 'anal_basis', day))
     for item in products:
         item['vendor_basis'] = basis[item['source_code']]
+        item['member_rank_status'] = {}
         for side in RANK_FIELDS:
-            if not item[side]:
-                item[side] = member_list(api, item['source_code'], side, day)
+            if item[side]:
+                item['member_rank_status'][side] = 'reported'
+            else:
+                item[side], item['member_rank_status'][side] = _member_result(api, item['source_code'], side, day)
     books = option_books(api, codes, day, old.get('option_books', {}))
     payload = dict(schema_version=1, trade_date=day, source_provider='wind',
                    generated_at=datetime.now(ZONE).isoformat(), previous_trade_date=prior_date,
@@ -305,10 +404,7 @@ def collect(api, day, root):
                    execution_ready=False, products=sorted(products, key=lambda r: r['source_code']),
                    option_books=books, contract_basis=basis, coverage=coverage(products, books, basis))
     validate(payload, day, set(mains), codes)
-    write_json_gzip_if_changed(dated_path(root, day), payload)
-    latest = root / 'commodity_details/latest.json.gz'
-    if read_json(latest, default={}).get('trade_date', '') <= day:
-        write_json_gzip_if_changed(latest, payload)
+    _store_details(root, payload)
     return payload
 
 
@@ -335,11 +431,17 @@ def validate(payload, day, expected_mains=None, expected_options=None):
                 raise ValueError('invalid warehouse quantity')
         for side in RANK_FIELDS:
             validate_members(item[side])
+            if 'member_rank_status' in item:
+                state = item['member_rank_status'][side]
+                if state not in RANK_STATES or (state == 'reported') != bool(item[side]):
+                    raise ValueError('member ranking state differs from recorded members')
     for book in books.values():
         state, ts = book['book_state'], book['book_source_timestamp']
-        if state not in {'two_sided','one_sided','crossed','no_displayed_side','no_day_ticks','query_unavailable'}:
+        if state not in {'two_sided','one_sided','crossed','no_displayed_side','no_day_ticks','query_unavailable','deferred'}:
             raise ValueError('unknown option book state')
-        if (ts is None) != (state in {'no_day_ticks','query_unavailable'}) or book['book_source_endpoint'] != 'WindPy.wst':
+        expected_endpoint = None if state == 'deferred' else 'WindPy.wst'
+        if ((ts is None) != (state in {'no_day_ticks','query_unavailable','deferred'})
+                or book['book_source_endpoint'] != expected_endpoint):
             raise ValueError('missing option tick provenance')
         if ts:
             stamp = datetime.fromisoformat(ts)
@@ -426,7 +528,6 @@ def publish_details(root, payload):
     """Join normalized observations into existing readers without fetching or redating core prices."""
     from .features import enrich_and_score_curves, select_candidates
     from .option_storage import publish_option_eod
-    from .wind_daily_collect import preserve_newer_latest
 
     root, day = Path(root), payload['trade_date']
     future_path = root / 'snapshots' / (day + '.json')
@@ -440,8 +541,8 @@ def publish_details(root, payload):
         for row in options['records']:
             row.update(payload['option_books'][row['source_code']])
         options['book_scope'] = payload['book_scope']
-        with preserve_newer_latest(root, day):
-            publish_option_eod(options, root, surface_shadow_days=1)
+        # The option publisher handles historical corrections without touching today's shards.
+        publish_option_eod(options, root, surface_shadow_days=1)
     curves = enrich_and_score_curves(futures['commodity_curves'], warehouse, bases,
                                      futures['commodity_options'], rankings)
     candidates = select_candidates(curves)

@@ -7,8 +7,9 @@ import re
 from .catalog import ProductCatalog
 from .storage import read_json, write_json_if_changed
 from .index_selection import REPORT_SCOPE, FULL_SCOPE, SCOPES, PAIRS_PER_EXPIRY, select as select_for_report
-from .wind_availability import FUTURES_FIELDS, OPTION_FIELDS, WindUnavailable, declared_undated, field_coverage, no_dated_quote, numeric_quote, valid_fields
-from .index_analytics import activity
+from .wind_availability import (FUTURES_FIELDS, OPTION_FIELDS, WindUnavailable, declared_undated,
+                                field_coverage, no_dated_quote, normalize_settlements, numeric_quote, valid_fields)
+from .index_analytics import ANALYTICS_VERSION, GREEKS, LEGACY_PRICE_BASIS, PRICE_BASIS, VOLATILITIES, activity
 
 FUTURES = ('IF', 'IH', 'IC', 'IM')
 # Index options are on cash indices, not on the corresponding index futures.
@@ -16,6 +17,9 @@ OPTIONS = {'IO': '000300.SH', 'HO': '000016.SH', 'MO': '000852.SH'}
 CATALOG = ProductCatalog({}, {}, {'CFFEX': FUTURES}, ())
 VERSION = 2
 OPTION_EOD_FIELDS = ('close','settle','pre_settle','volume','oi')
+LEGACY_PRICING_NOTE = 'Settlement/fallback-close Black76 on parity forward; fixed 1.5% rate assumption.'
+PRICING_NOTE = ('Separate close and settlement Black76 series, each using its own parity forward; '
+                'unsuffixed fields use close only; fixed 1.5% rate assumption.')
 
 
 def number(value):
@@ -39,7 +43,9 @@ def daily_quote(api, code, fields, day):
 
 def futures_quote(api, code, fields, day):
     try:
-        return numeric_quote(daily_quote(api,code,fields,day),fields.split(','),('close','settle','pre_settle'))
+        row = daily_quote(api,code,fields,day)
+        normalize_settlements(row)
+        return numeric_quote(row,fields.split(','),('close','settle','pre_settle'))
     except WindUnavailable:
         return no_dated_quote(fields)
 
@@ -102,6 +108,14 @@ def select_options(api, day, product, reference, reference_time=None):
     return selected, plan
 
 
+def _valid_price_series(row, fields):
+    return all(field in row and field+'_close' in row and field+'_settle' in row
+               and row[field] == row[field+'_close']
+               and (row[field] is None or number(row[field]))
+               and (row[field+'_settle'] is None or number(row[field+'_settle']))
+               for field in fields)
+
+
 def validate(payload):
     """Read legacy core snapshots; enforce declared sample or full scope for v2."""
     errors = []
@@ -109,6 +123,8 @@ def validate(payload):
     version = payload.get('schema_version')
     modern = version==VERSION
     full = modern and payload.get('options_scope')==FULL_SCOPE
+    analytics = payload.get('analytics',{})
+    dual = modern and analytics.get('analytics_version')==ANALYTICS_VERSION
     if version not in (1,VERSION) or payload.get('source_provider') != 'wind' or not day:
         errors.append('index derivatives schema/source/date missing')
     futures, options = payload.get('futures_contracts', []), payload.get('options_contracts', [])
@@ -154,9 +170,15 @@ def validate(payload):
                         or not row.get('listed_date','z')<=str(day)<=row.get('expiry_date','')
                         or not number(row.get('multiplier')) or row['multiplier']<=0)):
                     errors.append(f'index option metadata mismatch: {code}')
-                for field in ('iv_percent','delta','gamma'):
-                    if row.get(field) is not None and not number(row[field]):
-                        errors.append(f'index option invalid {field}: {code}')
+                if dual:
+                    if (row.get('analytics_price_basis')!=PRICE_BASIS
+                            or any(row.get(f)==0 for f in ('settle','pre_settle'))
+                            or not _valid_price_series(row, GREEKS)):
+                        errors.append(f'index option invalid close/settlement series: {code}')
+                else:
+                    for field in ('iv_percent','delta','gamma'):
+                        if row.get(field) is not None and not number(row[field]):
+                            errors.append(f'index option invalid {field}: {code}')
     plans = payload.get('collection_plans', [])
     if {p.get('product_key') for p in plans} != {'CFFEX:'+p for p in OPTIONS} or len(plans)!=len(OPTIONS):
         errors.append('index option selection plans incomplete')
@@ -195,11 +217,11 @@ def validate(payload):
     if not expected or len(expected)!=len(set(expected)) or set(expected)!={r.get('source_code') for r in futures}:
         errors.append('index futures directory coverage mismatch')
     if modern:
-        from .index_analytics import PRICE_BASIS
         if payload.get('options_scope') not in SCOPES or payload.get('full_option_chain') is not (full and not omitted):
             errors.append('index option collection scope missing')
-        analytics = payload.get('analytics',{})
-        if (analytics.get('price_basis')!=PRICE_BASIS or analytics.get('collection_scope')!=payload.get('options_scope')
+        if (analytics.get('price_basis')!=(PRICE_BASIS if dual else LEGACY_PRICE_BASIS)
+                or (dual and analytics.get('price_bases')!=['close','settle'])
+                or analytics.get('collection_scope')!=payload.get('options_scope')
                 or set(analytics.get('products',{}))!=observed):
             errors.append('index option analysis products/basis missing')
         for product in OPTIONS:
@@ -209,6 +231,10 @@ def validate(payload):
                 errors.append('index option analysis expiry coverage mismatch')
             for expiry in expiries:
                 metrics = expiry.get('metrics',{})
+                if dual and (metrics.get('pricing_basis')!=PRICE_BASIS
+                             or not _valid_price_series(expiry, ('forward',))
+                             or not _valid_price_series(metrics, VOLATILITIES)):
+                    errors.append('index option analysis close/settlement mismatch')
                 actual = [r.get('source_code') for r in options if r['product']==product and r['expiry_date']==expiry.get('expiry')]
                 if (metrics.get('contract_codes')!=sorted(actual) or metrics.get('contract_count')!=len(actual)
                         or metrics.get('pcr_scope')!=('full_expiry' if full else 'selected_strikes_only')):
@@ -237,7 +263,8 @@ def full_quotes(api, codes, day):
     undated=set()
     result=batched_eod(api,codes,fields,day,undated=undated)
     for code,quote in result.items():
-        numeric_quote(quote,OPTION_EOD_FIELDS)
+        normalize_settlements(quote)
+        numeric_quote(quote,OPTION_EOD_FIELDS,positive=('settle','pre_settle'))
         if code in undated:
             quote.update(no_dated_quote(fields))
     return result
@@ -246,7 +273,7 @@ def full_quotes(api, codes, day):
 def collect_eod(api, day, root, *, include_books=True, options_scope=REPORT_SCOPE, refresh_analytics=True):
     from .wind_daily import ZONE, eod_session_complete
     from .wind_daily_collect import directory, FIELDS
-    from .index_analytics import analyze, attach_changes, futures_summary, radar, history_changes
+    from .index_analytics import analyze, attach_changes, futures_summary, radar
     from .wind_index_market import cash_market, books
     from .trading_calendar import previous_trading_day
     from datetime import date
@@ -267,6 +294,8 @@ def collect_eod(api, day, root, *, include_books=True, options_scope=REPORT_SCOP
             **{f:q[f] for f in ('open','high','low','close','settle','pre_settle','volume')},
             open_interest=q['oi'],turnover=q['amt'],turnover_unit='CNY',
             close_vs_pre_settle_pct=(q['close']/q['pre_settle']-1)*100 if q['close'] is not None and q['pre_settle'] else None))
+        if q.get('raw_zero_fields'):
+            futures[-1]['raw_zero_fields'] = q['raw_zero_fields']
         if q.get('record_state'):
             futures[-1].update({k:q[k] for k in ('record_state','source_trade_date','source_date_match','source_date_basis')})
     for product, index in OPTIONS.items():
@@ -289,6 +318,8 @@ def collect_eod(api, day, root, *, include_books=True, options_scope=REPORT_SCOP
             options.append(dict(common, **{k:v for k,v in identity.items() if k not in common},
                 **{f:q[f] for f in ('close','settle','pre_settle','volume')}, open_interest=q['oi'],
                 underlying_index_close=spot, underlying_source_trade_date=day))
+            if q.get('raw_zero_fields'):
+                options[-1]['raw_zero_fields'] = q['raw_zero_fields']
             if q.get('record_state'):
                 options[-1].update({k:q[k] for k in ('record_state','source_trade_date','source_date_match','source_date_basis')})
     attach_changes(options,previous,day)
@@ -310,7 +341,7 @@ def collect_eod(api, day, root, *, include_books=True, options_scope=REPORT_SCOP
                       option_directory_contract_count=sum(p.get('directory_contract_count',0) for p in plans)),
         limitations=[('Full coverage against the target-day Wind directory; not an independent exchange audit.' if options_scope==FULL_SCOPE
                      else 'Report sample only; PCR and Gamma describe selected strikes, not whole-market positioning.'),
-                    'Settlement/fallback-close Black76 on parity forward; fixed 1.5% rate assumption.',
+                    PRICING_NOTE,
                     'Delta targets require distance/duplicate checks; approximate_metrics are observations only. Gamma is unsigned, not dealer positioning.',
                     'ETF share unit unverified; raw changes only; CNY flow estimates disabled.',
                     'WSQ books are separate observations with unverified vendor time; never EOD pricing inputs.'])
@@ -341,9 +372,13 @@ def collect_eod(api, day, root, *, include_books=True, options_scope=REPORT_SCOP
     return dict(date=day,mode='index_derivatives_eod',**payload['coverage'])
 
 
-def rebuild_analytics(data_root):
-    """Offline derived-field refresh after out-of-order history repair; no SDK calls."""
-    from .index_analytics import analyze, attach_changes, futures_summary, radar, history_changes, PRICE_BASIS
+def rebuild_analytics(data_root, *, changed_days=None):
+    """Reprice new/repaired days and their OI neighbours, then refresh all cross-day comparisons.
+
+    Direct callers default to a complete rebuild. The runner knows which staged
+    dates changed. Legacy calculations must migrate even if no new quote arrived.
+    """
+    from .index_analytics import analyze, attach_changes, futures_summary, radar, history_changes
     from .trading_calendar import previous_trading_day
     from datetime import date
     root = Path(data_root)/'index_derivatives'
@@ -362,9 +397,23 @@ def rebuild_analytics(data_root):
             break
     if not snapshots:
         return
+    dirty = None if changed_days is None else set(changed_days)
+    if dirty is not None:
+        dirty.update(s['trade_date'] for _,s in snapshots
+                     if s['analytics'].get('analytics_version') != ANALYTICS_VERSION)
     previous, records = {}, []
     for path, snapshot in reversed(snapshots):
         day = snapshot['trade_date']
+        if dirty is not None and day not in dirty and str(previous_trading_day(date.fromisoformat(day))) not in dirty:
+            previous = snapshot
+            records.append(radar(snapshot))
+            continue
+        for row in snapshot['options_contracts']:
+            normalize_settlements(row)
+        snapshot['coverage']['field_availability'] = field_coverage(
+            (snapshot['futures_contracts'],FUTURES_FIELDS),(snapshot['options_contracts'],OPTION_FIELDS))
+        snapshot['limitations'] = [PRICING_NOTE if note==LEGACY_PRICING_NOTE else note
+                                   for note in snapshot['limitations']]
         attach_changes(snapshot['options_contracts'], previous, day)
         prior = {r['source_code']:r for r in previous.get('futures_contracts', [])} if (
             previous.get('trade_date') == str(previous_trading_day(date.fromisoformat(day)))) else {}

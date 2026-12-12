@@ -7,7 +7,10 @@ from unittest.mock import patch
 
 from china_commodities.wind_daily import DEFAULTS, ZONE, plan
 from china_commodities.wind_daily_collect import CachedWind
-from china_commodities.wind_index import OPTIONS, collect_eod, collect_intraday, complete, validate, report_view
+from china_commodities.wind_availability import repair_fields
+from china_commodities.index_analytics import LEGACY_PRICE_BASIS
+from china_commodities.wind_index import (OPTIONS, LEGACY_PRICING_NOTE, PRICING_NOTE, collect_eod,
+                                         collect_intraday, complete, rebuild_analytics, validate, report_view)
 from china_commodities.storage import read_json, write_json_atomic
 from test_wind_daily_collect import response
 
@@ -101,6 +104,65 @@ class IndexTests(unittest.TestCase):
                 api=CachedWind(sdk,Path(tmp)/'raw',lambda:None,0)
                 with self.assertRaises(ValueError): collect_eod(api,'2026-11-13',tmp)
                 self.assertFalse((Path(tmp)/'index_derivatives/latest.json').exists())
+
+    def test_zero_settlement_is_a_field_gap_and_legacy_upgrade_uses_no_requests(self):
+        class ZeroIndexWind(IndexWind):
+            def wsd(self,code,fields,*args):
+                result=super().wsd(code,fields,*args)
+                if fields in ('settle','pre_settle') and '-C-' in code:
+                    result.Data[0]=[0.]*len(code.split(','))
+                return result
+
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            sdk=ZeroIndexWind()
+            day='2026-11-13'
+            collect_eod(CachedWind(sdk,root/'raw',lambda:None,0),day,root,
+                        include_books=False,refresh_analytics=False)
+            path=root/'index_derivatives/snapshots'/f'{day}.json'
+            data=read_json(path)
+            missing=data['coverage']['field_availability']['missing_by_field']
+            expected=sorted(r['source_code'] for r in data['options_contracts'])
+            self.assertEqual(missing,{'settle':expected,'pre_settle':expected})
+            self.assertTrue(all(r['raw_zero_fields']==['pre_settle','settle'] and r['settle'] is None
+                                and r['iv_percent_settle'] is None for r in data['options_contracts']))
+            self.assertTrue(any(r['iv_percent_close'] for r in data['options_contracts']))
+            self.assertFalse(validate(data))
+            bad=deepcopy(data)
+            bad['options_contracts'][0]['iv_percent_close']=-1
+            self.assertTrue(validate(bad))
+
+            # Simulate the old schema 2 availability and analytics headers.
+            old=deepcopy(data)
+            old['analytics'].update(analytics_version='delta_quality_v2',price_basis=LEGACY_PRICE_BASIS)
+            old['coverage'].pop('field_availability')
+            old['limitations'][old['limitations'].index(PRICING_NOTE)]=LEGACY_PRICING_NOTE
+            for row in old['options_contracts']:
+                row.pop('raw_zero_fields')
+                row['settle']=row['pre_settle']=0
+                row['analytics_price_basis']=LEGACY_PRICE_BASIS
+            self.assertFalse(validate(old))
+            write_json_atomic(path,old)
+            sdk.fail=True
+            calls=len(sdk.calls)
+            rebuild_analytics(root)
+            self.assertEqual(read_json(path),data)
+            self.assertEqual(read_json(root/'index_derivatives/latest.json'),data)
+            self.assertEqual(len(sdk.calls),calls)
+
+            # The next run needs only the missing fields, and can validate the
+            # repaired raw rows before one offline refresh of both IV series.
+            retry=IndexWind()
+            result=repair_fields(CachedWind(retry,root/'retry',lambda:None,0),day,root,'index_derivatives')
+            self.assertEqual(result['updated_fields'],2*len(expected))
+            self.assertEqual(len(retry.calls),2)
+            self.assertFalse(validate(read_json(path)))
+            rebuild_analytics(root)
+            updated=read_json(path)
+            self.assertEqual(updated['coverage']['field_availability']['status'],'complete')
+            self.assertTrue(any(r['iv_percent_settle'] for r in updated['options_contracts']))
+            self.assertEqual([r['iv_percent_close'] for r in updated['options_contracts']],
+                             [r['iv_percent_close'] for r in data['options_contracts']])
 
     def test_intraday_day_only_no_fake_night_and_no_eod_overwrite(self):
         with TemporaryDirectory() as tmp:

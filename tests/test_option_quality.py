@@ -97,6 +97,53 @@ def _snapshot(records: list[dict], **overrides) -> dict:
 
 
 class OptionQualityTests(unittest.TestCase):
+    def test_partial_core_distinguishes_research_fields_from_vendor_presence(self) -> None:
+        records = []
+        for index in range(400):
+            record = _record(f"CU2609P{90000+index}", "P", vendor=False)
+            values = dict(iv_percent=20 if index < 273 else None,
+                          delta=-0.5 if index < 324 else None,
+                          gamma=0 if index < 326 else None)
+            record.update(values, volume=1 if index < 323 else 0)
+            record["greeks"].update(vendor=values, selected=values, selected_source="vendor")
+            records.append(record)
+        result = assess_option_snapshot_quality(_snapshot(
+            records, collection_scope="core_v1",
+            coverage=dict(expected_product_count=64, successful_product_count=59, scope_complete=False),
+        ))
+        self.assertEqual(result["status"], "core_available")
+        self.assertFalse(result["full_product_scope_verified"])
+        self.assertFalse(result["full_chain_verified"])
+        self.assertTrue(result["vendor_risk_available"])
+        self.assertEqual(result["vendor_greeks_coverage"], 326 / 400)
+        self.assertFalse(any("vendor_risk_available blocked" in msg for msg in result["limitations"]))
+        fields = result["research_fields"]
+        self.assertEqual(fields["sample"]["contract_count"], 400)
+        self.assertEqual(fields["sample"]["delta"]["available"], 324)
+        self.assertEqual(fields["sample"]["gamma"]["available"], 326)
+        self.assertEqual(fields["sample"]["iv_percent"],
+                         dict(available=273, coverage=273 / 400, status="partial"))
+        self.assertEqual(fields["positive_volume"]["contract_count"], 323)
+        self.assertEqual(fields["positive_volume"]["iv_percent"]["coverage"], 273 / 323)
+        self.assertEqual(fields["positive_volume"]["delta"]["status"], "complete")
+
+    def test_no_trades_and_unknown_volume_do_not_imply_zero_traded_coverage(self) -> None:
+        put = _record("CU2609P106000", "P", vendor=False)
+        put["greeks"].update(vendor=dict(delta=-.21), selected=dict(delta=-.21))
+        call = dict(_record("CU2609C106000", "C", vendor=False),
+                    volume=0, delta=1.2, gamma=1.7976931348623157e308, iv_percent=0)
+        result = assess_option_snapshot_quality(_snapshot([put, call], collection_scope="core_v1"))
+        self.assertEqual(result["vendor_greeks_coverage"], .5)
+        self.assertTrue(any("vendor_risk_available blocked" in msg for msg in result["limitations"]))
+        fields = result["research_fields"]
+        self.assertEqual(fields["unknown_volume_count"], 1)
+        self.assertEqual(fields["sample"]["delta"]["available"], 1)
+        self.assertEqual(fields["sample"]["gamma"]["available"], 0)
+        self.assertEqual(fields["sample"]["iv_percent"]["status"], "unavailable")
+        self.assertEqual(fields["positive_volume"]["contract_count"], 0)
+        self.assertEqual(fields["positive_volume"]["iv_percent"],
+                         dict(available=0, coverage=None, status="not_applicable"))
+
     def test_current_like_cu_chain_is_chain_only(self) -> None:
         records = [
             _record("CU2609C106000", "C"),

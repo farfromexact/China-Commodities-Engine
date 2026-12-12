@@ -649,6 +649,7 @@ def build_report_input(data_dir: str | Path = "data") -> dict[str, Any]:
     options_status = _mapping(_read(root, "options/last_run_status.json", {}))
     options_quality_payload = _mapping(_read(root, "options/quality_latest.json", {}))
     options_quality = _mapping(options_quality_payload.get("quality"))
+    field_review = _mapping(_read(root, "wind_daily/field_quality.json", {}))
     options_surface = _mapping(_read(root, "options/surface_latest.json", {}))
     contract_meta = _mapping(_read(root, "contract_meta.json", {}))
 
@@ -757,6 +758,7 @@ def build_report_input(data_dir: str | Path = "data") -> dict[str, Any]:
         "intraday": current_snapshot.get("mode") == "intraday",
         "has_night_session": bool(night_session_view.get("published")),
         "source_paths": {
+            **({"field_quality": "data/wind_daily/field_quality.json"} if field_review else {}),
             **({'commodity_details':details['source_path']} if details else {}),
             "index_derivatives": "data/index_derivatives/latest.json",
             "treasury_futures": "data/treasury_futures/latest.json",
@@ -769,6 +771,7 @@ def build_report_input(data_dir: str | Path = "data") -> dict[str, Any]:
             "options_surface": "data/options/surface_latest.json",
             "contract_meta": "data/contract_meta.json",
         },
+        "field_review": {k:v for k,v in field_review.items() if k != "entries"},
         "module_freshness": [
             _module_freshness('treasury_futures',treasury_view,dict(
                 data_fresh=treasury_view['date_matches'] and treasury_view['validation_passed'],
@@ -857,6 +860,7 @@ def build_report_input(data_dir: str | Path = "data") -> dict[str, Any]:
             "positioning_ready": options_quality.get("positioning_ready"),
             "execution_ready": options_quality.get("execution_ready"),
             "iv_coverage": options_quality.get("iv_coverage"),
+            "research_fields": options_quality.get("research_fields"),
             "open_interest_coverage": options_quality.get("open_interest_coverage"),
             "bid_ask_coverage": options_quality.get("bid_ask_coverage"),
             "model_greeks_coverage": options_quality.get("model_greeks_coverage"),

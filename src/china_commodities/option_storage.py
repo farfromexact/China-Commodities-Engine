@@ -427,7 +427,6 @@ def publish_option_eod(
     validate_option_snapshot(snapshot)
     trade_date = snapshot["trade_date"]
     quality = assess_option_snapshot_quality(snapshot)
-    surface = build_option_surface(snapshot)
     promoted_snapshot = dict(snapshot)
     promoted_snapshot["quality"] = quality
     summary = {
@@ -439,6 +438,14 @@ def publish_option_eod(
     }
     root = data_dir / "options"
     had_previous_surface = (root / "surface_latest.json").exists()
+    if (read_json(root / "latest.json", default={}).get("trade_date") or "") > trade_date:
+        # A dated correction must not replace the current shards, surface or shadow state.
+        append_option_history(snapshot, data_dir)
+        write_json_gzip_if_changed(root / "snapshots" / f"{trade_date}.json.gz", promoted_snapshot)
+        _prune_option_snapshots(root, trade_date, chain_limit)
+        _update_option_summary(root, summary, summary_limit)
+        return
+    surface = build_option_surface(snapshot)
     append_option_history(snapshot, data_dir)
     write_option_latest(
         promoted_snapshot,
@@ -486,6 +493,11 @@ def publish_option_eod(
             "shadow_state": surface_shadow,
         },
     )
+    _prune_option_snapshots(root, trade_date, chain_limit)
+    _update_option_summary(root, summary, summary_limit)
+
+
+def _prune_option_snapshots(root: Path, trade_date: str, chain_limit: int) -> None:
     snapshot_root = root / "snapshots"
     legacy_snapshot = snapshot_root / f"{trade_date}.json"
     if legacy_snapshot.exists():
@@ -499,6 +511,9 @@ def publish_option_eod(
     for obsolete in snapshot_files[:-chain_limit]:
         obsolete.unlink()
 
+
+def _update_option_summary(root: Path, summary: dict[str, Any], summary_limit: int) -> None:
+    trade_date = summary["trade_date"]
     history_path = root / "history.json"
     current = read_json(history_path, default={"schema_version": 1, "records": []})
     records = [

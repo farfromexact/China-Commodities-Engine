@@ -20,7 +20,8 @@ from .storage import read_json, write_json_if_changed, write_json_gzip_if_change
 from .trading_calendar import night_session_dates, CALENDAR_VERSION, previous_trading_day
 from .night_session import _night_window
 from .wind_daily import eod_session_complete, night_complete, options_observed, ZONE
-from .wind_availability import FUTURES_FIELDS, OPTION_FIELDS as CORE_OPTION_FIELDS, WindUnavailable, field_coverage, numeric_quote
+from .wind_availability import (FUTURES_FIELDS, OPTION_FIELDS as CORE_OPTION_FIELDS, WindUnavailable,
+                                field_coverage, greek_value, normalize_settlements, numeric_quote)
 # These tested conversion/publication helpers never load an SDK on import.
 from scripts.backfill_wind_derivatives import clean, historical_rows, OPTION_FIELDS
 from scripts.publish_wind_backfill import build_night, replace_night_history
@@ -104,7 +105,8 @@ class CachedWind:
                 self.metrics['vendor_errors']+=1
             if no_history:
                 raise WindUnavailable(f'Wind {method} has no observations for this request')
-            raise WindUnavailable(f'Wind {method} error {raw["error"]}')
+            raise WindUnavailable(self.session_error or self._denied_requests.get(request_class)
+                                  or f'Wind {method} error {raw["error"]}')
         if method in {'wsd','wsi','wst'} and [str(c).upper() for c in raw['codes']] != [c.strip().upper() for c in args[0].split(',')]:
             raise ValueError('Wind contract identity mismatch')
         write_json_if_changed(path,raw)
@@ -164,7 +166,7 @@ def directory(api, day, *, catalog=None, allowed_empty=('CZCE:LR',), missing_pro
                     expiry=date.fromisoformat(str(row['last_trade_date'])[:10])
                     if not issued<=date.fromisoformat(day)<=expiry:
                         raise ValueError('directory contract not active on target day')
-                    universe[code]=dict(exchange=exchange,product=product,contract=contract,**row)
+                    universe[code]=dict(exchange=exchange,product=product,contract=contract,directory_date=day,**row)
             except (ValueError,KeyError):
                 api.discard('wset','futurecc',params)
                 raise
@@ -231,6 +233,7 @@ def futures(api, day, universe, *, batched=False, data_root=None):
     quotes = batched_eod(api, sorted(universe), FIELDS, day) if batched else daily_quotes(api,universe,FIELDS,day)
     for code in sorted(quotes):
         identity=universe[code]
+        normalize_settlements(quotes[code])
         q=numeric_quote(quotes[code],FIELDS.split(','),('close','settle','pre_settle'))
         frames[identity['exchange']].append(dict(date=day.replace('-',''),symbol=identity['contract'],
             variety=identity['product'],source_provider='wind',source_endpoint='WindPy.wsd',source_code=code,
@@ -244,6 +247,10 @@ def futures(api, day, universe, *, batched=False, data_root=None):
     expected_codes=set(quotes)
     if {r.get('source_code') for r in result.futures_records}!=expected_codes or len(result.futures_records)!=len(quotes):
         raise ValueError(f'futures validation failed: {result.validation_errors}')
+    for row in result.futures_records:
+        zeros = quotes[row['source_code']].get('raw_zero_fields')
+        if zeros:
+            row['raw_zero_fields'] = zeros
     coverage=field_coverage((result.futures_records,FUTURES_FIELDS))
     coverage['directory_contract_count']=len(universe)
     coverage['undated_contracts']=sorted(universe.keys()-quotes.keys())
@@ -317,29 +324,44 @@ def option_selection(api, day, futures_records, *, catalog=None, reference_field
     return selections,plans
 
 
-def options(api, day, futures_records, *, catalog=None, previous=()):
+def options(api, day, futures_records, *, catalog=None, previous=(), batched=False):
     catalog=catalog or load_catalog()
     records=[]
     selections,plans=option_selection(api,day,futures_records,catalog=catalog,previous=previous,allow_missing=True)
     if not selections:
         raise WindUnavailable('no dated commodity option sample available')
     codes=[row['source_code'] for _,selected,_ in selections for row in selected]
-    quotes=daily_quotes(api,codes,OPTION_FIELDS,day)
+    if batched:
+        # This path is limited to reselecting previously absent products.
+        # A negative result may have been cached for the entire old sample.
+        codes.sort()
+        for offset in range(0,len(codes),200):
+            for field in OPTION_FIELDS.split(','):
+                api.discard('wsd',','.join(codes[offset:offset+200]),field,day,day,'Days=Trading;Fill=Blank')
+        undated=set()
+        quotes=batched_eod(api,codes,OPTION_FIELDS,day,undated=undated)
+        for code in undated:
+            del quotes[code]
+    else:
+        quotes=daily_quotes(api,codes,OPTION_FIELDS,day)
     for product,selected,future in selections:
         for identity in selected:
             if identity['source_code'] not in quotes:
                 continue
             q=numeric_quote(quotes[identity['source_code']],('close','settle','pre_settle','volume','oi','us_impliedvol'))
-            greeks=dict(iv_percent=q['us_impliedvol']*100 if q['us_impliedvol'] is not None else None,
-                        delta=q['delta'],gamma=q['gamma'])
+            greeks=dict(iv_percent=greek_value('iv_percent', q['us_impliedvol']),
+                        delta=greek_value('delta', q['delta']),gamma=greek_value('gamma', q['gamma']))
+            reported = any(value is not None for value in greeks.values())
             records.append(dict(identity,trade_date=day,exchange=product.exchange,product=product.product,
                 collection_scope='core_v1',analytics_scope='sampled_strikes',source_provider='wind',
                 source_endpoint='WindPy.wsd',source_trade_date=day,source_date_match=True,
                 source_date_basis='WindPy.wsd.Times',source_date_status='source_date_verified',
                 close=q['close'],settle=q['settle'],pre_settle=q['pre_settle'],volume=q['volume'],
                 open_interest=q['oi'],underlying_settle=future['settle'],**greeks,
-                greeks=dict(quality='vendor_reported',selected_source='vendor',selected=greeks,vendor=greeks,model=None,
+                greeks=dict(quality='vendor_reported' if reported else 'unavailable',
+                            selected_source='vendor' if reported else None,selected=greeks,vendor=greeks,model=None,
                             units_as_reported=False,units='IV_percent_delta_gamma_Wind_native',dealer_position_direction_known=False)))
+            normalize_settlements(records[-1])
     if not records:
         raise WindUnavailable('no dated commodity option quotes')
     observed_products={r['exchange']+':'+r['product'] for r in records}
@@ -529,6 +551,9 @@ def collect_day(api, day, root, cache, *, night_only=False, catalog=None, allowe
             if night_only:
                 raise
             unavailable['night']=str(exc)
+    if result and result.verified:
+        from .wind_metadata import attach_metadata
+        attach_metadata(result, universe, api=api, now=started)
     with preserve_newer_latest(root,day):
         _publish_full(root,day,result,option_snapshot)
     if new_night:
@@ -552,7 +577,7 @@ def _publish_full(root,day,result,option_snapshot):
         old_meta=read_json(root/'contract_meta.json')
         publish_status(result,root)
         publish_verified(result,root)
-        if old_meta is not None:
+        if old_meta is not None and not result.contract_metadata:
             write_json_if_changed(root/'contract_meta.json',old_meta)
     if option_snapshot:
         publish_option_eod(option_snapshot,root,surface_shadow_days=1)

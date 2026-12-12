@@ -10,9 +10,13 @@ from statistics import median
 from .option_greeks import implied_volatility, _normal_cdf, _normal_pdf
 from .trading_calendar import previous_trading_day
 
-PRICE_BASIS = 'wind_settlement_fallback_close'
+LEGACY_PRICE_BASIS = 'wind_settlement_fallback_close'
+PRICE_BASIS = 'close'
 RATE = 0.015
-ANALYTICS_VERSION = 'delta_quality_v2'
+ANALYTICS_VERSION = 'separate_prices_v3'
+IV_METRICS = ('atm_iv', 'rr25', 'bf25')
+VOLATILITIES = IV_METRICS + ('call25_iv', 'put25_iv', 'call10_iv', 'put10_iv')
+GREEKS = ('iv_percent', 'delta', 'gamma', 'gamma_1pct')
 DIRECT = {'IH': 'HO', 'IF': 'IO', 'IC': None, 'IM': 'MO'}
 
 
@@ -33,13 +37,43 @@ def activity(row):
     return (row['volume'] or 0, row['open_interest'] or 0)
 
 
-def price(row):
-    if positive(row.get('settle')):
-        return row['settle']
-    return row.get('close') if positive(row.get('close')) else None
+def price(row, basis):
+    value = row.get(basis)
+    return value if positive(value) else None
 
 
 def analyze(options, day, *, rate=RATE, scope='full_chain_v2'):
+    """Compute independent close and settlement series from the same sample.
+
+    Every parity pair, forward, IV and delta target within a series must use
+    that series' prices. Unsuffixed outputs always describe the close series.
+    """
+    settlement_rows = [dict(row) for row in options]
+    close = _analyze_basis(options, day, rate, scope, PRICE_BASIS)
+    settlement = _analyze_basis(settlement_rows, day, rate, scope, 'settle')
+    for row, settled in zip(options, settlement_rows, strict=True):
+        for field in GREEKS:
+            row[field + '_close'] = row[field]
+            row[field + '_settle'] = settled[field]
+    for product, group in close['products'].items():
+        # Both passes group and sort the same dated directory, including
+        # expiries where every quote of one price type is unavailable.
+        for series, other in zip(group['expiries'], settlement['products'][product]['expiries'], strict=True):
+            series['forward_close'] = series['forward']
+            series['forward_settle'] = other['forward']
+            series['analytics_state_settle'] = other['analytics_state']
+            metrics, settled = series['metrics'], other['metrics']
+            for field in VOLATILITIES:
+                metrics[field + '_close'] = metrics[field]
+                metrics[field + '_settle'] = settled[field]
+            for field in ('atm_ready', 'skew_ready', 'wings10_ready', 'greek_coverage',
+                          'greek_contract_count', 'wing_observations', 'gamma_peaks'):
+                metrics[field + '_settle'] = settled[field]
+    close['price_bases'] = ['close', 'settle']
+    return close
+
+
+def _analyze_basis(options, day, rate, scope, basis):
     """Scope-labelled PCR and parity/Black-76, retaining unavailable IV as null.
 
     IV is annualized decimal; delta and gamma differentiate the inferred forward.
@@ -60,7 +94,7 @@ def analyze(options, day, *, rate=RATE, scope='full_chain_v2'):
         candidates = []
         if years > 0:
             for strike, sides in sorted(pairs.items()):
-                call, put = price(sides.get('C', {})), price(sides.get('P', {}))
+                call, put = price(sides.get('C', {}), basis), price(sides.get('P', {}), basis)
                 if call is not None and put is not None:
                     forward = strike + math.exp(rate * years) * (call - put)
                     if forward > 0:
@@ -69,8 +103,8 @@ def analyze(options, day, *, rate=RATE, scope='full_chain_v2'):
         forward = median([v for _, v in candidates[:9]]) if candidates else None
         points, gamma_nodes = [], {}
         for row in contracts:
-            px = price(row)
-            row.update(analytics_price=px, analytics_price_basis=PRICE_BASIS,
+            px = price(row, basis)
+            row.update(analytics_price=px, analytics_price_basis=basis,
                        iv_percent=None, delta=None, gamma=None,
                        greeks_source='local_Black76_parity_forward',
                        greeks_units='IV_percent_delta_per_forward_point_gamma_per_forward_point_squared',
@@ -95,9 +129,6 @@ def analyze(options, day, *, rate=RATE, scope='full_chain_v2'):
             points.append((row['option_type'], delta, iv, row['strike']))
             if exposure is not None:
                 gamma_nodes[row['strike']] = gamma_nodes.get(row['strike'], 0) + abs(exposure)
-        def wing(side, target):
-            available = [p for p in points if p[0]==side]
-            return min(available, key=lambda p: (abs(p[1]-target), p[3]))[2] if available else None
         wing_observations = []
         for side,target in [('C',.5),('P',-.5),('C',.25),('P',-.25),('C',.1),('P',-.1)]:
             available = [p for p in points if p[0]==side]
@@ -113,18 +144,19 @@ def analyze(options, day, *, rate=RATE, scope='full_chain_v2'):
                 observed_iv=observed[2] if observed else None,delta_tolerance=tolerance,
                 target_ready=ready,quality_state='qualified_nearest' if ready else
                     'missing' if not observed else 'duplicate_25_delta_strike' if duplicate else 'delta_too_far'))
-        atm = [v for v in (wing('C', .5), wing('P', -.5)) if v is not None]
+        wing = {(w['side'],w['target_delta']):w['observed_iv'] for w in wing_observations}
+        atm = [v for v in (wing['C', .5], wing['P', -.5]) if v is not None]
         atm_iv = sum(atm)/len(atm) if atm else None
-        c25, p25 = wing('C', .25), wing('P', -.25)
+        c25, p25 = wing['C', .25], wing['P', -.25]
         metrics = dict(atm_iv=atm_iv, call25_iv=c25, put25_iv=p25,
-            call10_iv=wing('C', .1), put10_iv=wing('P', -.1),
+            call10_iv=wing['C', .1], put10_iv=wing['P', -.1],
             rr25=c25-p25 if c25 is not None and p25 is not None else None,
             bf25=(c25+p25)/2-atm_iv if None not in (c25,p25,atm_iv) else None,
             gamma_peaks=[dict(strike=k,abs_gamma_1pct=v) for k,v in
                          sorted(gamma_nodes.items(),key=lambda p:(-p[1],p[0]))[:5]],
             greek_contract_count=len(points), contract_count=len(contracts),
-            greek_coverage=len(points)/len(contracts), pricing_basis=PRICE_BASIS,wing_observations=wing_observations)
-        metrics['approximate_metrics'] = {k:metrics[k] for k in ('atm_iv','call25_iv','put25_iv','call10_iv','put10_iv','rr25','bf25')}
+            greek_coverage=len(points)/len(contracts), pricing_basis=basis,wing_observations=wing_observations)
+        metrics['approximate_metrics'] = {k:metrics[k] for k in VOLATILITIES}
         qualified = {(w['side'],w['target_delta']):w['target_ready'] for w in wing_observations}
         atm_ready = qualified['C',.5] and qualified['P',-.5]
         skew_ready = qualified['C',.25] and qualified['P',-.25]
@@ -139,22 +171,23 @@ def analyze(options, day, *, rate=RATE, scope='full_chain_v2'):
             metrics['bf25'] = None
         metrics.update(atm_ready=atm_ready,skew_ready=skew_ready,
                        wings10_ready=qualified['C',.1] and qualified['P',-.1],analytics_version=ANALYTICS_VERSION)
-        metrics.update(pcr_scope='full_expiry' if scope=='full_chain_v2' else 'selected_strikes_only',
-            gamma_scope='full_expiry_valid_greeks' if scope=='full_chain_v2' else 'selected_strikes_valid_greeks_only',
-            contract_codes=sorted(r['source_code'] for r in contracts))
-        for side, name in [('C','call'), ('P','put')]:
-            selected = [r for r in contracts if r['option_type']==side]
-            metrics[name+'_oi'] = total(selected,'open_interest')
-            metrics[name+'_volume'] = total(selected,'volume')
-            changes = [r.get('oi_change') for r in selected]
-            metrics[name+'_oi_change'] = sum(changes) if all(finite(v) for v in changes) else None
-        metrics['pcr_oi'] = metrics['put_oi']/metrics['call_oi'] if finite(metrics['put_oi']) and metrics['call_oi'] else None
-        metrics['pcr_volume'] = metrics['put_volume']/metrics['call_volume'] if finite(metrics['put_volume']) and metrics['call_volume'] else None
+        if basis == PRICE_BASIS:
+            metrics.update(pcr_scope='full_expiry' if scope=='full_chain_v2' else 'selected_strikes_only',
+                gamma_scope='full_expiry_valid_greeks' if scope=='full_chain_v2' else 'selected_strikes_valid_greeks_only',
+                contract_codes=sorted(r['source_code'] for r in contracts))
+            for side, name in [('C','call'), ('P','put')]:
+                selected = [r for r in contracts if r['option_type']==side]
+                metrics[name+'_oi'] = total(selected,'open_interest')
+                metrics[name+'_volume'] = total(selected,'volume')
+                changes = [r.get('oi_change') for r in selected]
+                metrics[name+'_oi_change'] = sum(changes) if all(finite(v) for v in changes) else None
+            metrics['pcr_oi'] = metrics['put_oi']/metrics['call_oi'] if finite(metrics['put_oi']) and metrics['call_oi'] else None
+            metrics['pcr_volume'] = metrics['put_volume']/metrics['call_volume'] if finite(metrics['put_volume']) and metrics['call_volume'] else None
         series = dict(symbol=contracts[0]['contract'].split('-')[0], expiry=expiry,
             forward=forward, t_years=max(years,0), metrics=metrics,
             analytics_state='expired' if years<=0 else 'ok' if points else 'unavailable')
         products.setdefault(product, dict(expiries=[]))['expiries'].append(series)
-    return dict(analytics_version=ANALYTICS_VERSION,price_basis=PRICE_BASIS, collection_scope=scope, valuation_time=valuation_time.isoformat(),
+    return dict(analytics_version=ANALYTICS_VERSION,price_basis=basis, collection_scope=scope, valuation_time=valuation_time.isoformat(),
         risk_free_rate=rate, rate_basis='explicit_fixed_assumption', iv_unit='annualized_decimal',
         delta_basis='parity_implied_forward', wing_method='nearest_observed_delta_no_interpolation',
         dealer_gex=False, products=products)
@@ -210,16 +243,27 @@ def futures_summary(futures, cash, analytics, day):
         forward = exact.get('forward') if exact else None
         linkage[product] = dict(direct_option_product=option,matched_option_symbol=exact['symbol'] if exact else None,
             linkage_status='same_month' if exact else 'no_direct_index_option' if option is None else 'missing_same_month',
-            option_forward=forward, future_minus_option_forward_points=main['close']-forward if positive(forward) and positive(main['close']) else None)
+            option_forward_basis=analytics.get('price_basis'), option_forward=forward,
+            future_minus_option_forward_points=main['close']-forward if positive(forward) and positive(main['close']) else None)
     return summaries, linkage
 
 
 def radar(payload):
+    # Keep the detailed second set of nodes in the dated snapshots. Radar only
+    # needs the qualified metrics and their availability for daily comparisons.
+    products = {}
+    for product, group in payload['analytics']['products'].items():
+        expiries = []
+        for series in group['expiries']:
+            metrics = {k:v for k,v in series['metrics'].items()
+                       if k not in ('wing_observations_settle', 'gamma_peaks_settle')}
+            expiries.append(dict(series,metrics=metrics))
+        products[product] = dict(group,expiries=expiries)
     return dict(schema_version=2,trade_date=payload['trade_date'],date=payload['trade_date'],
-        source_provider='wind',data_fresh=True,option_price_basis=PRICE_BASIS,
+        source_provider='wind',data_fresh=True,option_price_basis=payload['analytics']['price_basis'],
         options_scope=payload['options_scope'],
         analytics_version=payload['analytics'].get('analytics_version'),
-        products=payload['analytics']['products'],futures=payload['futures_summary'],
+        products=products,futures=payload['futures_summary'],
         cash_market=payload['cash_market'],futures_option_linkage=payload['futures_option_linkage'],
         coverage=payload['coverage'],limitations=payload['limitations'])
 
@@ -236,7 +280,7 @@ def history_changes(records):
                 prior_day = previous_trading_day(prior_day)
                 chain.append(str(prior_day))
             previous = by_date.get(str(prior_day)) if all(d in by_date for d in chain) else None
-            previous = previous if (previous and previous['option_price_basis']==record['option_price_basis']
+            previous = previous if (previous and previous['option_price_basis']==record['option_price_basis']==PRICE_BASIS
                 and previous.get('options_scope')==record.get('options_scope')
                 and previous.get('analytics_version')==record.get('analytics_version')) else None
             comparison = dict(previous_date=previous['trade_date'] if previous else None,products={},futures={})
@@ -248,10 +292,20 @@ def history_changes(records):
                         before = prior.get(expiry['symbol'],{}).get('metrics',{})
                         same_universe = (bool(before.get('contract_codes'))
                             and before['contract_codes']==expiry['metrics'].get('contract_codes'))
-                        comparison['products'][product][expiry['symbol']] = {
-                            k:expiry['metrics'][k]-before[k] if finite(expiry['metrics'].get(k)) and finite(before.get(k))
-                               and (same_universe or k in ('atm_iv','rr25','bf25')) else None
-                            for k in ('atm_iv','rr25','bf25','pcr_oi','pcr_volume','call_volume','put_volume','call_oi','put_oi')}
+                        metrics = expiry['metrics']
+                        changes = {}
+                        for field in IV_METRICS:
+                            for basis in ('close', 'settle'):
+                                key = field + '_' + basis
+                                # Only the close series has compatibility aliases.
+                                current = metrics.get(key, metrics.get(field) if basis=='close' else None)
+                                prior_value = before.get(key, before.get(field) if basis=='close' else None)
+                                changes[key] = current-prior_value if finite(current) and finite(prior_value) else None
+                            changes[field] = changes[field+'_close']
+                        for field in ('pcr_oi','pcr_volume','call_volume','put_volume','call_oi','put_oi'):
+                            changes[field] = (metrics[field]-before[field] if same_universe
+                                              and finite(metrics.get(field)) and finite(before.get(field)) else None)
+                        comparison['products'][product][expiry['symbol']] = changes
                 for product, summary in record.get('futures',{}).items():
                     prior = previous.get('futures',{}).get(product,{})
                     current_main, prior_main = summary.get('main_contract',{}), prior.get('main_contract',{})

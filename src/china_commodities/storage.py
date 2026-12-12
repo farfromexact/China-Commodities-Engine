@@ -287,6 +287,7 @@ def _contract_meta(result: PipelineResult) -> dict[str, Any]:
             "last_delivery_day": source.get("last_delivery_day"),
             "metadata_status": source.get("metadata_status", "observed_contract_only"),
             "metadata_vendor": source.get("metadata_vendor"),
+            **{key: source[key] for key in ("source_code", "wind_futurecc_raw", "wind_wss") if key in source},
             "carried_forward": source.get("carried_forward", False),
             "carried_forward_fields": source.get("carried_forward_fields", []),
             "carried_from_trade_date": source.get("carried_from_trade_date"),
@@ -312,8 +313,9 @@ def _contract_meta(result: PipelineResult) -> dict[str, Any]:
         )
 
     matched = sum(
-        item["metadata_status"] == "official_partial" for item in contracts
+        item["metadata_status"] in {"official_partial", "wind_directory_partial"} for item in contracts
     )
+    wind_metadata = result.quality_metrics.get("wind_contract_metadata")
     coverage_values = {
         "multiplier": coverage("multiplier", current_only=True),
         "tick_size": coverage("tick_size", current_only=True),
@@ -346,6 +348,7 @@ def _contract_meta(result: PipelineResult) -> dict[str, Any]:
             item["metadata_status"]
             in {
                 "official_partial",
+                "wind_directory_partial",
                 "official_partial_source_date_unverified",
                 "carried_forward_previous_valid",
             }
@@ -391,7 +394,11 @@ def _contract_meta(result: PipelineResult) -> dict[str, Any]:
         "quality_state": (
             "complete" if static_gate >= 0.99 and dynamic_gate >= 0.95 else "partial"
         ),
-        "warning": "Null trading parameters were not published by the verified exchange interface and must not be inferred.",
+        **({"wind_contract_metadata": wind_metadata} if wind_metadata else {}),
+        "warning": (
+            wind_metadata["warning"] if wind_metadata else
+            "Null trading parameters were not published by the verified exchange interface and must not be inferred."
+        ),
     }
 
 

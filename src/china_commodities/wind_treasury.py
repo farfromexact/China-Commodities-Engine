@@ -111,6 +111,8 @@ def collect_eod(api, day, root):
             close_change_points=q['close']-q['pre_settle'] if finite(q['close']) and finite(q['pre_settle']) else None,
             close_change_basis='previous_settlement',
             oi_change=q['oi']-previous['open_interest'] if finite(q['oi']) and finite(previous.get('open_interest')) else None))
+        if q.get('raw_zero_fields'):
+            rows[-1]['raw_zero_fields'] = q['raw_zero_fields']
         if q.get('record_state'):
             rows[-1].update({k:q[k] for k in ('record_state','source_trade_date','source_date_match','source_date_basis')})
     payload=dict(schema_version=VERSION,trade_date=day,source_provider='wind',frequency='EOD',night_session='not_applicable',

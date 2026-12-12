@@ -11,6 +11,7 @@ from .commodity_screen import FORMAT as SCREEN_FORMAT, build_screen
 
 MAX_BYTES = 48 * 1024
 SOURCES = {
+    'field_quality': 'wind_daily/field_quality.json',
     'commodity_details': 'commodity_details/latest.json.gz',
     'index_derivatives': 'index_derivatives/latest.json',
     'index_derivatives_intraday': 'index_derivatives/intraday/latest.json',
@@ -206,7 +207,7 @@ def export_chat_data(data_dir='data'):
     report, report_index, report_pages = report_export
     overview = {key: report.get(key) for key in (
         'current_market_snapshot', 'requested_date', 'frequency', 'intraday', 'has_night_session',
-        'execution_policy', 'module_freshness', 'futures', 'contract_metadata', 'index_derivatives','treasury_futures','funding')}
+        'execution_policy', 'module_freshness', 'field_review', 'futures', 'contract_metadata', 'index_derivatives','treasury_futures','funding')}
     # Keep overview small even in full-chain mode; full views remain losslessly
     # available in report and the separately indexed module sources.
     for name in ('index_derivatives','treasury_futures','funding'):

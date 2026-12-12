@@ -64,6 +64,38 @@ class DailyRunTests(unittest.TestCase):
         self.sdk.start.assert_not_called()
         self.publisher.prepare.assert_not_called()
 
+    def test_only_negative_repair_responses_do_not_publish_but_rotate_the_queue(self):
+        self.work.update(night_date=None,field_repairs=[
+            dict(module='commodity_futures',date='2026-11-12'),
+            dict(module='commodity_options',date='2026-11-12')])
+
+        def empty(budget, day, stage, task):
+            budget.remaining -= 1
+            budget.used += 1
+            return dict(mode='field_repair', date=day, updated_fields=0)
+        with patch.object(runner,'run_repair',side_effect=empty) as repair:
+            result=runner.once(dict(DEFAULTS,max_field_requests_per_run=1),self.cache)
+        self.assertEqual(result['phase'],'no_new_fields')
+        repair.assert_called_once()
+        self.assertEqual(list(runner.read_json(self.cache/'field-checks.json')),['2026-11-12/commodity_futures'])
+        self.publisher.prepare.assert_not_called()
+
+    def test_plan_never_loads_the_sdk_or_publisher(self):
+        with patch.object(runner,'load_wind') as sdk, patch.object(runner,'Publisher') as publisher:
+            self.assertEqual(runner.main(['--plan']),0)
+            sdk.assert_not_called()
+            publisher.assert_not_called()
+
+    def test_only_restored_product_publishes_and_catchup_disables_additional_repairs(self):
+        self.work.update(night_date=None,field_repairs=[dict(module='commodity_options',date='2026-11-12')])
+        with patch.object(runner,'run_repair',return_value=dict(mode='field_repair',
+                          updated_fields=0,added_products=['GFEX:SI'])):
+            self.assertEqual(runner.once(DEFAULTS,self.cache)['phase'],'published')
+        self.publisher.prepare.assert_called_once()
+        self.work.update(has_work=False)
+        runner.once(DEFAULTS,self.cache,attempted={('field_budget','used')})
+        self.assertFalse(runner.plan.call_args.kwargs['include_fields'])
+
     def test_history_does_not_call_full_commodity_batch_or_index_books(self):
         self.work.update(night_date=None,history_tasks=[
             dict(module='commodity_futures',date='2026-11-04'),

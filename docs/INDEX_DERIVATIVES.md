@@ -25,11 +25,16 @@ IF、IH、IC、IM 期货覆盖目标日全部合约。IO、HO、MO 的完整目�
 方法参考 [China-Options-Engine](https://github.com/farfromexact/China-Options-Engine) 的 `engine.py` / `futures_link.py`，版本 `a4c16a18d16d039a30e9c162950096c9333a0a49`。
 迁入分析和报告结构，采集统一走官方 WindPy，不迁入公共行情爬取或自动调度。
 
-结算价无正值时回退正收盘价；按认购认沽平价推导同到期远期，再用 Black-76 重算 IV、Delta、Gamma。
+`analytics_version=separate_prices_v3` 对同一批合约分别用收盘价和结算价计算。每套价格独立配对同到期、同行权价的认购认沽，按平价推导远期，再用 Black-76 重算 IV、Delta、Gamma。没有可用配对时，该口径的远期及相关指标留空。两套计算复用已有报价，不增加 Wind 请求。
+
+- 默认 `price_basis=close`。无后缀的 `forward`、`iv_percent`、`atm_iv`、`rr25`、`bf25` 等及其历史变化固定采用收盘价，与 `*_close` 相同。期指收盘价也只与 `forward_close` 比较。
+- `forward_settle`、`iv_percent_settle`、`atm_iv_settle`、`rr25_settle`、`bf25_settle` 独立使用结算价。结算价或昨结算价为零时，原字段名写入合约的 `raw_zero_fields`，可用值置空，并在 `coverage.field_availability` 记录缺失合约。昨结算价不参与当日 IV。
+- 逐合约 `iv_percent_*` 的单位是百分数。到期月 `atm_iv_*`、`rr25_*`、`bf25_*` 及变化量按小数存储，乘 100 换算为百分比或百分点。任一端缺失时，该口径的变化留空。
+
 无风险利率是明确的固定1.5%假设，到期日来自 Wind 目录。未知行权方式、已到期或IV不可解时，Greeks留空。
 汇总 ATM IV、10/25 Delta wings、RR25、BF25、PCR及最多五个Gamma节点；两翼采用最近观察Delta，并记录实际Delta、执行价和目标距离，不冒充插值曲面。
 
-`analytics_version=delta_quality_v2`区分质量规则：ATM距离容差0.15、25Δ为0.05、10Δ为0.03；同侧10Δ与25Δ使用同一执行价时10Δ不合格。`wing_observations`保留实际IV、Delta、容差及原因；`approximate_metrics`保留未经过目标距离筛选的观察值。标准`rr25`需两侧25Δ合格，`bf25`还需ATM合格，否则null。缺指标不触发额外在线请求。
+两套价格分别执行目标距离检查。ATM 距离容差 0.15，25Δ 为 0.05，10Δ 为 0.03。同侧 10Δ 与 25Δ 使用同一执行价时 10Δ 不合格。逐日快照的 `wing_observations` 与 `wing_observations_settle` 保留实际 IV、Delta、容差及原因，`approximate_metrics` 保留收盘价口径未经目标距离筛选的观察值。标准 RR25 需两侧 25Δ 合格，BF25 还需 ATM 合格，否则留空。Radar 摘要保留两套合格指标与覆盖，结算价的逐翼观察和 Gamma 节点只保存在完整分析中。
 
 **样本 PCR/OI/Gamma 只代表所选执行价**，`pcr_scope`、`gamma_scope` 明确标注，不代表全市场；Gamma不推断做市商方向。
 期指另有主力/下一合约、期限结构、现金基差和同月份期权远期差。基差未作分红/融资成本调整，IC不以MO/IO冒充直接股指期权。
@@ -38,7 +43,7 @@ IF、IH、IC、IM 期货覆盖目标日全部合约。IO、HO、MO 的完整目�
 期权按同月份代码连接；样本执行价集合变化时，PCR/成交/持仓合计变化留空，不把选样变化当资金迁移。
 持仓增减只比较相邻交易日同一合约；首次缺前日快照时留空。
 
-日终额外历史回补检查最近21个交易日，与商品期货共享默认每次启动两个模块日期的预算，详见[本地入口](LOCAL_WIND_DAILY.md)。补历史禁用盘口请求；乱序补入旧日期后，离线重算已有schema 2快照的分析、相邻日OI变化与历史摘要，原始价格及来源日期保持不变。不同分析版本不直接计算历史指标差。
+日终额外历史回补规则见[本地入口](LOCAL_WIND_DAILY.md)。补历史禁用盘口请求。旧 schema 2 的 `wind_settlement_fallback_close` 仍可校验读取，旧混价结果不能用于新口径的历史比较。下次重建分析时，先在最近 60 个交易日的快照中标记零结算，再离线重算同口径分析、相邻日 OI 变化与历史摘要。有效原始价格及来源日期保持不变。不同分析版本不直接计算历史指标差。
 
 ## 盘口与ETF限制
 

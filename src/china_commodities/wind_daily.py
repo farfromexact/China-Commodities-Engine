@@ -17,6 +17,7 @@ from .night_session import _night_window
 ZONE=ZoneInfo('Asia/Shanghai')
 DEFAULTS=dict(start_date=None,max_days_per_run=5,request_interval_seconds=0.,
               max_history_days_per_run=2,option_book_workers=2,
+              max_field_requests_per_run=24,max_field_tasks_per_run=6,max_field_repair_seconds=20,
               branch='main',sdk_dir=None,allowed_empty_products=['CZCE:LR'],
               desk_host='127.0.0.1',desk_port=8765,index_options_scope='report_v1')
 
@@ -30,6 +31,10 @@ def config(path):
     if isinstance(count,bool) or not isinstance(count,int) or count<=0:
         raise ValueError('invalid configuration: max_days_per_run')
     history_count = result['max_history_days_per_run']
+    for key, maximum in (('max_field_requests_per_run', 60), ('max_field_tasks_per_run', 20),
+                         ('max_field_repair_seconds', 120)):
+        if type(result[key]) is not int or not 0 <= result[key] <= maximum:
+            raise ValueError(f'invalid configuration: {key} (0..{maximum})')
     if isinstance(history_count,bool) or not isinstance(history_count,int) or not 0<=history_count<=10:
         raise ValueError('invalid configuration: max_history_days_per_run (0..10)')
     RequestPacer(result['request_interval_seconds'])
@@ -175,7 +180,8 @@ def _with_rates_plan(work,root,settings,now,excluded_funding=(),attempted=()):
     return work
 
 
-def plan(root, settings, now=None, anchor=None, known_completed=(),excluded_funding=(),history_budget=None,attempted=()):
+def plan(root, settings, now=None, anchor=None, known_completed=(),excluded_funding=(),history_budget=None,attempted=(),
+         last_checked=None, include_fields=True):
     from .wind_index import complete as index_complete
     from .wind_commodity_details import FIRST_DATE, needs_collection
     root=Path(root)
@@ -236,18 +242,12 @@ def plan(root, settings, now=None, anchor=None, known_completed=(),excluded_fund
                 remaining_dates=missing[len(selected):],night_date=night_day,
                 commodity_detail_dates=detail_dates,remaining_commodity_detail_dates=detail_missing[detail_limit:],
                 has_work=bool(selected or night_day or index_dates or detail_dates),verified_dates=verified,timezone='Asia/Shanghai')
-    work['field_repairs']=[]
-    for module in ('index_derivatives','treasury_futures'):
-        published=read_json(root/module/'latest.json',default={})
-        day=published.get('trade_date')
-        coverage=published.get('coverage',published).get('field_availability') or {}
-        stamp=published.get('fields_updated_at') or published.get('generated_at')
-        if (coverage.get('missing_by_field') and day and start<=day<=str(closed) and stamp
-                and datetime.fromisoformat(stamp)<now and (module+'_fields',day) not in attempted):
-            work['field_repairs'].append(dict(module=module,date=day))
-    work['has_work']=work['has_work'] or bool(work['field_repairs'])
     from .wind_history import extend_plan
-    return extend_plan(_with_rates_plan(work,root,settings,now,excluded_funding,attempted),root,settings,history_budget)
+    from .wind_field_audit import extend_field_plan
+    work=extend_plan(_with_rates_plan(work,root,settings,now,excluded_funding,attempted),root,settings,history_budget)
+    if include_fields:
+        return extend_field_plan(work,root,settings,last_checked or {},attempted)
+    return work
 
 
 def desk_busy(settings):
