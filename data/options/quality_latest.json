@@ -6,26 +6,65 @@
     "collection_scope": "core_v1",
     "analytics_scope": "sampled_strikes",
     "trade_date": "2026-12-11",
-    "record_count": 400,
-    "unique_contract_count": 400,
+    "record_count": 466,
+    "unique_contract_count": 466,
     "source_date_match_pct": 1.0,
     "underlying_settle_coverage": 1.0,
     "expiry_coverage": 1.0,
     "exercise_style_coverage": 1.0,
-    "iv_coverage": 0.6825,
-    "vendor_greeks_coverage": 0.815,
+    "iv_coverage": 0.8175965665236051,
+    "research_fields": {
+      "sample": {
+        "contract_count": 466,
+        "iv_percent": {
+          "available": 381,
+          "coverage": 0.8175965665236051,
+          "status": "partial"
+        },
+        "delta": {
+          "available": 438,
+          "coverage": 0.9399141630901288,
+          "status": "partial"
+        },
+        "gamma": {
+          "available": 439,
+          "coverage": 0.9420600858369099,
+          "status": "partial"
+        }
+      },
+      "positive_volume": {
+        "contract_count": 381,
+        "iv_percent": {
+          "available": 381,
+          "coverage": 1.0,
+          "status": "complete"
+        },
+        "delta": {
+          "available": 381,
+          "coverage": 1.0,
+          "status": "complete"
+        },
+        "gamma": {
+          "available": 381,
+          "coverage": 1.0,
+          "status": "complete"
+        }
+      },
+      "unknown_volume_count": 0
+    },
+    "vendor_greeks_coverage": 0.9420600858369099,
     "model_greeks_coverage": 0.0,
-    "bid_ask_coverage": 0.905,
+    "bid_ask_coverage": 0.776824034334764,
     "open_interest_coverage": 1.0,
-    "series_count": 59,
+    "series_count": 64,
     "balanced_call_put_series_pct": 1.0,
     "product_scope_declared": true,
     "expected_product_count": 64,
-    "successful_product_count": 59,
-    "product_coverage": 0.921875,
-    "full_product_scope_verified": false,
-    "universe_contract_count": 400,
-    "quote_contract_count": 400,
+    "successful_product_count": 64,
+    "product_coverage": 1.0,
+    "full_product_scope_verified": true,
+    "universe_contract_count": 466,
+    "quote_contract_count": 466,
     "quote_coverage_complete": true,
     "universe_source": "wind_optionchain_active_underlying",
     "all_inputs_ifind": false,
@@ -40,10 +79,8 @@
     "dealer_gamma_direction_known": false,
     "status": "core_available",
     "limitations": [
-      "surface_ready blocked: iv_coverage=0.6825 < 0.8000",
+      "execution_ready blocked: bid_ask_coverage=0.7768 < 0.8000",
       "model_greeks_ready blocked: model_greeks_coverage=0.0000 < 0.8000",
-      "vendor_risk_available blocked: vendor_greeks_coverage=0.8150 < 0.8000",
-      "full-market scope is incomplete: successful_products=59, expected_products=64, product_coverage=0.9219",
       "vendor risk units: see per-record explicit conversion metadata",
       "dealer_gamma_direction_known=false; dealer Gamma direction is not observed or inferred",
       "IV surface and skew are not generated or inferred by this quality assessment",

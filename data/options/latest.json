@@ -3142,43 +3142,290 @@
       "directory_source": "WindPy.wset.optionchain"
     },
     {
+      "profile": "core_v1",
+      "directory_contract_count": 198,
+      "selector_version": 3,
+      "series_type": "standard",
+      "contract_budget": 18,
+      "selected_contract_count": 18,
+      "underlying_contract": "LC2705",
+      "expiry_date": "2027-04-08",
+      "selection_forward": 81320.0,
+      "selection_forward_date": "2026-12-11",
+      "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
+      "sampling": {
+        "selection_sigma": 0.25,
+        "sigma_source": "fixed_25pct_selection_assumption",
+        "wing_selection": [
+          {
+            "side": "P",
+            "target_delta": -0.25,
+            "strike": 75000.0,
+            "selection_delta_proxy": -0.261010410037661,
+            "state": "selected_proxy_not_observed_delta"
+          },
+          {
+            "side": "C",
+            "target_delta": 0.25,
+            "strike": 90000.0,
+            "selection_delta_proxy": 0.26030591714759244,
+            "state": "selected_proxy_not_observed_delta"
+          },
+          {
+            "side": "P",
+            "target_delta": -0.1,
+            "strike": 68000.0,
+            "selection_delta_proxy": -0.09183695936391323,
+            "state": "selected_proxy_not_observed_delta"
+          },
+          {
+            "side": "C",
+            "target_delta": 0.1,
+            "strike": 99000.0,
+            "selection_delta_proxy": 0.09460634932639428,
+            "state": "selected_proxy_not_observed_delta"
+          }
+        ],
+        "selection_method": "reprojected_reference_and_IV_proxy_with_distinct_wings"
+      },
+      "full_chain": false,
+      "selection_price_field": "settle",
+      "selection_price_timestamp": null,
+      "selection_open_interest_date": "2026-12-11",
       "product_key": "GFEX:LC",
-      "selected_contract_count": 0,
-      "state": "missing_current_underlying_or_chain"
+      "directory_scope": "selected_active_underlying_only",
+      "directory_source": "WindPy.wset.optionchain"
     },
     {
+      "profile": "core_v1",
+      "directory_contract_count": 180,
+      "selector_version": 3,
+      "series_type": "standard",
+      "contract_budget": 18,
+      "selected_contract_count": 18,
+      "underlying_contract": "PD2702",
+      "expiry_date": "2027-01-08",
+      "selection_forward": 210.95,
+      "selection_forward_date": "2026-12-11",
+      "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
+      "sampling": {
+        "selection_sigma": 0.25,
+        "sigma_source": "fixed_25pct_selection_assumption",
+        "wing_selection": [
+          {
+            "side": "P",
+            "target_delta": -0.25,
+            "strike": 200.0,
+            "selection_delta_proxy": -0.210573060945334,
+            "state": "selected_proxy_not_observed_delta"
+          },
+          {
+            "side": "C",
+            "target_delta": 0.25,
+            "strike": 220.0,
+            "selection_delta_proxy": 0.28364899721307335,
+            "state": "selected_proxy_not_observed_delta"
+          },
+          {
+            "side": "P",
+            "target_delta": -0.1,
+            "strike": 194.0,
+            "selection_delta_proxy": -0.10668973377283075,
+            "state": "selected_proxy_not_observed_delta"
+          },
+          {
+            "side": "C",
+            "target_delta": 0.1,
+            "strike": 232.0,
+            "selection_delta_proxy": 0.09027758662903207,
+            "state": "selected_proxy_not_observed_delta"
+          }
+        ],
+        "selection_method": "reprojected_reference_and_IV_proxy_with_distinct_wings"
+      },
+      "full_chain": false,
+      "selection_price_field": "settle",
+      "selection_price_timestamp": null,
+      "selection_open_interest_date": "2026-12-11",
       "product_key": "GFEX:PD",
-      "selected_contract_count": 0,
-      "state": "missing_current_underlying_or_chain"
+      "directory_scope": "selected_active_underlying_only",
+      "directory_source": "WindPy.wset.optionchain"
     },
     {
+      "profile": "core_v1",
+      "directory_contract_count": 80,
+      "selector_version": 3,
+      "series_type": "standard",
+      "contract_budget": 8,
+      "selected_contract_count": 8,
+      "underlying_contract": "PS2704",
+      "expiry_date": "2027-03-05",
+      "selection_forward": 31310.0,
+      "selection_forward_date": "2026-12-11",
+      "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
+      "sampling": {
+        "selection_sigma": 0.25,
+        "sigma_source": "fixed_25pct_selection_assumption",
+        "wing_selection": [
+          {
+            "side": "P",
+            "target_delta": -0.25,
+            "strike": 29000.0,
+            "selection_delta_proxy": -0.2422724289169742,
+            "state": "selected_proxy_not_observed_delta"
+          },
+          {
+            "side": "C",
+            "target_delta": 0.25,
+            "strike": 34000.0,
+            "selection_delta_proxy": 0.2652362568245251,
+            "state": "selected_proxy_not_observed_delta"
+          },
+          {
+            "side": "P",
+            "target_delta": -0.1,
+            "strike": 27000.0,
+            "selection_delta_proxy": -0.09768719264617698,
+            "state": "selected_proxy_not_observed_delta"
+          },
+          {
+            "side": "C",
+            "target_delta": 0.1,
+            "strike": null,
+            "state": "budget_or_directory_limit"
+          }
+        ],
+        "selection_method": "reprojected_reference_and_IV_proxy_with_distinct_wings"
+      },
+      "full_chain": false,
+      "selection_price_field": "settle",
+      "selection_price_timestamp": null,
+      "selection_open_interest_date": "2026-12-11",
       "product_key": "GFEX:PS",
-      "selected_contract_count": 0,
-      "state": "missing_current_underlying_or_chain"
+      "directory_scope": "selected_active_underlying_only",
+      "directory_source": "WindPy.wset.optionchain"
     },
     {
+      "profile": "core_v1",
+      "directory_contract_count": 160,
+      "selector_version": 3,
+      "series_type": "standard",
+      "contract_budget": 16,
+      "selected_contract_count": 16,
+      "underlying_contract": "PT2702",
+      "expiry_date": "2027-01-08",
+      "selection_forward": 314.6,
+      "selection_forward_date": "2026-12-11",
+      "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
+      "sampling": {
+        "selection_sigma": 0.25,
+        "sigma_source": "fixed_25pct_selection_assumption",
+        "wing_selection": [
+          {
+            "side": "P",
+            "target_delta": -0.25,
+            "strike": 300.0,
+            "selection_delta_proxy": -0.2354860770278202,
+            "state": "selected_proxy_not_observed_delta"
+          },
+          {
+            "side": "C",
+            "target_delta": 0.25,
+            "strike": 332.0,
+            "selection_delta_proxy": 0.22879086556913603,
+            "state": "selected_proxy_not_observed_delta"
+          },
+          {
+            "side": "P",
+            "target_delta": -0.1,
+            "strike": 288.0,
+            "selection_delta_proxy": -0.0950219036048392,
+            "state": "selected_proxy_not_observed_delta"
+          },
+          {
+            "side": "C",
+            "target_delta": 0.1,
+            "strike": 344.0,
+            "selection_delta_proxy": 0.10462644780946706,
+            "state": "selected_proxy_not_observed_delta"
+          }
+        ],
+        "selection_method": "reprojected_reference_and_IV_proxy_with_distinct_wings"
+      },
+      "full_chain": false,
+      "selection_price_field": "settle",
+      "selection_price_timestamp": null,
+      "selection_open_interest_date": "2026-12-11",
       "product_key": "GFEX:PT",
-      "selected_contract_count": 0,
-      "state": "missing_current_underlying_or_chain"
+      "directory_scope": "selected_active_underlying_only",
+      "directory_source": "WindPy.wset.optionchain"
     },
     {
+      "profile": "core_v1",
+      "directory_contract_count": 64,
+      "selector_version": 3,
+      "series_type": "standard",
+      "contract_budget": 6,
+      "selected_contract_count": 6,
+      "underlying_contract": "SI2702",
+      "expiry_date": "2027-01-08",
+      "selection_forward": 8350.0,
+      "selection_forward_date": "2026-12-11",
+      "selection_reason": "standard_active_series_atm_reprojected_wings_prior_OI_within_existing_budget",
+      "sampling": {
+        "selection_sigma": 0.25,
+        "sigma_source": "fixed_25pct_selection_assumption",
+        "wing_selection": [
+          {
+            "side": "P",
+            "target_delta": -0.25,
+            "strike": 8000.0,
+            "selection_delta_proxy": -0.25686919974684386,
+            "state": "selected_proxy_not_observed_delta"
+          },
+          {
+            "side": "C",
+            "target_delta": 0.25,
+            "strike": 8800.0,
+            "selection_delta_proxy": 0.23470415810444384,
+            "state": "selected_proxy_not_observed_delta"
+          },
+          {
+            "side": "P",
+            "target_delta": -0.1,
+            "strike": null,
+            "state": "budget_or_directory_limit"
+          },
+          {
+            "side": "C",
+            "target_delta": 0.1,
+            "strike": null,
+            "state": "budget_or_directory_limit"
+          }
+        ],
+        "selection_method": "reprojected_reference_and_IV_proxy_with_distinct_wings"
+      },
+      "full_chain": false,
+      "selection_price_field": "settle",
+      "selection_price_timestamp": null,
+      "selection_open_interest_date": "2026-12-11",
       "product_key": "GFEX:SI",
-      "selected_contract_count": 0,
-      "state": "missing_current_underlying_or_chain"
+      "directory_scope": "selected_active_underlying_only",
+      "directory_source": "WindPy.wset.optionchain"
     }
   ],
-  "directory_contract_count": 4512,
-  "universe_contract_count": 400,
-  "quote_contract_count": 400,
+  "directory_contract_count": 5194,
+  "universe_contract_count": 466,
+  "quote_contract_count": 466,
   "quote_coverage_complete": true,
   "coverage": {
     "expected_product_count": 64,
-    "successful_product_count": 59,
+    "successful_product_count": 64,
     "attempted_product_count": 64,
-    "failed_product_count": 5,
+    "failed_product_count": 0,
     "skipped_product_count": 0,
-    "product_coverage": 0.921875,
-    "scope_complete": false,
+    "product_coverage": 1.0,
+    "scope_complete": true,
     "publish_eligible": true,
     "successful_products": [
       "CZCE:AP",
@@ -3220,6 +3467,11 @@
       "DCE:PP",
       "DCE:V",
       "DCE:Y",
+      "GFEX:LC",
+      "GFEX:PD",
+      "GFEX:PS",
+      "GFEX:PT",
+      "GFEX:SI",
       "INE:BC",
       "INE:NR",
       "INE:SC",
@@ -3241,21 +3493,55 @@
       "SHFE:SP",
       "SHFE:ZN"
     ],
-    "failed_products": [
-      "GFEX:LC",
-      "GFEX:PD",
-      "GFEX:PS",
-      "GFEX:PT",
-      "GFEX:SI"
-    ],
+    "failed_products": [],
     "skipped_products": [],
     "undated_contracts": [],
     "field_availability": {
       "status": "partial",
-      "contract_count": 400,
-      "complete_contract_count": 362,
+      "contract_count": 466,
+      "complete_contract_count": 428,
       "missing_by_field": {
         "close": [
+          "AP705C4200.CZC",
+          "AP705C4450.CZC",
+          "AP705P5300.CZC",
+          "CJ705C4900.CZC",
+          "CJ705C5000.CZC",
+          "CJ705P6100.CZC",
+          "CJ705P6600.CZC",
+          "MA703C2800.CZC",
+          "MA703P3450.CZC",
+          "OI703C8600.CZC",
+          "OI703C9000.CZC",
+          "OI703P10400.CZC",
+          "PK703C7100.CZC",
+          "PL702C8400.CZC",
+          "PL702P8800.CZC",
+          "PR702C7400.CZC",
+          "PR702P7800.CZC",
+          "PX703C7700.CZC",
+          "PX703C8200.CZC",
+          "PX703C8700.CZC",
+          "PX703P7700.CZC",
+          "PX703P8700.CZC",
+          "RM703C1950.CZC",
+          "RM703C2075.CZC",
+          "RM703P2400.CZC",
+          "RM703P2550.CZC",
+          "SA705C910.CZC",
+          "UR703C1660.CZC",
+          "ZC702C730.CZC",
+          "ZC702C760.CZC",
+          "ZC702C800.CZC",
+          "ZC702C850.CZC",
+          "ZC702C890.CZC",
+          "ZC702P730.CZC",
+          "ZC702P760.CZC",
+          "ZC702P800.CZC",
+          "ZC702P850.CZC",
+          "ZC702P890.CZC"
+        ],
+        "settle": [
           "AP705C4200.CZC",
           "AP705C4450.CZC",
           "AP705P5300.CZC",
@@ -3302,26 +3588,65 @@
     "collection_scope": "core_v1",
     "analytics_scope": "sampled_strikes",
     "trade_date": "2026-12-11",
-    "record_count": 400,
-    "unique_contract_count": 400,
+    "record_count": 466,
+    "unique_contract_count": 466,
     "source_date_match_pct": 1.0,
     "underlying_settle_coverage": 1.0,
     "expiry_coverage": 1.0,
     "exercise_style_coverage": 1.0,
-    "iv_coverage": 0.6825,
-    "vendor_greeks_coverage": 0.815,
+    "iv_coverage": 0.8175965665236051,
+    "research_fields": {
+      "sample": {
+        "contract_count": 466,
+        "iv_percent": {
+          "available": 381,
+          "coverage": 0.8175965665236051,
+          "status": "partial"
+        },
+        "delta": {
+          "available": 438,
+          "coverage": 0.9399141630901288,
+          "status": "partial"
+        },
+        "gamma": {
+          "available": 439,
+          "coverage": 0.9420600858369099,
+          "status": "partial"
+        }
+      },
+      "positive_volume": {
+        "contract_count": 381,
+        "iv_percent": {
+          "available": 381,
+          "coverage": 1.0,
+          "status": "complete"
+        },
+        "delta": {
+          "available": 381,
+          "coverage": 1.0,
+          "status": "complete"
+        },
+        "gamma": {
+          "available": 381,
+          "coverage": 1.0,
+          "status": "complete"
+        }
+      },
+      "unknown_volume_count": 0
+    },
+    "vendor_greeks_coverage": 0.9420600858369099,
     "model_greeks_coverage": 0.0,
-    "bid_ask_coverage": 0.905,
+    "bid_ask_coverage": 0.776824034334764,
     "open_interest_coverage": 1.0,
-    "series_count": 59,
+    "series_count": 64,
     "balanced_call_put_series_pct": 1.0,
     "product_scope_declared": true,
     "expected_product_count": 64,
-    "successful_product_count": 59,
-    "product_coverage": 0.921875,
-    "full_product_scope_verified": false,
-    "universe_contract_count": 400,
-    "quote_contract_count": 400,
+    "successful_product_count": 64,
+    "product_coverage": 1.0,
+    "full_product_scope_verified": true,
+    "universe_contract_count": 466,
+    "quote_contract_count": 466,
     "quote_coverage_complete": true,
     "universe_source": "wind_optionchain_active_underlying",
     "all_inputs_ifind": false,
@@ -3336,10 +3661,8 @@
     "dealer_gamma_direction_known": false,
     "status": "core_available",
     "limitations": [
-      "surface_ready blocked: iv_coverage=0.6825 < 0.8000",
+      "execution_ready blocked: bid_ask_coverage=0.7768 < 0.8000",
       "model_greeks_ready blocked: model_greeks_coverage=0.0000 < 0.8000",
-      "vendor_risk_available blocked: vendor_greeks_coverage=0.8150 < 0.8000",
-      "full-market scope is incomplete: successful_products=59, expected_products=64, product_coverage=0.9219",
       "vendor risk units: see per-record explicit conversion metadata",
       "dealer_gamma_direction_known=false; dealer Gamma direction is not observed or inferred",
       "IV surface and skew are not generated or inferred by this quality assessment",
@@ -3347,14 +3670,15 @@
     ]
   },
   "book_scope": "core_v1 last observed day-session tick through 15:00 Asia/Shanghai",
+  "fields_updated_at": "2026-12-12T10:51:02.447466+08:00",
   "storage_format": "product_shards_gzip",
   "records_sharded": true,
-  "record_count": 400,
-  "shard_count": 59,
+  "record_count": 466,
+  "shard_count": 64,
   "full_snapshot": {
     "path": "snapshots/2026-12-11.json.gz",
-    "record_count": 400,
-    "sha256": "794ecda8266f1a025a3f2fff980b36faf8f0a5e68351b1614a2ad17aa22805ff",
+    "record_count": 466,
+    "sha256": "70db43afc77491e28732eb868b4a7818496c7e0197e288f926a411aa8d7ac204",
     "retention_trading_days": 20
   },
   "shards": [
@@ -3363,91 +3687,91 @@
       "product": "AP",
       "path": "latest_shards/2026-12-11/CZCE/AP.json.gz",
       "record_count": 8,
-      "sha256": "fae8ead3ac6a18a4c717400f8a3cf26cdf9dbda5bd873a247ec38aaae881c8e4"
+      "sha256": "00cac657accb09aa1544da8fd52da671ccba7e140b1bf09ef6860abbe6c3b23d"
     },
     {
       "exchange": "CZCE",
       "product": "CF",
       "path": "latest_shards/2026-12-11/CZCE/CF.json.gz",
       "record_count": 4,
-      "sha256": "632084b3f357f6811b7a2e2ca54740fb07757f56ae60a1e249f0572b2e3fe226"
+      "sha256": "fd3d9ca197d7331a06cd17097c5f4c8b269cd82c35e5c0019d4dfcf4a8c95068"
     },
     {
       "exchange": "CZCE",
       "product": "CJ",
       "path": "latest_shards/2026-12-11/CZCE/CJ.json.gz",
       "record_count": 10,
-      "sha256": "7179b02d00f58eebbf22176bc2b090cc9da3f8ecc33817654dd9125f7819e17c"
+      "sha256": "4a47424879eabbcde904192d1c6b555f36da77025d41c68496590324714e9992"
     },
     {
       "exchange": "CZCE",
       "product": "FG",
       "path": "latest_shards/2026-12-11/CZCE/FG.json.gz",
       "record_count": 6,
-      "sha256": "07607b7d721a22cfe095b801c034d75279bcff66b9931aaf0087e567cf6addca"
+      "sha256": "1bbfd105310dc12453fd80b98b57feff40ab56b49863b735acc85e1f9df070a4"
     },
     {
       "exchange": "CZCE",
       "product": "MA",
       "path": "latest_shards/2026-12-11/CZCE/MA.json.gz",
       "record_count": 8,
-      "sha256": "7ff6a90797dc96222b724fd561858a028d0b415d5128b624de2eba6a49d5f089"
+      "sha256": "5ad7c1faaf74b2bb4b52c542455345187383dbbd28a5761bf3a0e300faa4b002"
     },
     {
       "exchange": "CZCE",
       "product": "OI",
       "path": "latest_shards/2026-12-11/CZCE/OI.json.gz",
       "record_count": 8,
-      "sha256": "643eb54eeca4d31c4b894fbc007bd1bb5ab1c576dbcae8abe9ff966c3d3eae8d"
+      "sha256": "5ee18376edd7abbde944e88eef0e66235dfa1c7f29da5bdae3c86c9545deeef0"
     },
     {
       "exchange": "CZCE",
       "product": "PF",
       "path": "latest_shards/2026-12-11/CZCE/PF.json.gz",
       "record_count": 4,
-      "sha256": "04b17b6705d3e3438bae72754d923645ebad45b781818b019ac45eb4904c3192"
+      "sha256": "6a043d3589b5cbd96e28c53267bf51b245ca03c16c644388a2375d7d96046a0f"
     },
     {
       "exchange": "CZCE",
       "product": "PK",
       "path": "latest_shards/2026-12-11/CZCE/PK.json.gz",
       "record_count": 4,
-      "sha256": "ade18408f76fe32fdfd9dd4406627a717be0066c42a560e06af75113188d9a03"
+      "sha256": "f697f2171160ba6effae2d50bc32df521a68ea54aa8177a55abb31dc5ea4d5f5"
     },
     {
       "exchange": "CZCE",
       "product": "PL",
       "path": "latest_shards/2026-12-11/CZCE/PL.json.gz",
       "record_count": 4,
-      "sha256": "614cc5c3b5d87fe785f527494295f4aa7f2cdfe38feaab33aaee36e50ea0b524"
+      "sha256": "20ae05204ce1c9da959a50425fa97275651f9c25858d3bb8a0783de4e3acfba6"
     },
     {
       "exchange": "CZCE",
       "product": "PR",
       "path": "latest_shards/2026-12-11/CZCE/PR.json.gz",
       "record_count": 4,
-      "sha256": "fe7f50388cd52c66b960311692510fb56feb7034f2c17ba24deb656db86f3c45"
+      "sha256": "00f0fb835648800147477c22a9c38500df1c6dbdbdea520913adc6c590f296a6"
     },
     {
       "exchange": "CZCE",
       "product": "PX",
       "path": "latest_shards/2026-12-11/CZCE/PX.json.gz",
       "record_count": 6,
-      "sha256": "e28cecf420c5de26b30ec2a65d6df70c2129a1405ec31970acd1b1889d0b8c5a"
+      "sha256": "5da5c9997d1425ec63b0839c4c2c65c7d4ac24908c9ac8e615f101199233dee1"
     },
     {
       "exchange": "CZCE",
       "product": "RM",
       "path": "latest_shards/2026-12-11/CZCE/RM.json.gz",
       "record_count": 10,
-      "sha256": "7df1880a9360ed7d4f75473e52453910348837e62c6f6d301f68289f22eb6875"
+      "sha256": "53f42b1ce4b8d086967ff1137b64c8818d3440d1a811aa07871ee8b1f2cd241a"
     },
     {
       "exchange": "CZCE",
       "product": "SA",
       "path": "latest_shards/2026-12-11/CZCE/SA.json.gz",
       "record_count": 6,
-      "sha256": "eac919db01a9e159929aad8f153eadb1404fdc60f23c411abb1c1386c67a0130"
+      "sha256": "e8f29d2f41ec71241419ed51244624caf5d22b97e0e7f983182e541d25473d7e"
     },
     {
       "exchange": "CZCE",
@@ -3461,7 +3785,7 @@
       "product": "SH",
       "path": "latest_shards/2026-12-11/CZCE/SH.json.gz",
       "record_count": 6,
-      "sha256": "8d0e625b91709ec5b8f12855efff23e946a9b3761f580a47b266b26940c73ce8"
+      "sha256": "de2eaf11d54e3d132628f610c1482f01e5540f2d9baf2dbfbea097c035f6dbda"
     },
     {
       "exchange": "CZCE",
@@ -3475,28 +3799,28 @@
       "product": "SR",
       "path": "latest_shards/2026-12-11/CZCE/SR.json.gz",
       "record_count": 2,
-      "sha256": "f78b2a82d1eb88787909e05970cfa07c982da2fe816535c55b0e125c31a6c67d"
+      "sha256": "e1e5e40f0410e473113545d984807ea03c12f50c61c04b1cfdc20fe9aa9e3465"
     },
     {
       "exchange": "CZCE",
       "product": "TA",
       "path": "latest_shards/2026-12-11/CZCE/TA.json.gz",
       "record_count": 4,
-      "sha256": "7f05ab85225f67192a954f98a4f40728261b813db3e4596e57f4e6447c139189"
+      "sha256": "4e7f7ee54e9cde7c5805613a9cb0a4d0b48af4ef46febd68e90f773594da2674"
     },
     {
       "exchange": "CZCE",
       "product": "UR",
       "path": "latest_shards/2026-12-11/CZCE/UR.json.gz",
       "record_count": 4,
-      "sha256": "c7c74b88350fa5b79e0295207c75ab31634920cafd7558acf9a16ea64fa0ebe5"
+      "sha256": "6ae5abf69812797970dd4662b6ed632846425c2198cbfec2d52269ece22237fb"
     },
     {
       "exchange": "CZCE",
       "product": "ZC",
       "path": "latest_shards/2026-12-11/CZCE/ZC.json.gz",
       "record_count": 10,
-      "sha256": "4d0ac7e1550aa44c96c294763eaafe22d95f6e8970bd5060e0ea8acfbeebb758"
+      "sha256": "b693416bcea602339e130f82fa480be7b37b2d664525f7dde333e83dfcc2f76b"
     },
     {
       "exchange": "DCE",
@@ -3630,6 +3954,41 @@
       "path": "latest_shards/2026-12-11/DCE/Y.json.gz",
       "record_count": 8,
       "sha256": "a0066007b5195354fad98dd1f7ba40bb9b597928eb7f0e1f7c33d115b3681227"
+    },
+    {
+      "exchange": "GFEX",
+      "product": "LC",
+      "path": "latest_shards/2026-12-11/GFEX/LC.json.gz",
+      "record_count": 18,
+      "sha256": "1559d4f7a058088d60c7e2ae5fd64fed81a778300ad01689a4de87c2a7c444d6"
+    },
+    {
+      "exchange": "GFEX",
+      "product": "PD",
+      "path": "latest_shards/2026-12-11/GFEX/PD.json.gz",
+      "record_count": 18,
+      "sha256": "2b119cd83bb9036f2df44ffe86b2fe09dc3608068fbaf7e76498710f4e46e476"
+    },
+    {
+      "exchange": "GFEX",
+      "product": "PS",
+      "path": "latest_shards/2026-12-11/GFEX/PS.json.gz",
+      "record_count": 8,
+      "sha256": "076bf38f130fc42e25974e637be29eaa7053e6f01525ad09c851f4cb38741ef4"
+    },
+    {
+      "exchange": "GFEX",
+      "product": "PT",
+      "path": "latest_shards/2026-12-11/GFEX/PT.json.gz",
+      "record_count": 16,
+      "sha256": "c94d419489a0c44c812aaf3393e8fa18913b5cd179584519c7d5bc46578773ca"
+    },
+    {
+      "exchange": "GFEX",
+      "product": "SI",
+      "path": "latest_shards/2026-12-11/GFEX/SI.json.gz",
+      "record_count": 6,
+      "sha256": "bd6160e5b3b91ede83e2dfe9fb1473c829711b46f41dce7e8c0afc1e28b6b148"
     },
     {
       "exchange": "INE",

@@ -4,9 +4,9 @@
   "date": "2026-12-11",
   "source_provider": "wind",
   "data_fresh": true,
-  "option_price_basis": "wind_settlement_fallback_close",
+  "option_price_basis": "close",
   "options_scope": "report_v1",
-  "analytics_version": "delta_quality_v2",
+  "analytics_version": "separate_prices_v3",
   "products": {
     "HO": {
       "expiries": [
@@ -48,7 +48,7 @@
             "greek_contract_count": 12,
             "contract_count": 14,
             "greek_coverage": 0.8571428571428571,
-            "pricing_basis": "wind_settlement_fallback_close",
+            "pricing_basis": "close",
             "wing_observations": [
               {
                 "side": "C",
@@ -119,17 +119,17 @@
             ],
             "approximate_metrics": {
               "atm_iv": 0.11634376715626568,
+              "rr25": -0.0036134243468036176,
+              "bf25": 0.011716619177139065,
               "call25_iv": 0.12625367416000294,
               "put25_iv": 0.12986709850680656,
               "call10_iv": 0.12625367416000294,
-              "put10_iv": 0.1537038951500989,
-              "rr25": -0.0036134243468036176,
-              "bf25": 0.011716619177139065
+              "put10_iv": 0.1537038951500989
             },
             "atm_ready": true,
             "skew_ready": false,
             "wings10_ready": false,
-            "analytics_version": "delta_quality_v2",
+            "analytics_version": "separate_prices_v3",
             "pcr_scope": "selected_strikes_only",
             "gamma_scope": "selected_strikes_valid_greeks_only",
             "contract_codes": [
@@ -155,9 +155,31 @@
             "put_volume": 13043.0,
             "put_oi_change": -631.0,
             "pcr_oi": 0.5361931818181818,
-            "pcr_volume": 0.7795708564939334
+            "pcr_volume": 0.7795708564939334,
+            "atm_iv_close": 0.11634376715626568,
+            "atm_iv_settle": null,
+            "rr25_close": null,
+            "rr25_settle": null,
+            "bf25_close": null,
+            "bf25_settle": null,
+            "call25_iv_close": null,
+            "call25_iv_settle": null,
+            "put25_iv_close": null,
+            "put25_iv_settle": null,
+            "call10_iv_close": null,
+            "call10_iv_settle": null,
+            "put10_iv_close": null,
+            "put10_iv_settle": null,
+            "atm_ready_settle": false,
+            "skew_ready_settle": false,
+            "wings10_ready_settle": false,
+            "greek_coverage_settle": 0.0,
+            "greek_contract_count_settle": 0
           },
-          "analytics_state": "ok"
+          "analytics_state": "ok",
+          "forward_close": 2792.7691572077565,
+          "forward_settle": null,
+          "analytics_state_settle": "unavailable"
         },
         {
           "symbol": "HO2701",
@@ -197,7 +219,7 @@
             "greek_contract_count": 13,
             "contract_count": 14,
             "greek_coverage": 0.9285714285714286,
-            "pricing_basis": "wind_settlement_fallback_close",
+            "pricing_basis": "close",
             "wing_observations": [
               {
                 "side": "C",
@@ -268,17 +290,17 @@
             ],
             "approximate_metrics": {
               "atm_iv": 0.1312665623172684,
+              "rr25": -0.0016904816841444292,
+              "bf25": -0.00021837472739105745,
               "call25_iv": 0.13020294674780514,
               "put25_iv": 0.13189342843194957,
               "call10_iv": 0.14439827551389017,
-              "put10_iv": 0.14014396923253733,
-              "rr25": -0.0016904816841444292,
-              "bf25": -0.00021837472739105745
+              "put10_iv": 0.14014396923253733
             },
             "atm_ready": true,
             "skew_ready": true,
             "wings10_ready": false,
-            "analytics_version": "delta_quality_v2",
+            "analytics_version": "separate_prices_v3",
             "pcr_scope": "selected_strikes_only",
             "gamma_scope": "selected_strikes_valid_greeks_only",
             "contract_codes": [
@@ -304,9 +326,31 @@
             "put_volume": 1747.0,
             "put_oi_change": null,
             "pcr_oi": 0.8288667687595712,
-            "pcr_volume": 0.6565201052236002
+            "pcr_volume": 0.6565201052236002,
+            "atm_iv_close": 0.1312665623172684,
+            "atm_iv_settle": null,
+            "rr25_close": -0.0016904816841444292,
+            "rr25_settle": null,
+            "bf25_close": -0.00021837472739105745,
+            "bf25_settle": null,
+            "call25_iv_close": 0.13020294674780514,
+            "call25_iv_settle": null,
+            "put25_iv_close": 0.13189342843194957,
+            "put25_iv_settle": null,
+            "call10_iv_close": 0.14439827551389017,
+            "call10_iv_settle": null,
+            "put10_iv_close": null,
+            "put10_iv_settle": null,
+            "atm_ready_settle": false,
+            "skew_ready_settle": false,
+            "wings10_ready_settle": false,
+            "greek_coverage_settle": 0.0,
+            "greek_contract_count_settle": 0
           },
-          "analytics_state": "ok"
+          "analytics_state": "ok",
+          "forward_close": 2770.028787821895,
+          "forward_settle": null,
+          "analytics_state_settle": "unavailable"
         }
       ]
     },
@@ -350,7 +394,7 @@
             "greek_contract_count": 14,
             "contract_count": 14,
             "greek_coverage": 1.0,
-            "pricing_basis": "wind_settlement_fallback_close",
+            "pricing_basis": "close",
             "wing_observations": [
               {
                 "side": "C",
@@ -421,17 +465,17 @@
             ],
             "approximate_metrics": {
               "atm_iv": 0.16272852201605936,
+              "rr25": -0.011148824222206866,
+              "bf25": 0.007275828684239982,
               "call25_iv": 0.1644299385891959,
               "put25_iv": 0.17557876281140278,
               "call10_iv": 0.1788217938415178,
-              "put10_iv": 0.18603800566929696,
-              "rr25": -0.011148824222206866,
-              "bf25": 0.007275828684239982
+              "put10_iv": 0.18603800566929696
             },
             "atm_ready": true,
             "skew_ready": false,
             "wings10_ready": true,
-            "analytics_version": "delta_quality_v2",
+            "analytics_version": "separate_prices_v3",
             "pcr_scope": "selected_strikes_only",
             "gamma_scope": "selected_strikes_valid_greeks_only",
             "contract_codes": [
@@ -457,9 +501,31 @@
             "put_volume": 22072.0,
             "put_oi_change": null,
             "pcr_oi": 0.3807295439860592,
-            "pcr_volume": 0.5895141689591624
+            "pcr_volume": 0.5895141689591624,
+            "atm_iv_close": 0.16272852201605936,
+            "atm_iv_settle": null,
+            "rr25_close": null,
+            "rr25_settle": null,
+            "bf25_close": null,
+            "bf25_settle": null,
+            "call25_iv_close": 0.1644299385891959,
+            "call25_iv_settle": null,
+            "put25_iv_close": null,
+            "put25_iv_settle": null,
+            "call10_iv_close": 0.1788217938415178,
+            "call10_iv_settle": null,
+            "put10_iv_close": 0.18603800566929696,
+            "put10_iv_settle": null,
+            "atm_ready_settle": false,
+            "skew_ready_settle": false,
+            "wings10_ready_settle": false,
+            "greek_coverage_settle": 0.0,
+            "greek_contract_count_settle": 0
           },
-          "analytics_state": "ok"
+          "analytics_state": "ok",
+          "forward_close": 3983.1807807973705,
+          "forward_settle": null,
+          "analytics_state_settle": "unavailable"
         },
         {
           "symbol": "IO2701",
@@ -499,7 +565,7 @@
             "greek_contract_count": 14,
             "contract_count": 14,
             "greek_coverage": 1.0,
-            "pricing_basis": "wind_settlement_fallback_close",
+            "pricing_basis": "close",
             "wing_observations": [
               {
                 "side": "C",
@@ -570,17 +636,17 @@
             ],
             "approximate_metrics": {
               "atm_iv": 0.17441089617794053,
+              "rr25": -0.0031067296702738945,
+              "bf25": 0.005296287813811251,
               "call25_iv": 0.17815381915661482,
               "put25_iv": 0.18126054882688872,
               "call10_iv": 0.1928957014512215,
-              "put10_iv": 0.19644807586923918,
-              "rr25": -0.0031067296702738945,
-              "bf25": 0.005296287813811251
+              "put10_iv": 0.19644807586923918
             },
             "atm_ready": true,
             "skew_ready": false,
             "wings10_ready": true,
-            "analytics_version": "delta_quality_v2",
+            "analytics_version": "separate_prices_v3",
             "pcr_scope": "selected_strikes_only",
             "gamma_scope": "selected_strikes_valid_greeks_only",
             "contract_codes": [
@@ -606,9 +672,31 @@
             "put_volume": 2817.0,
             "put_oi_change": null,
             "pcr_oi": 0.49372941918307295,
-            "pcr_volume": 0.39038248337028825
+            "pcr_volume": 0.39038248337028825,
+            "atm_iv_close": 0.17441089617794053,
+            "atm_iv_settle": null,
+            "rr25_close": null,
+            "rr25_settle": null,
+            "bf25_close": null,
+            "bf25_settle": null,
+            "call25_iv_close": 0.17815381915661482,
+            "call25_iv_settle": null,
+            "put25_iv_close": null,
+            "put25_iv_settle": null,
+            "call10_iv_close": 0.1928957014512215,
+            "call10_iv_settle": null,
+            "put10_iv_close": 0.19644807586923918,
+            "put10_iv_settle": null,
+            "atm_ready_settle": false,
+            "skew_ready_settle": false,
+            "wings10_ready_settle": false,
+            "greek_coverage_settle": 0.0,
+            "greek_contract_count_settle": 0
           },
-          "analytics_state": "ok"
+          "analytics_state": "ok",
+          "forward_close": 3957.169635633132,
+          "forward_settle": null,
+          "analytics_state_settle": "unavailable"
         }
       ]
     },
@@ -652,7 +740,7 @@
             "greek_contract_count": 14,
             "contract_count": 14,
             "greek_coverage": 1.0,
-            "pricing_basis": "wind_settlement_fallback_close",
+            "pricing_basis": "close",
             "wing_observations": [
               {
                 "side": "C",
@@ -723,17 +811,17 @@
             ],
             "approximate_metrics": {
               "atm_iv": 0.3319646534073707,
+              "rr25": -0.03756297932324004,
+              "bf25": 0.01891781430452083,
               "call25_iv": 0.3321009780502715,
               "put25_iv": 0.36966395737351154,
               "call10_iv": 0.3399721889137779,
-              "put10_iv": 0.39207497802056523,
-              "rr25": -0.03756297932324004,
-              "bf25": 0.01891781430452083
+              "put10_iv": 0.39207497802056523
             },
             "atm_ready": true,
             "skew_ready": false,
             "wings10_ready": false,
-            "analytics_version": "delta_quality_v2",
+            "analytics_version": "separate_prices_v3",
             "pcr_scope": "selected_strikes_only",
             "gamma_scope": "selected_strikes_valid_greeks_only",
             "contract_codes": [
@@ -759,9 +847,31 @@
             "put_volume": 158805.0,
             "put_oi_change": null,
             "pcr_oi": 0.7755593458412762,
-            "pcr_volume": 1.0329183577895722
+            "pcr_volume": 1.0329183577895722,
+            "atm_iv_close": 0.3319646534073707,
+            "atm_iv_settle": null,
+            "rr25_close": null,
+            "rr25_settle": null,
+            "bf25_close": null,
+            "bf25_settle": null,
+            "call25_iv_close": null,
+            "call25_iv_settle": null,
+            "put25_iv_close": 0.36966395737351154,
+            "put25_iv_settle": null,
+            "call10_iv_close": 0.3399721889137779,
+            "call10_iv_settle": null,
+            "put10_iv_close": null,
+            "put10_iv_settle": null,
+            "atm_ready_settle": false,
+            "skew_ready_settle": false,
+            "wings10_ready_settle": false,
+            "greek_coverage_settle": 0.0,
+            "greek_contract_count_settle": 0
           },
-          "analytics_state": "ok"
+          "analytics_state": "ok",
+          "forward_close": 6143.926345570761,
+          "forward_settle": null,
+          "analytics_state_settle": "unavailable"
         },
         {
           "symbol": "MO2701",
@@ -801,7 +911,7 @@
             "greek_contract_count": 14,
             "contract_count": 14,
             "greek_coverage": 1.0,
-            "pricing_basis": "wind_settlement_fallback_close",
+            "pricing_basis": "close",
             "wing_observations": [
               {
                 "side": "C",
@@ -872,17 +982,17 @@
             ],
             "approximate_metrics": {
               "atm_iv": 0.3319986955689709,
+              "rr25": -0.050101321414877775,
+              "bf25": 0.01486366783087234,
               "call25_iv": 0.32181170269240433,
               "put25_iv": 0.3719130241072821,
               "call10_iv": 0.33429969516742175,
-              "put10_iv": 0.40582225340637934,
-              "rr25": -0.050101321414877775,
-              "bf25": 0.01486366783087234
+              "put10_iv": 0.40582225340637934
             },
             "atm_ready": true,
             "skew_ready": true,
             "wings10_ready": false,
-            "analytics_version": "delta_quality_v2",
+            "analytics_version": "separate_prices_v3",
             "pcr_scope": "selected_strikes_only",
             "gamma_scope": "selected_strikes_valid_greeks_only",
             "contract_codes": [
@@ -908,9 +1018,31 @@
             "put_volume": 9122.0,
             "put_oi_change": null,
             "pcr_oi": 0.742232722976964,
-            "pcr_volume": 0.5404348598850642
+            "pcr_volume": 0.5404348598850642,
+            "atm_iv_close": 0.3319986955689709,
+            "atm_iv_settle": null,
+            "rr25_close": -0.050101321414877775,
+            "rr25_settle": null,
+            "bf25_close": 0.01486366783087234,
+            "bf25_settle": null,
+            "call25_iv_close": 0.32181170269240433,
+            "call25_iv_settle": null,
+            "put25_iv_close": 0.3719130241072821,
+            "put25_iv_settle": null,
+            "call10_iv_close": 0.33429969516742175,
+            "call10_iv_settle": null,
+            "put10_iv_close": null,
+            "put10_iv_settle": null,
+            "atm_ready_settle": false,
+            "skew_ready_settle": false,
+            "wings10_ready_settle": false,
+            "greek_coverage_settle": 0.0,
+            "greek_contract_count_settle": 0
           },
-          "analytics_state": "ok"
+          "analytics_state": "ok",
+          "forward_close": 6093.672243862494,
+          "forward_settle": null,
+          "analytics_state_settle": "unavailable"
         }
       ]
     }
@@ -1552,6 +1684,7 @@
       "direct_option_product": "HO",
       "matched_option_symbol": "HO2612",
       "linkage_status": "same_month",
+      "option_forward_basis": "close",
       "option_forward": 2792.7691572077565,
       "future_minus_option_forward_points": 0.23084279224349302
     },
@@ -1559,6 +1692,7 @@
       "direct_option_product": "IO",
       "matched_option_symbol": "IO2612",
       "linkage_status": "same_month",
+      "option_forward_basis": "close",
       "option_forward": 3983.1807807973705,
       "future_minus_option_forward_points": -1.7807807973704257
     },
@@ -1566,6 +1700,7 @@
       "direct_option_product": null,
       "matched_option_symbol": null,
       "linkage_status": "no_direct_index_option",
+      "option_forward_basis": "close",
       "option_forward": null,
       "future_minus_option_forward_points": null
     },
@@ -1573,6 +1708,7 @@
       "direct_option_product": "MO",
       "matched_option_symbol": "MO2612",
       "linkage_status": "same_month",
+      "option_forward_basis": "close",
       "option_forward": 6143.926345570761,
       "future_minus_option_forward_points": -1.3263455707610774
     }
@@ -1593,15 +1729,102 @@
     "option_contract_count": 84,
     "option_directory_contract_count": 764,
     "field_availability": {
-      "status": "complete",
+      "status": "partial",
       "contract_count": 100,
-      "complete_contract_count": 100,
-      "missing_by_field": {}
+      "complete_contract_count": 16,
+      "missing_by_field": {
+        "settle": [
+          "HO2612-C-2650.CFE",
+          "HO2612-C-2700.CFE",
+          "HO2612-C-2750.CFE",
+          "HO2612-C-2800.CFE",
+          "HO2612-C-2850.CFE",
+          "HO2612-C-2900.CFE",
+          "HO2612-C-2950.CFE",
+          "HO2612-P-2650.CFE",
+          "HO2612-P-2700.CFE",
+          "HO2612-P-2750.CFE",
+          "HO2612-P-2800.CFE",
+          "HO2612-P-2850.CFE",
+          "HO2612-P-2900.CFE",
+          "HO2612-P-2950.CFE",
+          "HO2701-C-2650.CFE",
+          "HO2701-C-2700.CFE",
+          "HO2701-C-2750.CFE",
+          "HO2701-C-2800.CFE",
+          "HO2701-C-2850.CFE",
+          "HO2701-C-2900.CFE",
+          "HO2701-C-2950.CFE",
+          "HO2701-P-2650.CFE",
+          "HO2701-P-2700.CFE",
+          "HO2701-P-2750.CFE",
+          "HO2701-P-2800.CFE",
+          "HO2701-P-2850.CFE",
+          "HO2701-P-2900.CFE",
+          "HO2701-P-2950.CFE",
+          "IO2612-C-3850.CFE",
+          "IO2612-C-3900.CFE",
+          "IO2612-C-4000.CFE",
+          "IO2612-C-4050.CFE",
+          "IO2612-C-4100.CFE",
+          "IO2612-C-4150.CFE",
+          "IO2612-C-4200.CFE",
+          "IO2612-P-3850.CFE",
+          "IO2612-P-3900.CFE",
+          "IO2612-P-4000.CFE",
+          "IO2612-P-4050.CFE",
+          "IO2612-P-4100.CFE",
+          "IO2612-P-4150.CFE",
+          "IO2612-P-4200.CFE",
+          "IO2701-C-3700.CFE",
+          "IO2701-C-3850.CFE",
+          "IO2701-C-3950.CFE",
+          "IO2701-C-4000.CFE",
+          "IO2701-C-4150.CFE",
+          "IO2701-C-4200.CFE",
+          "IO2701-C-4300.CFE",
+          "IO2701-P-3700.CFE",
+          "IO2701-P-3850.CFE",
+          "IO2701-P-3950.CFE",
+          "IO2701-P-4000.CFE",
+          "IO2701-P-4150.CFE",
+          "IO2701-P-4200.CFE",
+          "IO2701-P-4300.CFE",
+          "MO2612-C-5800.CFE",
+          "MO2612-C-5900.CFE",
+          "MO2612-C-6000.CFE",
+          "MO2612-C-6100.CFE",
+          "MO2612-C-6200.CFE",
+          "MO2612-C-6400.CFE",
+          "MO2612-C-6500.CFE",
+          "MO2612-P-5800.CFE",
+          "MO2612-P-5900.CFE",
+          "MO2612-P-6000.CFE",
+          "MO2612-P-6100.CFE",
+          "MO2612-P-6200.CFE",
+          "MO2612-P-6400.CFE",
+          "MO2612-P-6500.CFE",
+          "MO2701-C-5400.CFE",
+          "MO2701-C-5700.CFE",
+          "MO2701-C-6100.CFE",
+          "MO2701-C-6200.CFE",
+          "MO2701-C-6500.CFE",
+          "MO2701-C-6600.CFE",
+          "MO2701-C-7100.CFE",
+          "MO2701-P-5400.CFE",
+          "MO2701-P-5700.CFE",
+          "MO2701-P-6100.CFE",
+          "MO2701-P-6200.CFE",
+          "MO2701-P-6500.CFE",
+          "MO2701-P-6600.CFE",
+          "MO2701-P-7100.CFE"
+        ]
+      }
     }
   },
   "limitations": [
     "Report sample only; PCR and Gamma describe selected strikes, not whole-market positioning.",
-    "Settlement/fallback-close Black76 on parity forward; fixed 1.5% rate assumption.",
+    "Separate close and settlement Black76 series, each using its own parity forward; unsuffixed fields use close only; fixed 1.5% rate assumption.",
     "Delta targets require distance/duplicate checks; approximate_metrics are observations only. Gamma is unsigned, not dealer positioning.",
     "ETF share unit unverified; raw changes only; CNY flow estimates disabled.",
     "WSQ books are separate observations with unverified vendor time; never EOD pricing inputs."
