@@ -17894,55 +17894,55 @@
         {
           "trade_date": "2026-12-15",
           "contract": "LC2705",
-          "settlement": null,
-          "settle": null,
+          "settlement": 84720.0,
+          "settle": 84720.0,
           "pre_settlement": 84800.0,
-          "source_settle_return_pct": null,
-          "settle_return_pct": null,
+          "source_settle_return_pct": -0.09433962264151496,
+          "settle_return_pct": -0.09433962264151496,
           "volume": 150712.0,
           "open_interest": 324425.0
         }
       ],
       "settlement_return_pct": {
         "1D": {
-          "value": null,
-          "observations": 0,
+          "value": -0.09433962264151496,
+          "observations": 1,
           "required_observations": 1
         },
         "3D": {
-          "value": null,
+          "value": 1.998555261256918,
           "start_date": "2026-12-10",
           "end_date": "2026-12-15",
           "start_settle": 83060.0,
-          "end_settle": null,
-          "observations": 1,
+          "end_settle": 84720.0,
+          "observations": 2,
           "required_observations": 2
         },
         "5D": {
-          "value": null,
+          "value": 1.5583792855430323,
           "start_date": "2026-12-08",
           "end_date": "2026-12-15",
           "start_settle": 83420.0,
-          "end_settle": null,
-          "observations": 1,
+          "end_settle": 84720.0,
+          "observations": 2,
           "required_observations": 2
         },
         "20D": {
-          "value": null,
+          "value": -5.657015590200443,
           "start_date": "2026-11-17",
           "end_date": "2026-12-15",
           "start_settle": 89800.0,
-          "end_settle": null,
-          "observations": 1,
+          "end_settle": 84720.0,
+          "observations": 2,
           "required_observations": 2
         }
       },
-      "realized_vol_20d_annualized_pct": null,
-      "realized_vol_20d_observations": 0,
-      "realized_vol_sample_annualized_pct": null,
+      "realized_vol_20d_annualized_pct": 36.500936694951015,
+      "realized_vol_20d_observations": 20,
+      "realized_vol_sample_annualized_pct": 36.500936694951015,
       "realized_vol_window": {
         "basis": "same_contract_daily_settlement_returns",
-        "continuous_20_sessions_ready": false,
+        "continuous_20_sessions_ready": true,
         "required_observations": 20,
         "expected_dates": [
           "2026-11-18",
@@ -17966,11 +17966,30 @@
           "2026-12-14",
           "2026-12-15"
         ],
-        "missing_dates": [
+        "missing_dates": [],
+        "sample_dates": [
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11",
+          "2026-12-14",
           "2026-12-15"
         ],
-        "sample_dates": [],
-        "sample_observations": 0
+        "sample_observations": 20
       },
       "volume_zscore": 0.9995268490708854,
       "volume_zscore_observations": 20,
@@ -17981,22 +18000,22 @@
       "oi_change_zscore": -0.620830874690492,
       "oi_change_zscore_observations": 19,
       "volume_oi": 0.4645511289203976,
-      "attribution_clue": "mixed_or_flat",
+      "attribution_clue": "price_down_oi_up",
       "curve": {
         "nearest_liquid_contract": "LC2701",
         "next_liquid_contract": "LC2702",
-        "current": null,
-        "observations": 1,
+        "current": 1.7419962335216574,
+        "observations": 2,
         "zscore": null,
-        "zscore_observations": 1,
+        "zscore_observations": 2,
         "pair_roll_flag": false
       },
       "state_vector": {
         "price_momentum": {
-          "score": null,
-          "raw_value": null,
-          "standardized_value": null,
-          "rule": "standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
+          "score": 0,
+          "raw_value": 1.5583792855430323,
+          "standardized_value": 0.3030989455197508,
+          "rule": "raw_value is 5D endpoint settlement return percent; standardized_value = raw_value / (sample daily settlement return std * sqrt(5)); standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
         },
         "oi_impulse": {
           "score": 0,
@@ -18006,7 +18025,7 @@
         },
         "curve_pressure": {
           "score": null,
-          "raw_value": null,
+          "raw_value": 1.7419962335216574,
           "standardized_value": null,
           "rule": "raw_value is near-minus-deferred curve percent; positive means backwardation; standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
         },
@@ -18024,16 +18043,9 @@
         "history_complete": true,
         "same_contract_observations": 20,
         "missing_metrics": [
-          "curve_zscore",
-          "settlement_return_pct_1D",
-          "settlement_return_pct_20D",
-          "settlement_return_pct_3D",
-          "settlement_return_pct_5D",
-          "realized_vol_20d_annualized_pct"
+          "curve_zscore"
         ],
-        "warnings": [
-          "continuous_20_session_RV_unavailable"
-        ]
+        "warnings": []
       }
     },
     {
@@ -18258,55 +18270,55 @@
         {
           "trade_date": "2026-12-15",
           "contract": "PD2702",
-          "settlement": null,
-          "settle": null,
+          "settlement": 213.8,
+          "settle": 213.8,
           "pre_settlement": 215.6,
-          "source_settle_return_pct": null,
-          "settle_return_pct": null,
+          "source_settle_return_pct": -0.8348794063079645,
+          "settle_return_pct": -0.8348794063079645,
           "volume": 9373.0,
           "open_interest": 15961.0
         }
       ],
       "settlement_return_pct": {
         "1D": {
-          "value": null,
-          "observations": 0,
+          "value": -0.8348794063079645,
+          "observations": 1,
           "required_observations": 1
         },
         "3D": {
-          "value": null,
+          "value": -4.361440393647953,
           "start_date": "2026-12-10",
           "end_date": "2026-12-15",
           "start_settle": 223.55,
-          "end_settle": null,
-          "observations": 1,
+          "end_settle": 213.8,
+          "observations": 2,
           "required_observations": 2
         },
         "5D": {
-          "value": null,
+          "value": -6.820658095445619,
           "start_date": "2026-12-08",
           "end_date": "2026-12-15",
           "start_settle": 229.45,
-          "end_settle": null,
-          "observations": 1,
+          "end_settle": 213.8,
+          "observations": 2,
           "required_observations": 2
         },
         "20D": {
-          "value": null,
+          "value": -7.9440258342303505,
           "start_date": "2026-11-17",
           "end_date": "2026-12-15",
           "start_settle": 232.25,
-          "end_settle": null,
-          "observations": 1,
+          "end_settle": 213.8,
+          "observations": 2,
           "required_observations": 2
         }
       },
-      "realized_vol_20d_annualized_pct": null,
-      "realized_vol_20d_observations": 0,
-      "realized_vol_sample_annualized_pct": null,
+      "realized_vol_20d_annualized_pct": 57.354429852367126,
+      "realized_vol_20d_observations": 20,
+      "realized_vol_sample_annualized_pct": 57.354429852367126,
       "realized_vol_window": {
         "basis": "same_contract_daily_settlement_returns",
-        "continuous_20_sessions_ready": false,
+        "continuous_20_sessions_ready": true,
         "required_observations": 20,
         "expected_dates": [
           "2026-11-18",
@@ -18330,11 +18342,30 @@
           "2026-12-14",
           "2026-12-15"
         ],
-        "missing_dates": [
+        "missing_dates": [],
+        "sample_dates": [
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11",
+          "2026-12-14",
           "2026-12-15"
         ],
-        "sample_dates": [],
-        "sample_observations": 0
+        "sample_observations": 20
       },
       "volume_zscore": -0.9840781391053638,
       "volume_zscore_observations": 20,
@@ -18345,22 +18376,22 @@
       "oi_change_zscore": 0.03079639381117035,
       "oi_change_zscore_observations": 19,
       "volume_oi": 0.5872439070233695,
-      "attribution_clue": "mixed_or_flat",
+      "attribution_clue": "price_down_oi_up",
       "curve": {
         "nearest_liquid_contract": "PD2702",
         "next_liquid_contract": "PD2704",
-        "current": null,
-        "observations": 4,
-        "zscore": null,
-        "zscore_observations": 4,
+        "current": -0.6967022758941013,
+        "observations": 5,
+        "zscore": -1.5403130963191665,
+        "zscore_observations": 5,
         "pair_roll_flag": false
       },
       "state_vector": {
         "price_momentum": {
-          "score": null,
-          "raw_value": null,
-          "standardized_value": null,
-          "rule": "standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
+          "score": 0,
+          "raw_value": -6.820658095445619,
+          "standardized_value": -0.8442568269568844,
+          "rule": "raw_value is 5D endpoint settlement return percent; standardized_value = raw_value / (sample daily settlement return std * sqrt(5)); standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
         },
         "oi_impulse": {
           "score": 0,
@@ -18369,9 +18400,9 @@
           "rule": "raw_value is current 1D OI change percent; standardized_value is OI-change z-score; standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
         },
         "curve_pressure": {
-          "score": null,
-          "raw_value": null,
-          "standardized_value": null,
+          "score": -1,
+          "raw_value": -0.6967022758941013,
+          "standardized_value": -1.5403130963191665,
           "rule": "raw_value is near-minus-deferred curve percent; positive means backwardation; standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
         },
         "activity": {
@@ -18387,17 +18418,8 @@
       "quality": {
         "history_complete": true,
         "same_contract_observations": 20,
-        "missing_metrics": [
-          "curve_zscore",
-          "settlement_return_pct_1D",
-          "settlement_return_pct_20D",
-          "settlement_return_pct_3D",
-          "settlement_return_pct_5D",
-          "realized_vol_20d_annualized_pct"
-        ],
-        "warnings": [
-          "continuous_20_session_RV_unavailable"
-        ]
+        "missing_metrics": [],
+        "warnings": []
       }
     },
     {
@@ -18622,55 +18644,55 @@
         {
           "trade_date": "2026-12-15",
           "contract": "PS2704",
-          "settlement": null,
-          "settle": null,
+          "settlement": 32170.0,
+          "settle": 32170.0,
           "pre_settlement": 32200.0,
-          "source_settle_return_pct": null,
-          "settle_return_pct": null,
+          "source_settle_return_pct": -0.09316770186335033,
+          "settle_return_pct": -0.09316770186335033,
           "volume": 24433.0,
           "open_interest": 48990.0
         }
       ],
       "settlement_return_pct": {
         "1D": {
-          "value": null,
-          "observations": 0,
+          "value": -0.09316770186335033,
+          "observations": 1,
           "required_observations": 1
         },
         "3D": {
-          "value": null,
+          "value": 4.295671907926724,
           "start_date": "2026-12-10",
           "end_date": "2026-12-15",
           "start_settle": 30845.0,
-          "end_settle": null,
-          "observations": 1,
+          "end_settle": 32170.0,
+          "observations": 2,
           "required_observations": 2
         },
         "5D": {
-          "value": null,
+          "value": 5.458121619406664,
           "start_date": "2026-12-08",
           "end_date": "2026-12-15",
           "start_settle": 30505.0,
-          "end_settle": null,
-          "observations": 1,
+          "end_settle": 32170.0,
+          "observations": 2,
           "required_observations": 2
         },
         "20D": {
-          "value": null,
+          "value": 2.321882951653942,
           "start_date": "2026-11-17",
           "end_date": "2026-12-15",
           "start_settle": 31440.0,
-          "end_settle": null,
-          "observations": 1,
+          "end_settle": 32170.0,
+          "observations": 2,
           "required_observations": 2
         }
       },
-      "realized_vol_20d_annualized_pct": null,
-      "realized_vol_20d_observations": 0,
-      "realized_vol_sample_annualized_pct": null,
+      "realized_vol_20d_annualized_pct": 27.759308991525934,
+      "realized_vol_20d_observations": 20,
+      "realized_vol_sample_annualized_pct": 27.759308991525934,
       "realized_vol_window": {
         "basis": "same_contract_daily_settlement_returns",
-        "continuous_20_sessions_ready": false,
+        "continuous_20_sessions_ready": true,
         "required_observations": 20,
         "expected_dates": [
           "2026-11-18",
@@ -18694,11 +18716,30 @@
           "2026-12-14",
           "2026-12-15"
         ],
-        "missing_dates": [
+        "missing_dates": [],
+        "sample_dates": [
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11",
+          "2026-12-14",
           "2026-12-15"
         ],
-        "sample_dates": [],
-        "sample_observations": 0
+        "sample_observations": 20
       },
       "volume_zscore": 1.7618432352598614,
       "volume_zscore_observations": 20,
@@ -18709,22 +18750,22 @@
       "oi_change_zscore": 0.40712521431117654,
       "oi_change_zscore_observations": 19,
       "volume_oi": 0.49873443559910186,
-      "attribution_clue": "mixed_or_flat",
+      "attribution_clue": "price_down_oi_up",
       "curve": {
         "nearest_liquid_contract": "PS2701",
         "next_liquid_contract": "PS2702",
-        "current": null,
-        "observations": 5,
-        "zscore": null,
-        "zscore_observations": 5,
+        "current": -0.014671361502347418,
+        "observations": 6,
+        "zscore": 0.943879536338746,
+        "zscore_observations": 6,
         "pair_roll_flag": false
       },
       "state_vector": {
         "price_momentum": {
-          "score": null,
-          "raw_value": null,
-          "standardized_value": null,
-          "rule": "standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
+          "score": 1,
+          "raw_value": 5.458121619406664,
+          "standardized_value": 1.3958855953998592,
+          "rule": "raw_value is 5D endpoint settlement return percent; standardized_value = raw_value / (sample daily settlement return std * sqrt(5)); standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
         },
         "oi_impulse": {
           "score": 0,
@@ -18733,9 +18774,9 @@
           "rule": "raw_value is current 1D OI change percent; standardized_value is OI-change z-score; standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
         },
         "curve_pressure": {
-          "score": null,
-          "raw_value": null,
-          "standardized_value": null,
+          "score": 0,
+          "raw_value": -0.014671361502347418,
+          "standardized_value": 0.943879536338746,
           "rule": "raw_value is near-minus-deferred curve percent; positive means backwardation; standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
         },
         "activity": {
@@ -18751,17 +18792,8 @@
       "quality": {
         "history_complete": true,
         "same_contract_observations": 20,
-        "missing_metrics": [
-          "curve_zscore",
-          "settlement_return_pct_1D",
-          "settlement_return_pct_20D",
-          "settlement_return_pct_3D",
-          "settlement_return_pct_5D",
-          "realized_vol_20d_annualized_pct"
-        ],
-        "warnings": [
-          "continuous_20_session_RV_unavailable"
-        ]
+        "missing_metrics": [],
+        "warnings": []
       }
     },
     {
@@ -18986,55 +19018,55 @@
         {
           "trade_date": "2026-12-15",
           "contract": "PT2702",
-          "settlement": null,
-          "settle": null,
+          "settlement": 317.55,
+          "settle": 317.55,
           "pre_settlement": 318.45,
-          "source_settle_return_pct": null,
-          "settle_return_pct": null,
+          "source_settle_return_pct": -0.28261893546867034,
+          "settle_return_pct": -0.28261893546867034,
           "volume": 11279.0,
           "open_interest": 19021.0
         }
       ],
       "settlement_return_pct": {
         "1D": {
-          "value": null,
-          "observations": 0,
+          "value": -0.28261893546867034,
+          "observations": 1,
           "required_observations": 1
         },
         "3D": {
-          "value": null,
+          "value": -4.3235914432057765,
           "start_date": "2026-12-10",
           "end_date": "2026-12-15",
           "start_settle": 331.9,
-          "end_settle": null,
-          "observations": 1,
+          "end_settle": 317.55,
+          "observations": 2,
           "required_observations": 2
         },
         "5D": {
-          "value": null,
+          "value": -5.462935397439706,
           "start_date": "2026-12-08",
           "end_date": "2026-12-15",
           "start_settle": 335.9,
-          "end_settle": null,
-          "observations": 1,
+          "end_settle": 317.55,
+          "observations": 2,
           "required_observations": 2
         },
         "20D": {
-          "value": null,
+          "value": -11.062876347850437,
           "start_date": "2026-11-17",
           "end_date": "2026-12-15",
           "start_settle": 357.05,
-          "end_settle": null,
-          "observations": 1,
+          "end_settle": 317.55,
+          "observations": 2,
           "required_observations": 2
         }
       },
-      "realized_vol_20d_annualized_pct": null,
-      "realized_vol_20d_observations": 0,
-      "realized_vol_sample_annualized_pct": null,
+      "realized_vol_20d_annualized_pct": 46.35331315786847,
+      "realized_vol_20d_observations": 20,
+      "realized_vol_sample_annualized_pct": 46.35331315786847,
       "realized_vol_window": {
         "basis": "same_contract_daily_settlement_returns",
-        "continuous_20_sessions_ready": false,
+        "continuous_20_sessions_ready": true,
         "required_observations": 20,
         "expected_dates": [
           "2026-11-18",
@@ -19058,11 +19090,30 @@
           "2026-12-14",
           "2026-12-15"
         ],
-        "missing_dates": [
+        "missing_dates": [],
+        "sample_dates": [
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11",
+          "2026-12-14",
           "2026-12-15"
         ],
-        "sample_dates": [],
-        "sample_observations": 0
+        "sample_observations": 20
       },
       "volume_zscore": -0.292187434926603,
       "volume_zscore_observations": 20,
@@ -19073,22 +19124,22 @@
       "oi_change_zscore": -0.3626381094851722,
       "oi_change_zscore_observations": 19,
       "volume_oi": 0.5929761842174439,
-      "attribution_clue": "mixed_or_flat",
+      "attribution_clue": "price_down_oi_up",
       "curve": {
         "nearest_liquid_contract": "PT2702",
         "next_liquid_contract": "PT2704",
-        "current": null,
-        "observations": 1,
+        "current": 0.18930430667298398,
+        "observations": 2,
         "zscore": null,
-        "zscore_observations": 1,
+        "zscore_observations": 2,
         "pair_roll_flag": false
       },
       "state_vector": {
         "price_momentum": {
-          "score": null,
-          "raw_value": null,
-          "standardized_value": null,
-          "rule": "standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
+          "score": 0,
+          "raw_value": -5.462935397439706,
+          "standardized_value": -0.8366822423527964,
+          "rule": "raw_value is 5D endpoint settlement return percent; standardized_value = raw_value / (sample daily settlement return std * sqrt(5)); standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
         },
         "oi_impulse": {
           "score": 0,
@@ -19098,7 +19149,7 @@
         },
         "curve_pressure": {
           "score": null,
-          "raw_value": null,
+          "raw_value": 0.18930430667298398,
           "standardized_value": null,
           "rule": "raw_value is near-minus-deferred curve percent; positive means backwardation; standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
         },
@@ -19116,16 +19167,9 @@
         "history_complete": true,
         "same_contract_observations": 20,
         "missing_metrics": [
-          "curve_zscore",
-          "settlement_return_pct_1D",
-          "settlement_return_pct_20D",
-          "settlement_return_pct_3D",
-          "settlement_return_pct_5D",
-          "realized_vol_20d_annualized_pct"
+          "curve_zscore"
         ],
-        "warnings": [
-          "continuous_20_session_RV_unavailable"
-        ]
+        "warnings": []
       }
     },
     {
@@ -19350,55 +19394,55 @@
         {
           "trade_date": "2026-12-15",
           "contract": "SI2702",
-          "settlement": null,
-          "settle": null,
+          "settlement": 8185.0,
+          "settle": 8185.0,
           "pre_settlement": 8245.0,
-          "source_settle_return_pct": null,
-          "settle_return_pct": null,
+          "source_settle_return_pct": -0.727713765918736,
+          "settle_return_pct": -0.727713765918736,
           "volume": 159214.0,
           "open_interest": 218594.0
         }
       ],
       "settlement_return_pct": {
         "1D": {
-          "value": null,
-          "observations": 0,
+          "value": -0.727713765918736,
+          "observations": 1,
           "required_observations": 1
         },
         "3D": {
-          "value": null,
+          "value": -2.0933014354067025,
           "start_date": "2026-12-10",
           "end_date": "2026-12-15",
           "start_settle": 8360.0,
-          "end_settle": null,
-          "observations": 1,
+          "end_settle": 8185.0,
+          "observations": 2,
           "required_observations": 2
         },
         "5D": {
-          "value": null,
+          "value": -1.4449127031908482,
           "start_date": "2026-12-08",
           "end_date": "2026-12-15",
           "start_settle": 8305.0,
-          "end_settle": null,
-          "observations": 1,
+          "end_settle": 8185.0,
+          "observations": 2,
           "required_observations": 2
         },
         "20D": {
-          "value": null,
+          "value": -4.324956165984806,
           "start_date": "2026-11-17",
           "end_date": "2026-12-15",
           "start_settle": 8555.0,
-          "end_settle": null,
-          "observations": 1,
+          "end_settle": 8185.0,
+          "observations": 2,
           "required_observations": 2
         }
       },
-      "realized_vol_20d_annualized_pct": null,
-      "realized_vol_20d_observations": 0,
-      "realized_vol_sample_annualized_pct": null,
+      "realized_vol_20d_annualized_pct": 15.89362826720755,
+      "realized_vol_20d_observations": 20,
+      "realized_vol_sample_annualized_pct": 15.89362826720755,
       "realized_vol_window": {
         "basis": "same_contract_daily_settlement_returns",
-        "continuous_20_sessions_ready": false,
+        "continuous_20_sessions_ready": true,
         "required_observations": 20,
         "expected_dates": [
           "2026-11-18",
@@ -19422,11 +19466,30 @@
           "2026-12-14",
           "2026-12-15"
         ],
-        "missing_dates": [
+        "missing_dates": [],
+        "sample_dates": [
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11",
+          "2026-12-14",
           "2026-12-15"
         ],
-        "sample_dates": [],
-        "sample_observations": 0
+        "sample_observations": 20
       },
       "volume_zscore": 3.3173952779729827,
       "volume_zscore_observations": 20,
@@ -19437,22 +19500,22 @@
       "oi_change_zscore": 3.0509113215712764,
       "oi_change_zscore_observations": 19,
       "volume_oi": 0.7283548496299075,
-      "attribution_clue": "mixed_or_flat",
+      "attribution_clue": "price_down_oi_up",
       "curve": {
         "nearest_liquid_contract": "SI2701",
         "next_liquid_contract": "SI2702",
-        "current": null,
-        "observations": 5,
-        "zscore": null,
-        "zscore_observations": 5,
+        "current": 0.2443494196701283,
+        "observations": 6,
+        "zscore": -0.7082012622034773,
+        "zscore_observations": 6,
         "pair_roll_flag": false
       },
       "state_vector": {
         "price_momentum": {
-          "score": null,
-          "raw_value": null,
-          "standardized_value": null,
-          "rule": "standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
+          "score": 0,
+          "raw_value": -1.4449127031908482,
+          "standardized_value": -0.6454072302165211,
+          "rule": "raw_value is 5D endpoint settlement return percent; standardized_value = raw_value / (sample daily settlement return std * sqrt(5)); standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
         },
         "oi_impulse": {
           "score": 2,
@@ -19461,9 +19524,9 @@
           "rule": "raw_value is current 1D OI change percent; standardized_value is OI-change z-score; standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
         },
         "curve_pressure": {
-          "score": null,
-          "raw_value": null,
-          "standardized_value": null,
+          "score": 0,
+          "raw_value": 0.2443494196701283,
+          "standardized_value": -0.7082012622034773,
           "rule": "raw_value is near-minus-deferred curve percent; positive means backwardation; standardized_value >= 2 => 2; >= 1 => 1; between -1 and 1 => 0; <= -2 => -2; <= -1 => -1; null when the underlying metric is unavailable"
         },
         "activity": {
@@ -19479,17 +19542,8 @@
       "quality": {
         "history_complete": true,
         "same_contract_observations": 20,
-        "missing_metrics": [
-          "curve_zscore",
-          "settlement_return_pct_1D",
-          "settlement_return_pct_20D",
-          "settlement_return_pct_3D",
-          "settlement_return_pct_5D",
-          "realized_vol_20d_annualized_pct"
-        ],
-        "warnings": [
-          "continuous_20_session_RV_unavailable"
-        ]
+        "missing_metrics": [],
+        "warnings": []
       }
     },
     {
@@ -28880,15 +28934,9 @@
       "near_next_curve_pair",
       "oi_change_zscore",
       "oi_level_zscore",
-      "realized_vol_20d_annualized_pct",
-      "settlement_return_pct_1D",
-      "settlement_return_pct_20D",
-      "settlement_return_pct_3D",
-      "settlement_return_pct_5D",
       "volume_zscore"
     ],
     "warnings": [
-      "continuous_20_session_RV_unavailable",
       "input_capped_to_latest_20_verified_days",
       "main_contract_roll_current_contract_history_only",
       "nearest_next_liquid_pair_roll_detected",

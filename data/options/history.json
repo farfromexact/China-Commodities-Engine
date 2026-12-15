@@ -25601,65 +25601,65 @@
         "collection_scope": "core_v1",
         "analytics_scope": "sampled_strikes",
         "trade_date": "2026-12-15",
-        "record_count": 390,
-        "unique_contract_count": 390,
+        "record_count": 456,
+        "unique_contract_count": 456,
         "source_date_match_pct": 1.0,
         "underlying_settle_coverage": 1.0,
         "expiry_coverage": 1.0,
         "exercise_style_coverage": 1.0,
-        "iv_coverage": 0.0,
+        "iv_coverage": 0.8004385964912281,
         "research_fields": {
           "sample": {
-            "contract_count": 390,
+            "contract_count": 456,
             "iv_percent": {
-              "available": 0,
-              "coverage": 0.0,
-              "status": "unavailable"
+              "available": 365,
+              "coverage": 0.8004385964912281,
+              "status": "partial"
             },
             "delta": {
-              "available": 0,
-              "coverage": 0.0,
-              "status": "unavailable"
+              "available": 385,
+              "coverage": 0.8442982456140351,
+              "status": "partial"
             },
             "gamma": {
-              "available": 0,
-              "coverage": 0.0,
-              "status": "unavailable"
+              "available": 385,
+              "coverage": 0.8442982456140351,
+              "status": "partial"
             }
           },
           "positive_volume": {
-            "contract_count": 319,
+            "contract_count": 366,
             "iv_percent": {
-              "available": 0,
-              "coverage": 0.0,
-              "status": "unavailable"
+              "available": 365,
+              "coverage": 0.9972677595628415,
+              "status": "partial"
             },
             "delta": {
-              "available": 0,
-              "coverage": 0.0,
-              "status": "unavailable"
+              "available": 366,
+              "coverage": 1.0,
+              "status": "complete"
             },
             "gamma": {
-              "available": 0,
-              "coverage": 0.0,
-              "status": "unavailable"
+              "available": 366,
+              "coverage": 1.0,
+              "status": "complete"
             }
           },
           "unknown_volume_count": 0
         },
-        "vendor_greeks_coverage": 0.0,
+        "vendor_greeks_coverage": 0.8442982456140351,
         "model_greeks_coverage": 0.0,
-        "bid_ask_coverage": 0.9153846153846154,
+        "bid_ask_coverage": 0.7828947368421053,
         "open_interest_coverage": 1.0,
-        "series_count": 59,
+        "series_count": 64,
         "balanced_call_put_series_pct": 1.0,
         "product_scope_declared": true,
         "expected_product_count": 64,
-        "successful_product_count": 59,
-        "product_coverage": 0.921875,
-        "full_product_scope_verified": false,
-        "universe_contract_count": 390,
-        "quote_contract_count": 390,
+        "successful_product_count": 64,
+        "product_coverage": 1.0,
+        "full_product_scope_verified": true,
+        "universe_contract_count": 456,
+        "quote_contract_count": 456,
         "quote_coverage_complete": true,
         "universe_source": "wind_optionchain_active_underlying",
         "all_inputs_ifind": false,
@@ -25669,15 +25669,13 @@
         "positioning_ready": false,
         "execution_ready": false,
         "model_greeks_ready": false,
-        "vendor_risk_available": false,
+        "vendor_risk_available": true,
         "vendor_risk_units_as_reported": false,
         "dealer_gamma_direction_known": false,
         "status": "core_available",
         "limitations": [
-          "surface_ready blocked: iv_coverage=0.0000 < 0.8000",
+          "execution_ready blocked: bid_ask_coverage=0.7829 < 0.8000",
           "model_greeks_ready blocked: model_greeks_coverage=0.0000 < 0.8000",
-          "vendor_risk_available blocked: vendor_greeks_coverage=0.0000 < 0.8000",
-          "full-market scope is incomplete: successful_products=59, expected_products=64, product_coverage=0.9219",
           "vendor risk units: see per-record explicit conversion metadata",
           "dealer_gamma_direction_known=false; dealer Gamma direction is not observed or inferred",
           "IV surface and skew are not generated or inferred by this quality assessment",
@@ -25702,7 +25700,7 @@
           "put_call_open_interest_ratio": 0.833245382585752,
           "underlying_settle": 4840.0,
           "atm_strike": 4850.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 34.57,
           "dealer_gamma_known": false
         },
         {
@@ -25722,7 +25720,7 @@
           "put_call_open_interest_ratio": 2.0660262780170036,
           "underlying_settle": 15265.0,
           "atm_strike": 15200.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 10.605,
           "dealer_gamma_known": false
         },
         {
@@ -25742,7 +25740,7 @@
           "put_call_open_interest_ratio": 0.5654606975533576,
           "underlying_settle": 5285.0,
           "atm_strike": 5300.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 30.27,
           "dealer_gamma_known": false
         },
         {
@@ -25762,7 +25760,7 @@
           "put_call_open_interest_ratio": 0.8101578586135896,
           "underlying_settle": 853.0,
           "atm_strike": 850.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 18.5,
           "dealer_gamma_known": false
         },
         {
@@ -25782,7 +25780,7 @@
           "put_call_open_interest_ratio": 3.5121677274429053,
           "underlying_settle": 2973.0,
           "atm_strike": 2950.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 33.435,
           "dealer_gamma_known": false
         },
         {
@@ -25802,7 +25800,7 @@
           "put_call_open_interest_ratio": 2.472630173564753,
           "underlying_settle": 9300.0,
           "atm_strike": 9300.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 17.115,
           "dealer_gamma_known": false
         },
         {
@@ -25822,7 +25820,7 @@
           "put_call_open_interest_ratio": 5.418181818181818,
           "underlying_settle": 7408.0,
           "atm_strike": 7400.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 22.865000000000002,
           "dealer_gamma_known": false
         },
         {
@@ -25842,7 +25840,7 @@
           "put_call_open_interest_ratio": 1.7348164627363738,
           "underlying_settle": 7592.0,
           "atm_strike": 7600.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 8.085,
           "dealer_gamma_known": false
         },
         {
@@ -25862,7 +25860,7 @@
           "put_call_open_interest_ratio": 1.8823529411764706,
           "underlying_settle": 8299.0,
           "atm_strike": 8300.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 30.005000000000003,
           "dealer_gamma_known": false
         },
         {
@@ -25882,7 +25880,7 @@
           "put_call_open_interest_ratio": 6.7272727272727275,
           "underlying_settle": 7384.0,
           "atm_strike": 7400.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 26.270000000000003,
           "dealer_gamma_known": false
         },
         {
@@ -25902,7 +25900,7 @@
           "put_call_open_interest_ratio": 3.409090909090909,
           "underlying_settle": 7826.0,
           "atm_strike": 7800.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 29.509999999999998,
           "dealer_gamma_known": false
         },
         {
@@ -25922,7 +25920,7 @@
           "put_call_open_interest_ratio": 2.3448542687645086,
           "underlying_settle": 2179.0,
           "atm_strike": 2175.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 15.559999999999999,
           "dealer_gamma_known": false
         },
         {
@@ -25942,7 +25940,7 @@
           "put_call_open_interest_ratio": 1.675547098001903,
           "underlying_settle": 984.0,
           "atm_strike": 980.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 20.075000000000003,
           "dealer_gamma_known": false
         },
         {
@@ -25962,7 +25960,7 @@
           "put_call_open_interest_ratio": 3.2172523961661343,
           "underlying_settle": 5684.0,
           "atm_strike": 5700.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 10.825,
           "dealer_gamma_known": false
         },
         {
@@ -25982,7 +25980,7 @@
           "put_call_open_interest_ratio": 0.5983717774762551,
           "underlying_settle": 1476.0,
           "atm_strike": 1480.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 25.855,
           "dealer_gamma_known": false
         },
         {
@@ -26002,7 +26000,7 @@
           "put_call_open_interest_ratio": 0.589906908378246,
           "underlying_settle": 5774.0,
           "atm_strike": 5800.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 10.12,
           "dealer_gamma_known": false
         },
         {
@@ -26022,7 +26020,7 @@
           "put_call_open_interest_ratio": 1.0350567959263612,
           "underlying_settle": 5192.0,
           "atm_strike": 5200.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 10.855,
           "dealer_gamma_known": false
         },
         {
@@ -26042,7 +26040,7 @@
           "put_call_open_interest_ratio": 1.7529904306220097,
           "underlying_settle": 5670.0,
           "atm_strike": 5700.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 25.525,
           "dealer_gamma_known": false
         },
         {
@@ -26062,7 +26060,7 @@
           "put_call_open_interest_ratio": 0.6401766004415012,
           "underlying_settle": 1791.0,
           "atm_strike": 1800.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 13.105,
           "dealer_gamma_known": false
         },
         {
@@ -26102,7 +26100,7 @@
           "put_call_open_interest_ratio": 1.6777782099653817,
           "underlying_settle": 5105.0,
           "atm_strike": 5100.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 14.25,
           "dealer_gamma_known": false
         },
         {
@@ -26122,7 +26120,7 @@
           "put_call_open_interest_ratio": 0.9843292937735061,
           "underlying_settle": 3794.0,
           "atm_strike": 3800.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 15.75,
           "dealer_gamma_known": false
         },
         {
@@ -26142,7 +26140,7 @@
           "put_call_open_interest_ratio": 0.8509803921568627,
           "underlying_settle": 7253.0,
           "atm_strike": 7300.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 23.61,
           "dealer_gamma_known": false
         },
         {
@@ -26162,7 +26160,7 @@
           "put_call_open_interest_ratio": 1.3857432580574436,
           "underlying_settle": 2160.0,
           "atm_strike": 2160.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 7.82,
           "dealer_gamma_known": false
         },
         {
@@ -26182,7 +26180,7 @@
           "put_call_open_interest_ratio": 4.029329608938547,
           "underlying_settle": 2403.0,
           "atm_strike": 2400.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 7.58,
           "dealer_gamma_known": false
         },
         {
@@ -26202,7 +26200,7 @@
           "put_call_open_interest_ratio": 5.05353893305239,
           "underlying_settle": 8431.0,
           "atm_strike": 8400.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 27.51,
           "dealer_gamma_known": false
         },
         {
@@ -26222,7 +26220,7 @@
           "put_call_open_interest_ratio": 1.337528604118993,
           "underlying_settle": 4699.0,
           "atm_strike": 4700.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 28.06,
           "dealer_gamma_known": false
         },
         {
@@ -26242,7 +26240,7 @@
           "put_call_open_interest_ratio": 7.141566265060241,
           "underlying_settle": 622.0,
           "atm_strike": 620.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 18.425,
           "dealer_gamma_known": false
         },
         {
@@ -26262,7 +26260,7 @@
           "put_call_open_interest_ratio": 3.8110192837465564,
           "underlying_settle": 2823.0,
           "atm_strike": 2800.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 18.395,
           "dealer_gamma_known": false
         },
         {
@@ -26282,7 +26280,7 @@
           "put_call_open_interest_ratio": 1.2651006711409396,
           "underlying_settle": 1341.5,
           "atm_strike": 1340.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 27.865,
           "dealer_gamma_known": false
         },
         {
@@ -26302,7 +26300,7 @@
           "put_call_open_interest_ratio": 1.4952269627897916,
           "underlying_settle": 8359.0,
           "atm_strike": 8400.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 29.335,
           "dealer_gamma_known": false
         },
         {
@@ -26322,7 +26320,7 @@
           "put_call_open_interest_ratio": 0.9605978260869565,
           "underlying_settle": 798.0,
           "atm_strike": 800.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 7.930000000000001,
           "dealer_gamma_known": false
         },
         {
@@ -26342,7 +26340,7 @@
           "put_call_open_interest_ratio": 1.9263157894736842,
           "underlying_settle": 8940.0,
           "atm_strike": 8900.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 27.705,
           "dealer_gamma_known": false
         },
         {
@@ -26362,7 +26360,7 @@
           "put_call_open_interest_ratio": 1.993943309375757,
           "underlying_settle": 2857.0,
           "atm_strike": 2850.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 12.970000000000002,
           "dealer_gamma_known": false
         },
         {
@@ -26382,7 +26380,7 @@
           "put_call_open_interest_ratio": 1.094,
           "underlying_settle": 8873.0,
           "atm_strike": 8900.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 24.625,
           "dealer_gamma_known": false
         },
         {
@@ -26402,7 +26400,7 @@
           "put_call_open_interest_ratio": 0.6596194503171248,
           "underlying_settle": 5236.0,
           "atm_strike": 5250.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 36.58,
           "dealer_gamma_known": false
         },
         {
@@ -26422,7 +26420,7 @@
           "put_call_open_interest_ratio": 4.2171441067133175,
           "underlying_settle": 9023.0,
           "atm_strike": 9000.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 33.34,
           "dealer_gamma_known": false
         },
         {
@@ -26462,7 +26460,107 @@
           "put_call_open_interest_ratio": 5.79954954954955,
           "underlying_settle": 8231.0,
           "atm_strike": 8200.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 13.41,
+          "dealer_gamma_known": false
+        },
+        {
+          "exchange": "GFEX",
+          "product": "LC",
+          "underlying_contract": "LC2705",
+          "expiry_date": "2027-04-08",
+          "analytics_scope": "sampled_strikes",
+          "contract_count": 18,
+          "call_contract_count": 9,
+          "put_contract_count": 9,
+          "call_volume": 3770.0,
+          "put_volume": 473.0,
+          "put_call_volume_ratio": 0.12546419098143236,
+          "call_open_interest": 11505.0,
+          "put_open_interest": 3244.0,
+          "put_call_open_interest_ratio": 0.2819643633202955,
+          "underlying_settle": 84720.0,
+          "atm_strike": 85000.0,
+          "atm_iv_percent": 39.03,
+          "dealer_gamma_known": false
+        },
+        {
+          "exchange": "GFEX",
+          "product": "PD",
+          "underlying_contract": "PD2702",
+          "expiry_date": "2027-01-08",
+          "analytics_scope": "sampled_strikes",
+          "contract_count": 18,
+          "call_contract_count": 9,
+          "put_contract_count": 9,
+          "call_volume": 46.0,
+          "put_volume": 55.0,
+          "put_call_volume_ratio": 1.1956521739130435,
+          "call_open_interest": 340.0,
+          "put_open_interest": 951.0,
+          "put_call_open_interest_ratio": 2.7970588235294116,
+          "underlying_settle": 213.8,
+          "atm_strike": 212.0,
+          "atm_iv_percent": 40.32,
+          "dealer_gamma_known": false
+        },
+        {
+          "exchange": "GFEX",
+          "product": "PS",
+          "underlying_contract": "PS2704",
+          "expiry_date": "2027-03-05",
+          "analytics_scope": "sampled_strikes",
+          "contract_count": 8,
+          "call_contract_count": 4,
+          "put_contract_count": 4,
+          "call_volume": 72.0,
+          "put_volume": 49.0,
+          "put_call_volume_ratio": 0.6805555555555556,
+          "call_open_interest": 118.0,
+          "put_open_interest": 131.0,
+          "put_call_open_interest_ratio": 1.1101694915254237,
+          "underlying_settle": 32170.0,
+          "atm_strike": 32000.0,
+          "atm_iv_percent": 32.364999999999995,
+          "dealer_gamma_known": false
+        },
+        {
+          "exchange": "GFEX",
+          "product": "PT",
+          "underlying_contract": "PT2702",
+          "expiry_date": "2027-01-08",
+          "analytics_scope": "sampled_strikes",
+          "contract_count": 16,
+          "call_contract_count": 8,
+          "put_contract_count": 8,
+          "call_volume": 45.0,
+          "put_volume": 6.0,
+          "put_call_volume_ratio": 0.13333333333333333,
+          "call_open_interest": 198.0,
+          "put_open_interest": 349.0,
+          "put_call_open_interest_ratio": 1.7626262626262625,
+          "underlying_settle": 317.55,
+          "atm_strike": 316.0,
+          "atm_iv_percent": 40.27,
+          "dealer_gamma_known": false
+        },
+        {
+          "exchange": "GFEX",
+          "product": "SI",
+          "underlying_contract": "SI2702",
+          "expiry_date": "2027-01-08",
+          "analytics_scope": "sampled_strikes",
+          "contract_count": 6,
+          "call_contract_count": 3,
+          "put_contract_count": 3,
+          "call_volume": 12531.0,
+          "put_volume": 30513.0,
+          "put_call_volume_ratio": 2.435001197031362,
+          "call_open_interest": 5228.0,
+          "put_open_interest": 21931.0,
+          "put_call_open_interest_ratio": 4.194912012241775,
+          "underlying_settle": 8185.0,
+          "atm_strike": 8200.0,
+          "atm_iv_percent": 13.52,
           "dealer_gamma_known": false
         },
         {
@@ -26482,7 +26580,7 @@
           "put_call_open_interest_ratio": 2.094736842105263,
           "underlying_settle": 80380.0,
           "atm_strike": 80000.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 27.33,
           "dealer_gamma_known": false
         },
         {
@@ -26502,7 +26600,7 @@
           "put_call_open_interest_ratio": 0.6875,
           "underlying_settle": 17265.0,
           "atm_strike": 17200.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 24.475,
           "dealer_gamma_known": false
         },
         {
@@ -26522,7 +26620,7 @@
           "put_call_open_interest_ratio": 1.4277777777777778,
           "underlying_settle": 543.8,
           "atm_strike": 540.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 42.205,
           "dealer_gamma_known": false
         },
         {
@@ -26542,7 +26640,7 @@
           "put_call_open_interest_ratio": 1.7058823529411764,
           "underlying_settle": 18520.0,
           "atm_strike": 18500.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 21.14,
           "dealer_gamma_known": false
         },
         {
@@ -26562,7 +26660,7 @@
           "put_call_open_interest_ratio": 0.4111188474104226,
           "underlying_settle": 10036.0,
           "atm_strike": 10000.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 51.489999999999995,
           "dealer_gamma_known": false
         },
         {
@@ -26582,7 +26680,7 @@
           "put_call_open_interest_ratio": 0.5981446031512295,
           "underlying_settle": 18895.0,
           "atm_strike": 18900.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 19.575000000000003,
           "dealer_gamma_known": false
         },
         {
@@ -26602,7 +26700,7 @@
           "put_call_open_interest_ratio": 1.1746031746031746,
           "underlying_settle": 2629.0,
           "atm_strike": 2650.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 15.355,
           "dealer_gamma_known": false
         },
         {
@@ -26622,7 +26720,7 @@
           "put_call_open_interest_ratio": 1.625031733942625,
           "underlying_settle": 795.82,
           "atm_strike": 792.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 26.105,
           "dealer_gamma_known": false
         },
         {
@@ -26642,7 +26740,7 @@
           "put_call_open_interest_ratio": 5.013761467889908,
           "underlying_settle": 16085.0,
           "atm_strike": 16000.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 34.805,
           "dealer_gamma_known": false
         },
         {
@@ -26662,7 +26760,7 @@
           "put_call_open_interest_ratio": 8.740384615384615,
           "underlying_settle": 3956.0,
           "atm_strike": 3950.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 39.435,
           "dealer_gamma_known": false
         },
         {
@@ -26682,7 +26780,7 @@
           "put_call_open_interest_ratio": 3.81640625,
           "underlying_settle": 89690.0,
           "atm_strike": 90000.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 26.71,
           "dealer_gamma_known": false
         },
         {
@@ -26702,7 +26800,7 @@
           "put_call_open_interest_ratio": 1.5787037037037037,
           "underlying_settle": 3492.0,
           "atm_strike": 3500.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 52.165,
           "dealer_gamma_known": false
         },
         {
@@ -26722,7 +26820,7 @@
           "put_call_open_interest_ratio": 4.635838150289017,
           "underlying_settle": 114890.0,
           "atm_strike": 114000.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 21.14,
           "dealer_gamma_known": false
         },
         {
@@ -26742,7 +26840,7 @@
           "put_call_open_interest_ratio": 4.5,
           "underlying_settle": 3524.0,
           "atm_strike": 3500.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 11.399999999999999,
           "dealer_gamma_known": false
         },
         {
@@ -26762,7 +26860,7 @@
           "put_call_open_interest_ratio": 4.313725490196078,
           "underlying_settle": 15340.0,
           "atm_strike": 15400.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 14.709999999999999,
           "dealer_gamma_known": false
         },
         {
@@ -26782,7 +26880,7 @@
           "put_call_open_interest_ratio": 2.8554913294797686,
           "underlying_settle": 2941.0,
           "atm_strike": 2950.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 11.16,
           "dealer_gamma_known": false
         },
         {
@@ -26802,7 +26900,7 @@
           "put_call_open_interest_ratio": 0.8971428571428571,
           "underlying_settle": 20130.0,
           "atm_strike": 20250.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 26.074999999999996,
           "dealer_gamma_known": false
         },
         {
@@ -26822,7 +26920,7 @@
           "put_call_open_interest_ratio": 0.40885072655217963,
           "underlying_settle": 309960.0,
           "atm_strike": 310000.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 42.22,
           "dealer_gamma_known": false
         },
         {
@@ -26842,7 +26940,7 @@
           "put_call_open_interest_ratio": 6.512820512820513,
           "underlying_settle": 4550.0,
           "atm_strike": 4550.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 16.880000000000003,
           "dealer_gamma_known": false
         },
         {
@@ -26862,7 +26960,7 @@
           "put_call_open_interest_ratio": 0.8330341113105925,
           "underlying_settle": 22845.0,
           "atm_strike": 22800.0,
-          "atm_iv_percent": null,
+          "atm_iv_percent": 19.965,
           "dealer_gamma_known": false
         }
       ]

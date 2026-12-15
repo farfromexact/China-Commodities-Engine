@@ -38,7 +38,7 @@
     "wind_eod_fields": {
       "status": "partial",
       "contract_count": 806,
-      "complete_contract_count": 630,
+      "complete_contract_count": 672,
       "missing_by_field": {
         "open": [
           "AD2708.SHF",
@@ -448,56 +448,6 @@
           "ZC711.CZC",
           "ZC712.CZC"
         ],
-        "settle": [
-          "LC2701.GFE",
-          "LC2702.GFE",
-          "LC2703.GFE",
-          "LC2704.GFE",
-          "LC2705.GFE",
-          "LC2706.GFE",
-          "LC2707.GFE",
-          "LC2708.GFE",
-          "LC2709.GFE",
-          "LC2710.GFE",
-          "LC2711.GFE",
-          "LC2712.GFE",
-          "PD2702.GFE",
-          "PD2704.GFE",
-          "PD2706.GFE",
-          "PD2708.GFE",
-          "PD2710.GFE",
-          "PD2712.GFE",
-          "PS2701.GFE",
-          "PS2702.GFE",
-          "PS2703.GFE",
-          "PS2704.GFE",
-          "PS2705.GFE",
-          "PS2706.GFE",
-          "PS2707.GFE",
-          "PS2708.GFE",
-          "PS2709.GFE",
-          "PS2710.GFE",
-          "PS2711.GFE",
-          "PS2712.GFE",
-          "PT2702.GFE",
-          "PT2704.GFE",
-          "PT2706.GFE",
-          "PT2708.GFE",
-          "PT2710.GFE",
-          "PT2712.GFE",
-          "SI2701.GFE",
-          "SI2702.GFE",
-          "SI2703.GFE",
-          "SI2704.GFE",
-          "SI2705.GFE",
-          "SI2706.GFE",
-          "SI2707.GFE",
-          "SI2708.GFE",
-          "SI2709.GFE",
-          "SI2710.GFE",
-          "SI2711.GFE",
-          "SI2712.GFE"
-        ],
         "close": [
           "LC2712.GFE",
           "PD2712.GFE",
@@ -529,7 +479,7 @@
       "wss_status": "partial"
     },
     "options_chain_data_fresh": true,
-    "options_full_product_scope_verified": false,
+    "options_full_product_scope_verified": true,
     "options_full_chain_verified": false,
     "options_surface_ready": false,
     "options_positioning_ready": false,
@@ -601,15 +551,15 @@
       "sector_representative": true,
       "trade_date": "2026-12-15",
       "exchange": "SHFE",
-      "product": "AG",
-      "product_name": "白银",
+      "product": "CU",
+      "product_name": "铜",
       "sector": "有色与贵金属",
-      "concrete_contract": "AG2702",
-      "close_return_pct": -1.613216715257526,
-      "volume": 1049166.0,
-      "open_interest": 285611.0,
+      "concrete_contract": "CU2701",
+      "close_return_pct": -1.7896115233522525,
+      "volume": 137384.0,
+      "open_interest": 191775.0,
       "curve_shape": "backwardation",
-      "cross_sectional_activity_score": 68.57,
+      "cross_sectional_activity_score": 68.05,
       "evidence": {
         "curve": {
           "available": true,
@@ -689,7 +639,7 @@
     },
     {
       "display_order": 4,
-      "score_rank": 58,
+      "score_rank": 40,
       "sector_representative": true,
       "trade_date": "2026-12-15",
       "exchange": "GFEX",
@@ -700,12 +650,12 @@
       "close_return_pct": 0.42452830188679513,
       "volume": 150712.0,
       "open_interest": 324425.0,
-      "curve_shape": null,
-      "cross_sectional_activity_score": 38.73,
+      "curve_shape": "backwardation",
+      "cross_sectional_activity_score": 52.53,
       "evidence": {
         "curve": {
-          "available": false,
-          "quality": "settlement_unavailable"
+          "available": true,
+          "quality": "official_settlement"
         },
         "basis": {
           "available": true,
@@ -720,13 +670,13 @@
           "quality": null
         }
       },
-      "evidence_count": 2,
+      "evidence_count": 3,
       "available_evidence_layers": [
+        "curve",
         "basis",
         "warehouse"
       ],
       "missing_evidence_layers": [
-        "curve",
         "options",
         "physical_supply_demand",
         "onshore_offshore_parity"
@@ -931,7 +881,7 @@
       "volume": 913725.0,
       "open_interest": 1836489.0,
       "curve_shape": "backwardation",
-      "cross_sectional_activity_score": 77.53,
+      "cross_sectional_activity_score": 76.88,
       "evidence": {
         "curve": {
           "available": true,
@@ -977,7 +927,7 @@
       "volume": 381924.0,
       "open_interest": 211116.0,
       "curve_shape": "backwardation",
-      "cross_sectional_activity_score": 77.14,
+      "cross_sectional_activity_score": 76.82,
       "evidence": {
         "curve": {
           "available": true,
@@ -1550,7 +1500,7 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 77.53,
+      "cross_sectional_activity_score": 76.88,
       "score_rank": 7,
       "evidence": {
         "curve": {
@@ -1617,7 +1567,7 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 77.14,
+      "cross_sectional_activity_score": 76.82,
       "score_rank": 8,
       "evidence": {
         "curve": {
@@ -1952,7 +1902,7 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 69.74,
+      "cross_sectional_activity_score": 69.42,
       "score_rank": 13,
       "evidence": {
         "curve": {
@@ -2019,7 +1969,7 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 69.58,
+      "cross_sectional_activity_score": 68.77,
       "score_rank": 14,
       "evidence": {
         "curve": {
@@ -2086,8 +2036,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 68.57,
-      "score_rank": 15,
+      "cross_sectional_activity_score": 67.92,
+      "score_rank": 16,
       "evidence": {
         "curve": {
           "available": true,
@@ -2154,7 +2104,7 @@
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
       "cross_sectional_activity_score": 68.05,
-      "score_rank": 16,
+      "score_rank": 15,
       "evidence": {
         "curve": {
           "available": true,
@@ -2469,7 +2419,7 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 64.42,
+      "cross_sectional_activity_score": 64.09,
       "score_rank": 21,
       "evidence": {
         "curve": {
@@ -2670,8 +2620,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 60.58,
-      "score_rank": 24,
+      "cross_sectional_activity_score": 59.94,
+      "score_rank": 25,
       "evidence": {
         "curve": {
           "available": true,
@@ -2738,7 +2688,7 @@
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
       "cross_sectional_activity_score": 60.0,
-      "score_rank": 25,
+      "score_rank": 24,
       "evidence": {
         "curve": {
           "available": true,
@@ -2804,8 +2754,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 59.87,
-      "score_rank": 26,
+      "cross_sectional_activity_score": 59.55,
+      "score_rank": 27,
       "evidence": {
         "curve": {
           "available": true,
@@ -2872,7 +2822,7 @@
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
       "cross_sectional_activity_score": 59.81,
-      "score_rank": 27,
+      "score_rank": 26,
       "evidence": {
         "curve": {
           "available": true,
@@ -2938,7 +2888,7 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 59.55,
+      "cross_sectional_activity_score": 58.9,
       "score_rank": 28,
       "evidence": {
         "curve": {
@@ -3005,7 +2955,7 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 57.86,
+      "cross_sectional_activity_score": 57.53,
       "score_rank": 29,
       "evidence": {
         "curve": {
@@ -3072,8 +3022,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 57.08,
-      "score_rank": 30,
+      "cross_sectional_activity_score": 56.43,
+      "score_rank": 31,
       "evidence": {
         "curve": {
           "available": true,
@@ -3139,8 +3089,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 56.95,
-      "score_rank": 31,
+      "cross_sectional_activity_score": 56.62,
+      "score_rank": 30,
       "evidence": {
         "curve": {
           "available": true,
@@ -3206,7 +3156,7 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 56.3,
+      "cross_sectional_activity_score": 55.97,
       "score_rank": 32,
       "evidence": {
         "curve": {
@@ -3273,7 +3223,7 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 55.45,
+      "cross_sectional_activity_score": 55.13,
       "score_rank": 33,
       "evidence": {
         "curve": {
@@ -3340,8 +3290,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 55.26,
-      "score_rank": 34,
+      "cross_sectional_activity_score": 54.61,
+      "score_rank": 35,
       "evidence": {
         "curve": {
           "available": true,
@@ -3407,8 +3357,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 55.13,
-      "score_rank": 35,
+      "cross_sectional_activity_score": 54.81,
+      "score_rank": 34,
       "evidence": {
         "curve": {
           "available": true,
@@ -3541,7 +3491,7 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 54.03,
+      "cross_sectional_activity_score": 53.7,
       "score_rank": 37,
       "evidence": {
         "curve": {
@@ -3608,7 +3558,7 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 53.9,
+      "cross_sectional_activity_score": 52.6,
       "score_rank": 38,
       "evidence": {
         "curve": {
@@ -3675,7 +3625,7 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 53.18,
+      "cross_sectional_activity_score": 52.53,
       "score_rank": 39,
       "evidence": {
         "curve": {
@@ -3742,8 +3692,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 53.12,
-      "score_rank": 40,
+      "cross_sectional_activity_score": 52.47,
+      "score_rank": 41,
       "evidence": {
         "curve": {
           "available": true,
@@ -3810,7 +3760,7 @@
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
       "cross_sectional_activity_score": 51.95,
-      "score_rank": 41,
+      "score_rank": 42,
       "evidence": {
         "curve": {
           "available": true,
@@ -3877,7 +3827,7 @@
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
       "cross_sectional_activity_score": 51.36,
-      "score_rank": 42,
+      "score_rank": 43,
       "evidence": {
         "curve": {
           "available": true,
@@ -3944,7 +3894,7 @@
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
       "cross_sectional_activity_score": 51.04,
-      "score_rank": 43,
+      "score_rank": 44,
       "evidence": {
         "curve": {
           "available": true,
@@ -4011,7 +3961,7 @@
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
       "cross_sectional_activity_score": 48.51,
-      "score_rank": 44,
+      "score_rank": 45,
       "evidence": {
         "curve": {
           "available": true,
@@ -4077,8 +4027,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 48.31,
-      "score_rank": 45,
+      "cross_sectional_activity_score": 47.66,
+      "score_rank": 46,
       "evidence": {
         "curve": {
           "available": true,
@@ -4144,8 +4094,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 47.79,
-      "score_rank": 46,
+      "cross_sectional_activity_score": 47.47,
+      "score_rank": 47,
       "evidence": {
         "curve": {
           "available": true,
@@ -4211,8 +4161,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 45.91,
-      "score_rank": 47,
+      "cross_sectional_activity_score": 45.58,
+      "score_rank": 48,
       "evidence": {
         "curve": {
           "available": true,
@@ -4278,8 +4228,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 45.71,
-      "score_rank": 48,
+      "cross_sectional_activity_score": 45.06,
+      "score_rank": 49,
       "evidence": {
         "curve": {
           "available": true,
@@ -4345,8 +4295,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 44.94,
-      "score_rank": 49,
+      "cross_sectional_activity_score": 44.29,
+      "score_rank": 50,
       "evidence": {
         "curve": {
           "available": true,
@@ -4412,8 +4362,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 43.96,
-      "score_rank": 50,
+      "cross_sectional_activity_score": 43.31,
+      "score_rank": 51,
       "evidence": {
         "curve": {
           "available": true,
@@ -4479,8 +4429,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 43.96,
-      "score_rank": 51,
+      "cross_sectional_activity_score": 43.31,
+      "score_rank": 52,
       "evidence": {
         "curve": {
           "available": true,
@@ -4546,8 +4496,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 42.79,
-      "score_rank": 52,
+      "cross_sectional_activity_score": 42.47,
+      "score_rank": 53,
       "evidence": {
         "curve": {
           "available": true,
@@ -4613,8 +4563,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 42.66,
-      "score_rank": 53,
+      "cross_sectional_activity_score": 42.01,
+      "score_rank": 54,
       "evidence": {
         "curve": {
           "available": true,
@@ -4680,8 +4630,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 41.75,
-      "score_rank": 54,
+      "cross_sectional_activity_score": 41.1,
+      "score_rank": 55,
       "evidence": {
         "curve": {
           "available": true,
@@ -4747,8 +4697,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 41.36,
-      "score_rank": 55,
+      "cross_sectional_activity_score": 40.39,
+      "score_rank": 56,
       "evidence": {
         "curve": {
           "available": true,
@@ -4814,8 +4764,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 40.91,
-      "score_rank": 56,
+      "cross_sectional_activity_score": 39.61,
+      "score_rank": 58,
       "evidence": {
         "curve": {
           "available": true,
@@ -4912,21 +4862,21 @@
         "contract": "LC2705",
         "contract_month": "2027-05-01",
         "close": 85160.0,
-        "settle": null,
+        "settle": 84720.0,
         "pre_settle": 84800.0,
         "close_return_pct": 0.42452830188679513,
-        "settle_return_pct": null,
+        "settle_return_pct": -0.09433962264151496,
         "volume": 150712.0,
         "open_interest": 324425.0,
         "turnover": 1277068.31
       },
       "near_next_curve": {
-        "near_minus_deferred": null,
-        "near_minus_deferred_pct": null,
-        "annualized_near_deferred_pct": null,
-        "curve_shape": null,
-        "price_quality": "settlement_unavailable",
-        "calendar_days": null
+        "near_minus_deferred": 1480.0,
+        "near_minus_deferred_pct": 1.7419962335216574,
+        "annualized_near_deferred_pct": 20.510600814045322,
+        "curve_shape": "backwardation",
+        "price_quality": "official_settlement",
+        "calendar_days": 31
       },
       "basis": {
         "source_code": "LC2705.GFE",
@@ -4948,12 +4898,12 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 38.73,
-      "score_rank": 58,
+      "cross_sectional_activity_score": 52.53,
+      "score_rank": 40,
       "evidence": {
         "curve": {
-          "available": false,
-          "quality": "settlement_unavailable"
+          "available": true,
+          "quality": "official_settlement"
         },
         "basis": {
           "available": true,
@@ -4968,7 +4918,7 @@
           "quality": null
         }
       },
-      "evidence_count": 2
+      "evidence_count": 3
     },
     {
       "exchange": "SHFE",
@@ -5015,8 +4965,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 37.53,
-      "score_rank": 59,
+      "cross_sectional_activity_score": 36.88,
+      "score_rank": 63,
       "evidence": {
         "curve": {
           "available": true,
@@ -5082,8 +5032,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 37.53,
-      "score_rank": 60,
+      "cross_sectional_activity_score": 37.21,
+      "score_rank": 62,
       "evidence": {
         "curve": {
           "available": true,
@@ -5150,7 +5100,7 @@
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
       "cross_sectional_activity_score": 37.53,
-      "score_rank": 61,
+      "score_rank": 60,
       "evidence": {
         "curve": {
           "available": true,
@@ -5217,7 +5167,7 @@
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
       "cross_sectional_activity_score": 37.4,
-      "score_rank": 62,
+      "score_rank": 61,
       "evidence": {
         "curve": {
           "available": true,
@@ -5247,21 +5197,21 @@
         "contract": "PT2702",
         "contract_month": "2027-02-01",
         "close": 322.0,
-        "settle": null,
+        "settle": 317.55,
         "pre_settle": 318.45,
         "close_return_pct": 1.1147746899042188,
-        "settle_return_pct": null,
+        "settle_return_pct": -0.28261893546867034,
         "volume": 11279.0,
         "open_interest": 19021.0,
         "turnover": 358204.37
       },
       "near_next_curve": {
-        "near_minus_deferred": null,
-        "near_minus_deferred_pct": null,
-        "annualized_near_deferred_pct": null,
-        "curve_shape": null,
-        "price_quality": "settlement_unavailable",
-        "calendar_days": null
+        "near_minus_deferred": 0.6000000000000227,
+        "near_minus_deferred_pct": 0.18930430667298398,
+        "annualized_near_deferred_pct": 1.1711198633159179,
+        "curve_shape": "backwardation",
+        "price_quality": "official_settlement",
+        "calendar_days": 59
       },
       "basis": {
         "source_code": "PT2702.GFE",
@@ -5283,12 +5233,12 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 37.11,
-      "score_rank": 63,
+      "cross_sectional_activity_score": 38.57,
+      "score_rank": 59,
       "evidence": {
         "curve": {
-          "available": false,
-          "quality": "settlement_unavailable"
+          "available": true,
+          "quality": "official_settlement"
         },
         "basis": {
           "available": true,
@@ -5303,7 +5253,7 @@
           "quality": null
         }
       },
-      "evidence_count": 2
+      "evidence_count": 3
     },
     {
       "exchange": "CZCE",
@@ -5350,7 +5300,7 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 34.68,
+      "cross_sectional_activity_score": 34.35,
       "score_rank": 64,
       "evidence": {
         "curve": {
@@ -5417,7 +5367,7 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 31.23,
+      "cross_sectional_activity_score": 30.91,
       "score_rank": 65,
       "evidence": {
         "curve": {
@@ -5485,7 +5435,7 @@
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
       "cross_sectional_activity_score": 27.53,
-      "score_rank": 66,
+      "score_rank": 67,
       "evidence": {
         "curve": {
           "available": true,
@@ -5551,8 +5501,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 27.14,
-      "score_rank": 67,
+      "cross_sectional_activity_score": 26.49,
+      "score_rank": 68,
       "evidence": {
         "curve": {
           "available": true,
@@ -5582,21 +5532,21 @@
         "contract": "SI2702",
         "contract_month": "2027-02-01",
         "close": 8240.0,
-        "settle": null,
+        "settle": 8185.0,
         "pre_settle": 8245.0,
         "close_return_pct": -0.06064281382656134,
-        "settle_return_pct": null,
+        "settle_return_pct": -0.727713765918736,
         "volume": 159214.0,
         "open_interest": 218594.0,
         "turnover": 651756.705
       },
       "near_next_curve": {
-        "near_minus_deferred": null,
-        "near_minus_deferred_pct": null,
-        "annualized_near_deferred_pct": null,
-        "curve_shape": null,
-        "price_quality": "settlement_unavailable",
-        "calendar_days": null
+        "near_minus_deferred": 20.0,
+        "near_minus_deferred_pct": 0.2443494196701283,
+        "annualized_near_deferred_pct": 2.8770173606321556,
+        "curve_shape": "backwardation",
+        "price_quality": "official_settlement",
+        "calendar_days": 31
       },
       "basis": {
         "source_code": "SI2702.GFE",
@@ -5618,12 +5568,12 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 25.68,
-      "score_rank": 68,
+      "cross_sectional_activity_score": 27.79,
+      "score_rank": 66,
       "evidence": {
         "curve": {
-          "available": false,
-          "quality": "settlement_unavailable"
+          "available": true,
+          "quality": "official_settlement"
         },
         "basis": {
           "available": true,
@@ -5638,7 +5588,7 @@
           "quality": null
         }
       },
-      "evidence_count": 2
+      "evidence_count": 3
     },
     {
       "exchange": "GFEX",
@@ -5649,21 +5599,21 @@
         "contract": "PS2704",
         "contract_month": "2027-04-01",
         "close": 32300.0,
-        "settle": null,
+        "settle": 32170.0,
         "pre_settle": 32200.0,
         "close_return_pct": 0.31055900621117516,
-        "settle_return_pct": null,
+        "settle_return_pct": -0.09316770186335033,
         "volume": 24433.0,
         "open_interest": 48990.0,
         "turnover": 235807.5525
       },
       "near_next_curve": {
-        "near_minus_deferred": null,
-        "near_minus_deferred_pct": null,
-        "annualized_near_deferred_pct": null,
-        "curve_shape": null,
-        "price_quality": "settlement_unavailable",
-        "calendar_days": null
+        "near_minus_deferred": -5.0,
+        "near_minus_deferred_pct": -0.014671361502347418,
+        "annualized_near_deferred_pct": -0.1727434499469938,
+        "curve_shape": "contango",
+        "price_quality": "official_settlement",
+        "calendar_days": 31
       },
       "basis": {
         "source_code": "PS2704.GFE",
@@ -5685,12 +5635,12 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 25.55,
-      "score_rank": 69,
+      "cross_sectional_activity_score": 26.04,
+      "score_rank": 70,
       "evidence": {
         "curve": {
-          "available": false,
-          "quality": "settlement_unavailable"
+          "available": true,
+          "quality": "official_settlement"
         },
         "basis": {
           "available": true,
@@ -5705,7 +5655,7 @@
           "quality": null
         }
       },
-      "evidence_count": 2
+      "evidence_count": 3
     },
     {
       "exchange": "SHFE",
@@ -5752,8 +5702,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 22.18,
-      "score_rank": 70,
+      "cross_sectional_activity_score": 21.36,
+      "score_rank": 71,
       "evidence": {
         "curve": {
           "available": true,
@@ -5819,8 +5769,8 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 18.9,
-      "score_rank": 71,
+      "cross_sectional_activity_score": 18.25,
+      "score_rank": 72,
       "evidence": {
         "curve": {
           "available": true,
@@ -5850,21 +5800,21 @@
         "contract": "PD2702",
         "contract_month": "2027-02-01",
         "close": 216.0,
-        "settle": null,
+        "settle": 213.8,
         "pre_settle": 215.6,
         "close_return_pct": 0.18552875695732052,
-        "settle_return_pct": null,
+        "settle_return_pct": -0.8348794063079645,
         "volume": 9373.0,
         "open_interest": 15961.0,
         "turnover": 200434.255
       },
       "near_next_curve": {
-        "near_minus_deferred": null,
-        "near_minus_deferred_pct": null,
-        "annualized_near_deferred_pct": null,
-        "curve_shape": null,
-        "price_quality": "settlement_unavailable",
-        "calendar_days": null
+        "near_minus_deferred": -1.5,
+        "near_minus_deferred_pct": -0.6967022758941013,
+        "annualized_near_deferred_pct": -4.31010730002283,
+        "curve_shape": "contango",
+        "price_quality": "official_settlement",
+        "calendar_days": 59
       },
       "basis": {
         "source_code": "PD2702.GFE",
@@ -5886,12 +5836,12 @@
         "spot_region": null,
         "sign_check": "consistent_with_spot_minus_close_across_months"
       },
-      "cross_sectional_activity_score": 17.76,
-      "score_rank": 72,
+      "cross_sectional_activity_score": 26.04,
+      "score_rank": 69,
       "evidence": {
         "curve": {
-          "available": false,
-          "quality": "settlement_unavailable"
+          "available": true,
+          "quality": "official_settlement"
         },
         "basis": {
           "available": true,
@@ -5906,7 +5856,7 @@
           "quality": null
         }
       },
-      "evidence_count": 2
+      "evidence_count": 3
     },
     {
       "exchange": "CZCE",
@@ -5953,7 +5903,7 @@
         "spot_region": null,
         "sign_check": "unverified"
       },
-      "cross_sectional_activity_score": 5.29,
+      "cross_sectional_activity_score": 4.48,
       "score_rank": 73,
       "evidence": {
         "curve": {
@@ -6020,7 +5970,7 @@
         "spot_region": null,
         "sign_check": "unverified"
       },
-      "cross_sectional_activity_score": 5.29,
+      "cross_sectional_activity_score": 4.48,
       "score_rank": 74,
       "evidence": {
         "curve": {
@@ -6087,7 +6037,7 @@
         "spot_region": null,
         "sign_check": "unverified"
       },
-      "cross_sectional_activity_score": 5.29,
+      "cross_sectional_activity_score": 4.48,
       "score_rank": 75,
       "evidence": {
         "curve": {
@@ -6154,7 +6104,7 @@
         "spot_region": null,
         "sign_check": "unverified"
       },
-      "cross_sectional_activity_score": 5.29,
+      "cross_sectional_activity_score": 4.48,
       "score_rank": 76,
       "evidence": {
         "curve": {
@@ -6221,7 +6171,7 @@
         "spot_region": null,
         "sign_check": "unverified"
       },
-      "cross_sectional_activity_score": 5.29,
+      "cross_sectional_activity_score": 4.48,
       "score_rank": 77,
       "evidence": {
         "curve": {
@@ -7972,7 +7922,7 @@
       "state": "ok",
       "trade_date": "2026-12-15",
       "source_function": "WindPy.wsd",
-      "records": 390,
+      "records": 456,
       "error": null,
       "upstream_source": "Wind Quant API",
       "is_fresh": true,
