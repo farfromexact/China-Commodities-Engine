@@ -1,16 +1,100 @@
 {
   "schema_version": 1,
-  "through": "2026-12-15",
+  "through": "2026-12-16",
   "sessions": 20,
   "entries": [
     {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "module": "commodity_futures",
       "contract_count": 806,
       "next_date": null,
       "settlement": {
         "confirmed": 0,
         "unconfirmed": 806,
+        "missing": 0,
+        "mismatch_count": 0,
+        "mismatches": {},
+        "raw_zero_codes": [],
+        "missing_codes": [],
+        "revisions": {}
+      },
+      "target_counts": {},
+      "missing_by_field": {},
+      "status": "unconfirmed"
+    },
+    {
+      "date": "2026-12-16",
+      "module": "commodity_options",
+      "contract_count": 452,
+      "next_date": null,
+      "settlement": {
+        "confirmed": 0,
+        "unconfirmed": 452,
+        "missing": 0,
+        "mismatch_count": 0,
+        "mismatches": {},
+        "raw_zero_codes": [],
+        "missing_codes": [],
+        "revisions": {}
+      },
+      "target_counts": {},
+      "missing_by_field": {},
+      "failed_products": [],
+      "eligible_products": [],
+      "positive_volume_count": 339,
+      "research_available": {
+        "iv_percent": 339,
+        "delta": 339,
+        "gamma": 339
+      },
+      "status": "unconfirmed"
+    },
+    {
+      "date": "2026-12-16",
+      "module": "index_derivatives",
+      "contract_count": 100,
+      "next_date": null,
+      "settlement": {
+        "confirmed": 0,
+        "unconfirmed": 100,
+        "missing": 0,
+        "mismatch_count": 0,
+        "mismatches": {},
+        "raw_zero_codes": [],
+        "missing_codes": [],
+        "revisions": {}
+      },
+      "target_counts": {},
+      "missing_by_field": {},
+      "status": "unconfirmed"
+    },
+    {
+      "date": "2026-12-16",
+      "module": "treasury_futures",
+      "contract_count": 12,
+      "next_date": null,
+      "settlement": {
+        "confirmed": 0,
+        "unconfirmed": 12,
+        "missing": 0,
+        "mismatch_count": 0,
+        "mismatches": {},
+        "raw_zero_codes": [],
+        "missing_codes": [],
+        "revisions": {}
+      },
+      "target_counts": {},
+      "missing_by_field": {},
+      "status": "unconfirmed"
+    },
+    {
+      "date": "2026-12-15",
+      "module": "commodity_futures",
+      "contract_count": 806,
+      "next_date": "2026-12-16",
+      "settlement": {
+        "confirmed": 786,
+        "unconfirmed": 20,
         "missing": 0,
         "mismatch_count": 0,
         "mismatches": {},
@@ -75,10 +159,10 @@
       "date": "2026-12-15",
       "module": "commodity_options",
       "contract_count": 456,
-      "next_date": null,
+      "next_date": "2026-12-16",
       "settlement": {
-        "confirmed": 0,
-        "unconfirmed": 404,
+        "confirmed": 185,
+        "unconfirmed": 219,
         "missing": 52,
         "mismatch_count": 0,
         "mismatches": {},
@@ -320,7 +404,233 @@
           "ZC702P880.CZC",
           "ZN2702C21600.SHF"
         ],
-        "revisions": {}
+        "revisions": {
+          "AP705P4200.CZC": {
+            "original": 111.0,
+            "verified_wsd": 102.5,
+            "next_pre_settle": 102.5
+          },
+          "CF705C14600.CZC": {
+            "original": 844.0,
+            "verified_wsd": 836.0,
+            "next_pre_settle": 836.0
+          },
+          "CF705P14600.CZC": {
+            "original": 178.0,
+            "verified_wsd": 175.0,
+            "next_pre_settle": 175.0
+          },
+          "CJ705C5900.CZC": {
+            "original": 132.0,
+            "verified_wsd": 133.0,
+            "next_pre_settle": 133.0
+          },
+          "CJ705C6500.CZC": {
+            "original": 59.0,
+            "verified_wsd": 58.0,
+            "next_pre_settle": 58.0
+          },
+          "CJ705P4800.CZC": {
+            "original": 130.0,
+            "verified_wsd": 131.0,
+            "next_pre_settle": 131.0
+          },
+          "CJ705P5900.CZC": {
+            "original": 738.0,
+            "verified_wsd": 744.0,
+            "next_pre_settle": 744.0
+          },
+          "CJ705P6500.CZC": {
+            "original": 1266.0,
+            "verified_wsd": 1267.0,
+            "next_pre_settle": 1267.0
+          },
+          "MA703C3350.CZC": {
+            "original": 45.5,
+            "verified_wsd": 45.0,
+            "next_pre_settle": 45.0
+          },
+          "PF702C7100.CZC": {
+            "original": 380.0,
+            "verified_wsd": 390.5,
+            "next_pre_settle": 390.5
+          },
+          "PF702C7400.CZC": {
+            "original": 200.5,
+            "verified_wsd": 205.0,
+            "next_pre_settle": 205.0
+          },
+          "PF702P7100.CZC": {
+            "original": 84.0,
+            "verified_wsd": 83.0,
+            "next_pre_settle": 83.0
+          },
+          "PF702P7400.CZC": {
+            "original": 198.5,
+            "verified_wsd": 197.0,
+            "next_pre_settle": 197.0
+          },
+          "PK703C7400.CZC": {
+            "original": 219.0,
+            "verified_wsd": 227.5,
+            "next_pre_settle": 227.5
+          },
+          "PK703C7600.CZC": {
+            "original": 90.5,
+            "verified_wsd": 87.0,
+            "next_pre_settle": 87.0
+          },
+          "PK703P7600.CZC": {
+            "original": 100.5,
+            "verified_wsd": 95.0,
+            "next_pre_settle": 95.0
+          },
+          "PL702C8300.CZC": {
+            "original": 288.5,
+            "verified_wsd": 285.0,
+            "next_pre_settle": 285.0
+          },
+          "PL702P7900.CZC": {
+            "original": 118.0,
+            "verified_wsd": 136.0,
+            "next_pre_settle": 136.0
+          },
+          "PL702P8300.CZC": {
+            "original": 298.5,
+            "verified_wsd": 286.0,
+            "next_pre_settle": 286.0
+          },
+          "PR702C7400.CZC": {
+            "original": 216.5,
+            "verified_wsd": 215.0,
+            "next_pre_settle": 215.0
+          },
+          "PR702P7000.CZC": {
+            "original": 79.0,
+            "verified_wsd": 81.5,
+            "next_pre_settle": 81.5
+          },
+          "PR702P7400.CZC": {
+            "original": 228.5,
+            "verified_wsd": 231.0,
+            "next_pre_settle": 231.0
+          },
+          "PX703C7800.CZC": {
+            "original": 346.5,
+            "verified_wsd": 323.5,
+            "next_pre_settle": 323.5
+          },
+          "PX703P7400.CZC": {
+            "original": 161.0,
+            "verified_wsd": 150.0,
+            "next_pre_settle": 150.0
+          },
+          "PX703P7800.CZC": {
+            "original": 335.0,
+            "verified_wsd": 297.5,
+            "next_pre_settle": 297.5
+          },
+          "RM703C2000.CZC": {
+            "original": 195.5,
+            "verified_wsd": 184.0,
+            "next_pre_settle": 184.0
+          },
+          "RM703C2175.CZC": {
+            "original": 54.0,
+            "verified_wsd": 54.5,
+            "next_pre_settle": 54.5
+          },
+          "RM703P2175.CZC": {
+            "original": 50.0,
+            "verified_wsd": 50.5,
+            "next_pre_settle": 50.5
+          },
+          "RM703P2275.CZC": {
+            "original": 115.0,
+            "verified_wsd": 117.5,
+            "next_pre_settle": 117.5
+          },
+          "SA705P920.CZC": {
+            "original": 18.0,
+            "verified_wsd": 17.5,
+            "next_pre_settle": 17.5
+          },
+          "SF703C5700.CZC": {
+            "original": 89.0,
+            "verified_wsd": 87.0,
+            "next_pre_settle": 87.0
+          },
+          "SF703P5700.CZC": {
+            "original": 105.0,
+            "verified_wsd": 103.0,
+            "next_pre_settle": 103.0
+          },
+          "SH703C1480.CZC": {
+            "original": 58.0,
+            "verified_wsd": 57.5,
+            "next_pre_settle": 57.5
+          },
+          "SH703C1600.CZC": {
+            "original": 22.0,
+            "verified_wsd": 21.5,
+            "next_pre_settle": 21.5
+          },
+          "SH703P1480.CZC": {
+            "original": 58.0,
+            "verified_wsd": 61.5,
+            "next_pre_settle": 61.5
+          },
+          "SM703C5800.CZC": {
+            "original": 80.0,
+            "verified_wsd": 81.0,
+            "next_pre_settle": 81.0
+          },
+          "SM703P5800.CZC": {
+            "original": 108.0,
+            "verified_wsd": 107.0,
+            "next_pre_settle": 107.0
+          },
+          "TA703C5300.CZC": {
+            "original": 468.5,
+            "verified_wsd": 468.0,
+            "next_pre_settle": 468.0
+          },
+          "TA703C5700.CZC": {
+            "original": 222.5,
+            "verified_wsd": 223.0,
+            "next_pre_settle": 223.0
+          },
+          "TA703P5300.CZC": {
+            "original": 100.5,
+            "verified_wsd": 99.5,
+            "next_pre_settle": 99.5
+          },
+          "TA703P5700.CZC": {
+            "original": 253.5,
+            "verified_wsd": 253.0,
+            "next_pre_settle": 253.0
+          },
+          "UR703C1740.CZC": {
+            "original": 68.0,
+            "verified_wsd": 67.0,
+            "next_pre_settle": 67.0
+          },
+          "UR703C1800.CZC": {
+            "original": 33.5,
+            "verified_wsd": 32.0,
+            "next_pre_settle": 32.0
+          },
+          "UR703P1740.CZC": {
+            "original": 14.5,
+            "verified_wsd": 16.0,
+            "next_pre_settle": 16.0
+          },
+          "UR703P1800.CZC": {
+            "original": 40.0,
+            "verified_wsd": 41.0,
+            "next_pre_settle": 41.0
+          }
+        }
       },
       "target_counts": {
         "iv_percent": 1
@@ -344,13 +654,62 @@
       "date": "2026-12-15",
       "module": "index_derivatives",
       "contract_count": 100,
-      "next_date": null,
+      "next_date": "2026-12-16",
       "settlement": {
-        "confirmed": 0,
-        "unconfirmed": 100,
+        "confirmed": 88,
+        "unconfirmed": 0,
         "missing": 0,
-        "mismatch_count": 0,
-        "mismatches": {},
+        "mismatch_count": 12,
+        "mismatches": {
+          "IC2612.CFE": {
+            "settle": 6570.6833,
+            "next_pre_settle": 6570.6
+          },
+          "IC2701.CFE": {
+            "settle": 6506.4546,
+            "next_pre_settle": 6506.4
+          },
+          "IC2703.CFE": {
+            "settle": 6391.0989,
+            "next_pre_settle": 6391.0
+          },
+          "IC2706.CFE": {
+            "settle": 6208.8745,
+            "next_pre_settle": 6208.8
+          },
+          "IF2612.CFE": {
+            "settle": 3990.7117,
+            "next_pre_settle": 3990.6
+          },
+          "IF2701.CFE": {
+            "settle": 3958.4369,
+            "next_pre_settle": 3958.4
+          },
+          "IF2703.CFE": {
+            "settle": 3904.4977,
+            "next_pre_settle": 3904.4
+          },
+          "IF2706.CFE": {
+            "settle": 3817.899,
+            "next_pre_settle": 3817.8
+          },
+          "IH2612.CFE": {
+            "settle": 2774.4194,
+            "next_pre_settle": 2774.4
+          },
+          "IH2701.CFE": {
+            "settle": 2751.9733,
+            "next_pre_settle": 2751.8
+          },
+          "IH2703.CFE": {
+            "settle": 2705.8348,
+            "next_pre_settle": 2705.8
+          },
+          "IH2706.CFE": {
+            "settle": 2656.2421,
+            "next_pre_settle": 2656.2
+          }
+        },
         "raw_zero_codes": [
           "HO2612-C-2650.CFE",
           "HO2612-C-2700.CFE",
@@ -440,21 +799,38 @@
         "missing_codes": [],
         "revisions": {}
       },
-      "target_counts": {},
-      "missing_by_field": {},
-      "status": "unconfirmed"
+      "target_counts": {
+        "settle": 12
+      },
+      "missing_by_field": {
+        "settle": []
+      },
+      "status": "needs_review"
     },
     {
       "date": "2026-12-15",
       "module": "treasury_futures",
       "contract_count": 12,
-      "next_date": null,
+      "next_date": "2026-12-16",
       "settlement": {
-        "confirmed": 0,
-        "unconfirmed": 12,
+        "confirmed": 9,
+        "unconfirmed": 0,
         "missing": 0,
-        "mismatch_count": 0,
-        "mismatches": {},
+        "mismatch_count": 3,
+        "mismatches": {
+          "TF2703.CFE": {
+            "settle": 107.2455,
+            "next_pre_settle": 107.245
+          },
+          "TF2706.CFE": {
+            "settle": 107.207,
+            "next_pre_settle": 107.205
+          },
+          "TF2709.CFE": {
+            "settle": 107.0637,
+            "next_pre_settle": 107.06
+          }
+        },
         "raw_zero_codes": [
           "T2703.CFE",
           "T2706.CFE",
@@ -469,9 +845,13 @@
         "missing_codes": [],
         "revisions": {}
       },
-      "target_counts": {},
-      "missing_by_field": {},
-      "status": "unconfirmed"
+      "target_counts": {
+        "settle": 3
+      },
+      "missing_by_field": {
+        "settle": []
+      },
+      "status": "needs_review"
     },
     {
       "date": "2026-12-14",
@@ -4938,95 +5318,11 @@
       "target_counts": {},
       "missing_by_field": {},
       "status": "checked"
-    },
-    {
-      "date": "2026-11-18",
-      "module": "commodity_futures",
-      "contract_count": 806,
-      "next_date": "2026-11-19",
-      "settlement": {
-        "confirmed": 806,
-        "unconfirmed": 0,
-        "missing": 0,
-        "mismatch_count": 0,
-        "mismatches": {},
-        "raw_zero_codes": [],
-        "missing_codes": [],
-        "revisions": {}
-      },
-      "target_counts": {},
-      "missing_by_field": {},
-      "status": "checked"
-    },
-    {
-      "date": "2026-11-18",
-      "module": "commodity_options",
-      "contract_count": 456,
-      "next_date": "2026-11-19",
-      "settlement": {
-        "confirmed": 172,
-        "unconfirmed": 284,
-        "missing": 0,
-        "mismatch_count": 0,
-        "mismatches": {},
-        "raw_zero_codes": [],
-        "missing_codes": [],
-        "revisions": {}
-      },
-      "target_counts": {},
-      "missing_by_field": {},
-      "failed_products": [],
-      "eligible_products": [],
-      "positive_volume_count": 389,
-      "research_available": {
-        "iv_percent": 389,
-        "delta": 389,
-        "gamma": 389
-      },
-      "status": "unconfirmed"
-    },
-    {
-      "date": "2026-11-18",
-      "module": "index_derivatives",
-      "contract_count": 100,
-      "next_date": "2026-11-19",
-      "settlement": {
-        "confirmed": 84,
-        "unconfirmed": 16,
-        "missing": 0,
-        "mismatch_count": 0,
-        "mismatches": {},
-        "raw_zero_codes": [],
-        "missing_codes": [],
-        "revisions": {}
-      },
-      "target_counts": {},
-      "missing_by_field": {},
-      "status": "unconfirmed"
-    },
-    {
-      "date": "2026-11-18",
-      "module": "treasury_futures",
-      "contract_count": 12,
-      "next_date": "2026-11-19",
-      "settlement": {
-        "confirmed": 12,
-        "unconfirmed": 0,
-        "missing": 0,
-        "mismatch_count": 0,
-        "mismatches": {},
-        "raw_zero_codes": [],
-        "missing_codes": [],
-        "revisions": {}
-      },
-      "target_counts": {},
-      "missing_by_field": {},
-      "status": "checked"
     }
   ],
   "checked_groups": 80,
   "expected_groups": 80,
   "scope": "Dated Wind rows only. No following same-contract pre_settle means unconfirmed.",
-  "mismatch_count": 0,
-  "pending_groups": 7
+  "mismatch_count": 15,
+  "pending_groups": 9
 }
