@@ -14,7 +14,7 @@
     "contract_meta": "partial",
     "warehouse": "wind_partial",
     "basis": "wind_partial",
-    "member_rankings": "unavailable",
+    "member_rankings": "wind_partial",
     "options_chain": "core_available",
     "options_surface": "not_ready"
   },
@@ -26,7 +26,7 @@
     "invalid_ohlc_count": 0,
     "ohlc_placeholder_count": 0,
     "negative_volume_or_oi_count": 0,
-    "member_rankings_reconciled": false,
+    "member_rankings_reconciled": true,
     "carried_forward_contract_meta_count": 0,
     "carried_forward_warehouse_count": 0,
     "carried_forward_basis_count": 0,
@@ -678,7 +678,7 @@
       "source_endpoint": "WindPy.wsd.st_stock",
       "upstream_source": "Wind Quant API",
       "error": null,
-      "fetched_at": "2026-12-15T15:28:50.788656+08:00"
+      "fetched_at": "2026-12-16T08:14:20.324684+08:00"
     },
     {
       "dataset": "basis",
@@ -697,26 +697,26 @@
       "source_endpoint": "WindPy.wsd.anal_basis",
       "upstream_source": "Wind Quant API",
       "error": null,
-      "fetched_at": "2026-12-15T15:28:50.788656+08:00"
+      "fetched_at": "2026-12-16T08:14:20.324684+08:00"
     },
     {
       "dataset": "member_rankings",
       "scope": "selected_main_per_product",
-      "state": "empty",
+      "state": "ok",
       "trade_date": "2026-12-15",
       "requested_trade_date": "2026-12-15",
-      "source_trade_date": null,
-      "source_date_match": null,
-      "is_fresh": false,
+      "source_trade_date": "2026-12-15",
+      "source_date_match": true,
+      "is_fresh": true,
       "is_proxy": false,
       "is_fallback": false,
-      "records": 0,
+      "records": 64,
       "expected_products": 77,
       "source_function": "WindPy.wset.futureoir",
       "source_endpoint": "WindPy.wset.futureoir",
       "upstream_source": "Wind Quant API",
       "error": null,
-      "fetched_at": "2026-12-15T15:28:50.788656+08:00"
+      "fetched_at": "2026-12-16T08:14:20.324684+08:00"
     }
   ]
 }
