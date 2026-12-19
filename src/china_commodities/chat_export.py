@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .commodity_context import build_context
 from .commodity_screen import build_screen
+from .research_inputs import contract_terms, funding_repeats, index_inputs
 
 
 MAX_BYTES = 48 * 1024
@@ -200,7 +201,7 @@ def export_chat_data(data_dir='data'):
         indexes[name] = write(f'{name}/index.json', index)
         if name == 'report':
             report_export = payload, index, pages
-        elif name in ('night', 'futures', 'contract_meta', 'options_index'):
+        elif name in ('night', 'futures', 'contract_meta', 'options_index', 'index_radar', 'funding', 'crosscheck'):
             context_inputs[name] = payload
 
     if report_export is None:
@@ -233,6 +234,18 @@ def export_chat_data(data_dir='data'):
     }
     if report.get('schema_version') == 4 and report.get('products'):
         screen = build_screen(report, overview, manifest, report_index, report_pages, context_inputs.get('night', {}))
+        if 'contract_meta' in context_inputs:
+            terms, context_inputs['contract_meta'] = contract_terms(
+                screen, context_inputs['contract_meta'], indexes['contract_meta'])
+            screen['contract_terms'] = write('contract_terms.json', terms)
+        if 'funding' in context_inputs:
+            screen['funding_check'] = funding_repeats(context_inputs['funding'])
+        if 'index_radar' in context_inputs:
+            screen['index_inputs'] = index_inputs(context_inputs['index_radar'], screen['product_eod_date'])
+        if 'crosscheck' in context_inputs:
+            check = context_inputs['crosscheck']
+            screen['crosscheck'] = dict(source_date=check.get('trade_date'), state=check.get('state'),
+                                        historical=check.get('trade_date') != screen['product_eod_date'])
         manifest['commodity_screen'] = _write_table(screen, write, 'radar_screen')
         radar = {
             'schema_version': 1, 'domain': 'commodities', 'trade_date': screen['trade_date'],

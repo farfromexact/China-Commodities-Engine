@@ -2,6 +2,7 @@
 from datetime import date, datetime
 
 from .index_analytics import finite, positive
+from .research_inputs import observed_multiplier
 from .storage import read_json
 from .wind_commodity_details import main_contracts
 from .wind_daily import ZONE
@@ -73,7 +74,7 @@ def attach_metadata(result, universe, api=None, *, now=None):
                    main_multipliers=0, wss_fields={},
                    warning='The directory date verifies contract listing only. target_margin and '
                            'change_limit are raw, with unverified units and effective dates. '
-                           'WSS multipliers require a same-day observation and CNY quote unit.')
+                           'WSS multipliers require a same-day observation and product-specific quote unit.')
     today = (now or datetime.now(ZONE)).astimezone(ZONE).date().isoformat()
     if day != today:
         summary['wss_status'] = 'historical_skipped'
@@ -91,7 +92,7 @@ def attach_metadata(result, universe, api=None, *, now=None):
             unit = unit.strip() if isinstance(unit, str) else None
             record['wind_wss'] = dict(source='WindPy.wss', contractmultiplier=value if positive(value) else None,
                                       punit=unit or None)
-            if positive(value) and unit and unit.startswith('元/') and unit[2:].strip():
+            if observed_multiplier(record) is not None:
                 record['multiplier'] = value
                 summary['main_multipliers'] += 1
         summary['wss_status'] = 'complete' if summary['main_multipliers'] == len(mains) else 'partial'

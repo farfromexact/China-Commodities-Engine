@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 
 from .index_analytics import finite
+from .research_inputs import funding_repeats
 from .storage import read_json,write_json_if_changed
 from .trading_calendar import is_trading_day,previous_trading_day
 
@@ -207,6 +208,9 @@ def collect_eod(api, day, root):
             'Exchange close and interbank weighted rates are different statistics.',
             'Percent units follow published instrument definitions, not Wind field metadata; no heuristic scaling.',
             'Repo-rate levels/spreads do not measure cash inflow/outflow or PBOC net injections.'])
+    payload['repeat_check'] = funding_repeats(payload)
+    for row in records:
+        row['repeat_close'] = payload['repeat_check']['repeat_close'][row['key']]
     errors=validate(payload)
     if errors:
         raise ValueError('; '.join(errors))

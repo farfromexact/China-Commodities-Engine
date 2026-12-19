@@ -41,8 +41,10 @@ def cash_market(api, day):
                 raise ValueError('ETF close missing')
             item.update(status='unit_pending',close=q['close'],price_unit='CNY_per_fund_unit',
                 total_shares_raw=values[day],previous_total_shares_raw=values[previous],
-                previous_date=previous,share_change_raw=values[day]-values[previous],
-                share_change_pct=values[day]/values[previous]-1,share_change_pct_unit='fraction')
+                previous_date=previous,repeat_shares=values[day]==values[previous],
+                disclosure_status='unverified',flow_available=False,
+                share_change_raw=values[day]-values[previous] if values[day]!=values[previous] else None,
+                share_change_pct=None,share_change_pct_unit='fraction')
         except ValueError as exc:
             item.update(status='missing',total_shares_raw=None,previous_total_shares_raw=None,
                         share_change_raw=None,previous_date=None,error=str(exc))

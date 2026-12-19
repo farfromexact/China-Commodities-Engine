@@ -71,3 +71,11 @@
 ## 2026-11-16 Physical / External 退役
 
 用户决定不再需要这两层：移除采集CLI及实现/映射配置、当前发布快照、Chat分片和报告入口；不得恢复、自动补采或将其缺失计入报告质量。相关现货/海外背景由使用方LLM另行检索并标注来源日期，不冒充本仓库校验产物。统一报告schema升级为4，删除physical/external、对应freshness/status/source_paths，以及derived_inputs中的basis/import_parities；其余Wind模块及已有商品原生proxy_basis语义保留。历史版本留在Git历史，本次不启动任何行情采集。
+
+## 带单位的研究输入
+
+- 以 `radar_screen.product_eod_date` 对齐日盘，夜盘所属交易日可不同。`contract_terms` 登记同提交小文件的路径、字节和 SHA-256。按交易所、品种、精确主力合约和日期连接。旧快照仍保留最初的覆盖率和原值，导出只在内存中重新核验两项同日 WSS 观测，再写入 `commodity_context.parameters.multiplier`。乘数表示每手每一报价点的人民币价值。鸡蛋按 500 千克报价，乘数 10 对应 5 吨，欧线按指数点报价。
+- `config/contract_terms.json` 登记参考日、复核日和来源。乘数与单位以 Wind 原值交叉核对，最小变动价位及每跳金额单列为 `*_reference`。来源既有交易所也有期货公司汇总，沿用前按具体合约核实最新条款。变更时复核并更新参考日与来源，冲突或缺观测不代填。不得回填动态保证金、涨跌停或历史交易条件。
+- `funding_check.repeat_close` 来自同一序列相邻交易日未舍入的 1D 变化，无法比较为 null。三期限全同进入 `review_groups`，该组和涉及它的利差须复核，同值本身不能证明停更。`crosscheck.historical` 为真或状态不可用时不能佐证本轮行情。
+- `index_inputs.main_basis.basis_pct` 是（主力收盘减现货）除以现货再乘 100，和权益仓同为百分数。原件 `cash_basis_pct` 保持小数。前结算与前收收益仍分列。ETF 单位及披露未双重核实，重复值只标记，不能推断零申赎。
+- 可读大文件时先用索引的 `source_path`、`source_bytes`、`source_hash_basis` 和 `source_sha256` 校验整份原件，包括股指历史。原件不便读取时再用分片。
