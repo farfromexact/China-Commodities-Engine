@@ -37,17 +37,24 @@
         "missing_codes": [],
         "revisions": {}
       },
-      "target_counts": {},
-      "missing_by_field": {},
+      "target_counts": {
+        "iv_percent": 2
+      },
+      "missing_by_field": {
+        "iv_percent": [
+          "PG2702-C-5100.DCE",
+          "PG2702-C-5450.DCE"
+        ]
+      },
       "failed_products": [],
       "eligible_products": [],
-      "positive_volume_count": 181,
+      "positive_volume_count": 360,
       "research_available": {
-        "iv_percent": 181,
-        "delta": 181,
-        "gamma": 181
+        "iv_percent": 358,
+        "delta": 360,
+        "gamma": 360
       },
-      "status": "unconfirmed"
+      "status": "partial"
     },
     {
       "date": "2026-12-21",
@@ -4993,5 +5000,5 @@
   "expected_groups": 80,
   "scope": "Dated Wind rows only. No following same-contract pre_settle means unconfirmed.",
   "mismatch_count": 0,
-  "pending_groups": 7
+  "pending_groups": 8
 }
