@@ -207,7 +207,15 @@ def run_repair(api, day, root, task, *, catalog=None):
     else:
         if not options_observed(snapshot, day, catalog):
             raise ValueError('invalid input for commodity option repair')
-        changes = fill_fields(api, day, rows, targets, references)
+        changes = 0
+        if 'volume' in targets:
+            # Volume determines which contracts qualify for settlement and Greek checks.
+            changes = fill_fields(api, day, rows, {'volume': targets['volume']}, references)
+            if changes and not api.exhausted:
+                targets, _ = field_gaps(module, rows, references)
+            # A blank response stays pending until another manual launch.
+            targets.pop('volume', None)
+        changes += fill_fields(api, day, rows, targets, references)
         result['added_products'] = _add_failed_products(api, day, root, snapshot, task.get('products'), catalog)
         if changes or result['added_products']:
             _save_options(root, snapshot)

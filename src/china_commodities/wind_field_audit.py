@@ -53,7 +53,10 @@ def field_gaps(module, rows, references):
     confirmed = unconfirmed = missing = 0
     for code, row in rows.items():
         option = bool(row.get('option_type'))
-        traded = positive(row.get('volume'))
+        volume = row.get('volume')
+        if module == OPTIONS and volume is None:
+            targets['volume'].append(code)
+        traded = positive(volume)
         value, reference = row.get('settle'), references.get(code)
         if not positive(value):
             missing += 1
@@ -135,6 +138,8 @@ def _priority(task):
         return 0
     if task.get('eligible_products'):
         return 1
+    if task['module'] == OPTIONS and task['target_counts'].get('volume'):
+        return 2
     if task['target_counts'].get('iv_percent', 0) >= 10:
         return 2
     if task['module'] in (INDEX,TREASURY) and task['settlement']['mismatch_count']:

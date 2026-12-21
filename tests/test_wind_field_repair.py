@@ -129,6 +129,61 @@ class RepairTests(unittest.TestCase):
         changed = read_json(self.root/PATHS[OPTIONS].format(DAY))
         self.assertEqual(changed['quality']['research_fields']['positive_volume']['iv_percent']['coverage'],1.)
 
+    def test_missing_volume_only_batches_nulls_and_resumes_after_budget(self):
+        rows = {f'C{i:03}': dict(volume=None, settle=100.) for i in range(226)}
+        rows['zero'] = dict(volume=0, settle=None)
+        rows['valid'] = dict(volume=7, settle=100., iv_percent=20., delta=.2, gamma=0.)
+        targets, _ = field_gaps(OPTIONS, rows, {})
+        self.assertEqual(targets, {'volume': sorted(rows)[:226]})
+        limited = RepairBudget(self.api, dict(DEFAULTS, max_field_requests_per_run=1))
+        self.sdk.values['volume'] = 0.
+        self.assertEqual(fill_fields(limited, DAY, rows, targets, {}), 200)
+        remaining, _ = field_gaps(OPTIONS, rows, {})
+        self.assertEqual(remaining, {'volume': targets['volume'][200:]})
+        self.assertEqual(fill_fields(self.budget, DAY, rows, remaining, {}), 26)
+        self.assertEqual([len(c.split(',')) for _, c in self.sdk.calls], [200, 26])
+        self.assertEqual(field_gaps(OPTIONS, rows, {})[0], {})
+        self.assertEqual(rows['valid']['volume'], 7)
+
+    def test_volume_repair_rechecks_only_confirmed_trades_and_updates_history(self):
+        self.sample()
+        snapshot, rows = dated_rows(self.root, DAY, OPTIONS)
+        codes = sorted(c for c in rows if c.startswith('AU'))
+        for code in codes:
+            rows[code]['volume'] = None
+        path = self.root/PATHS[OPTIONS].format(DAY)
+        write_json_gzip_atomic(path, snapshot)
+        task = next(t for t in self.plan()['field_repairs'] if t['module'] == OPTIONS)
+        self.assertEqual(task['fields'], {'volume': len(codes)})
+        before = path.read_bytes()
+        self.sdk.values['volume'] = None
+        self.assertEqual(run_repair(self.budget, DAY, self.root, task, catalog=CATALOG)['updated_fields'], 0)
+        self.assertEqual(self.sdk.calls, [('volume', ','.join(codes))])
+        self.assertEqual(path.read_bytes(), before)
+
+        original = self.sdk.wsd
+        def mixed(batch, field, *args):
+            result = original(batch, field, *args)
+            if field == 'volume':
+                result.Data[0] = [5., 0.] + [None] * (len(codes) - 2)
+            return result
+
+        self.sdk.wsd = mixed
+        self.sdk.calls.clear()
+        result = run_repair(self.budget, DAY, self.root, task, catalog=CATALOG)
+        self.assertEqual(result['updated_fields'], 5)
+        self.assertEqual(self.sdk.calls, [('volume', ','.join(codes)),
+                          ('us_impliedvol', codes[0]), ('delta', codes[0]), ('gamma', codes[0])])
+        after, repaired = dated_rows(self.root, DAY, OPTIONS)
+        self.assertEqual([repaired[c]['volume'] for c in codes], [5., 0.] + [None] * (len(codes) - 2))
+        missing = after['coverage']['field_availability']['missing_by_field']
+        self.assertEqual(missing.get('volume', []), codes[2:])
+        self.assertEqual(after['quality']['research_fields']['positive_volume']['iv_percent']['coverage'], 1.)
+        partition = next((self.root/'options/history').rglob(f'{DAY}.parquet'))
+        history = {r['contract']:r['volume'] for r in pq.ParquetFile(partition).read().to_pylist()}
+        for code in codes:
+            self.assertEqual(history[repaired[code]['contract']], repaired[code]['volume'])
+
     def test_rotation_skip_whole_day_and_disabled_budgets(self):
         self.sample()
         limited = dict(DEFAULTS, max_field_tasks_per_run=1)
