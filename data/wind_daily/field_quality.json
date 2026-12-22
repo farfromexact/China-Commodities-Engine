@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "through": "2026-12-21",
+  "through": "2026-12-22",
   "sessions": 20,
   "entries": [
     {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "module": "commodity_futures",
       "contract_count": 806,
       "next_date": null,
@@ -23,7 +23,7 @@
       "status": "unconfirmed"
     },
     {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "module": "commodity_options",
       "contract_count": 450,
       "next_date": null,
@@ -36,6 +36,972 @@
         "raw_zero_codes": [],
         "missing_codes": [],
         "revisions": {}
+      },
+      "target_counts": {
+        "iv_percent": 1
+      },
+      "missing_by_field": {
+        "iv_percent": [
+          "RM703C2000.CZC"
+        ]
+      },
+      "failed_products": [],
+      "eligible_products": [],
+      "positive_volume_count": 346,
+      "research_available": {
+        "iv_percent": 345,
+        "delta": 346,
+        "gamma": 346
+      },
+      "status": "partial"
+    },
+    {
+      "date": "2026-12-22",
+      "module": "index_derivatives",
+      "contract_count": 142,
+      "next_date": null,
+      "settlement": {
+        "confirmed": 0,
+        "unconfirmed": 16,
+        "missing": 126,
+        "mismatch_count": 0,
+        "mismatches": {},
+        "raw_zero_codes": [
+          "HO2701-C-2600.CFE",
+          "HO2701-C-2650.CFE",
+          "HO2701-C-2700.CFE",
+          "HO2701-C-2750.CFE",
+          "HO2701-C-2800.CFE",
+          "HO2701-C-2850.CFE",
+          "HO2701-C-2900.CFE",
+          "HO2701-P-2600.CFE",
+          "HO2701-P-2650.CFE",
+          "HO2701-P-2700.CFE",
+          "HO2701-P-2750.CFE",
+          "HO2701-P-2800.CFE",
+          "HO2701-P-2850.CFE",
+          "HO2701-P-2900.CFE",
+          "HO2702-C-2600.CFE",
+          "HO2702-C-2650.CFE",
+          "HO2702-C-2750.CFE",
+          "HO2702-C-2800.CFE",
+          "HO2702-C-2850.CFE",
+          "HO2702-C-2950.CFE",
+          "HO2702-C-3150.CFE",
+          "HO2702-P-2600.CFE",
+          "HO2702-P-2650.CFE",
+          "HO2702-P-2750.CFE",
+          "HO2702-P-2800.CFE",
+          "HO2702-P-2850.CFE",
+          "HO2702-P-2950.CFE",
+          "HO2702-P-3150.CFE",
+          "HO2703-C-2550.CFE",
+          "HO2703-C-2650.CFE",
+          "HO2703-C-2700.CFE",
+          "HO2703-C-2750.CFE",
+          "HO2703-C-2800.CFE",
+          "HO2703-C-2900.CFE",
+          "HO2703-C-3000.CFE",
+          "HO2703-P-2550.CFE",
+          "HO2703-P-2650.CFE",
+          "HO2703-P-2700.CFE",
+          "HO2703-P-2750.CFE",
+          "HO2703-P-2800.CFE",
+          "HO2703-P-2900.CFE",
+          "HO2703-P-3000.CFE",
+          "IO2701-C-3750.CFE",
+          "IO2701-C-3850.CFE",
+          "IO2701-C-3950.CFE",
+          "IO2701-C-4000.CFE",
+          "IO2701-C-4050.CFE",
+          "IO2701-C-4100.CFE",
+          "IO2701-C-4200.CFE",
+          "IO2701-P-3750.CFE",
+          "IO2701-P-3850.CFE",
+          "IO2701-P-3950.CFE",
+          "IO2701-P-4000.CFE",
+          "IO2701-P-4050.CFE",
+          "IO2701-P-4100.CFE",
+          "IO2701-P-4200.CFE",
+          "IO2702-C-3650.CFE",
+          "IO2702-C-3800.CFE",
+          "IO2702-C-3950.CFE",
+          "IO2702-C-4000.CFE",
+          "IO2702-C-4150.CFE",
+          "IO2702-C-4200.CFE",
+          "IO2702-C-4300.CFE",
+          "IO2702-P-3650.CFE",
+          "IO2702-P-3800.CFE",
+          "IO2702-P-3950.CFE",
+          "IO2702-P-4000.CFE",
+          "IO2702-P-4150.CFE",
+          "IO2702-P-4200.CFE",
+          "IO2702-P-4300.CFE",
+          "IO2703-C-3550.CFE",
+          "IO2703-C-3750.CFE",
+          "IO2703-C-3950.CFE",
+          "IO2703-C-4000.CFE",
+          "IO2703-C-4100.CFE",
+          "IO2703-C-4200.CFE",
+          "IO2703-C-4400.CFE",
+          "IO2703-P-3550.CFE",
+          "IO2703-P-3750.CFE",
+          "IO2703-P-3950.CFE",
+          "IO2703-P-4000.CFE",
+          "IO2703-P-4100.CFE",
+          "IO2703-P-4200.CFE",
+          "IO2703-P-4400.CFE",
+          "MO2701-C-5600.CFE",
+          "MO2701-C-5900.CFE",
+          "MO2701-C-6100.CFE",
+          "MO2701-C-6200.CFE",
+          "MO2701-C-6400.CFE",
+          "MO2701-C-6500.CFE",
+          "MO2701-C-6700.CFE",
+          "MO2701-P-5600.CFE",
+          "MO2701-P-5900.CFE",
+          "MO2701-P-6100.CFE",
+          "MO2701-P-6200.CFE",
+          "MO2701-P-6400.CFE",
+          "MO2701-P-6500.CFE",
+          "MO2701-P-6700.CFE",
+          "MO2702-C-5400.CFE",
+          "MO2702-C-5800.CFE",
+          "MO2702-C-6000.CFE",
+          "MO2702-C-6100.CFE",
+          "MO2702-C-6200.CFE",
+          "MO2702-C-6600.CFE",
+          "MO2702-C-7000.CFE",
+          "MO2702-P-5400.CFE",
+          "MO2702-P-5800.CFE",
+          "MO2702-P-6000.CFE",
+          "MO2702-P-6100.CFE",
+          "MO2702-P-6200.CFE",
+          "MO2702-P-6600.CFE",
+          "MO2702-P-7000.CFE",
+          "MO2703-C-5200.CFE",
+          "MO2703-C-5700.CFE",
+          "MO2703-C-6100.CFE",
+          "MO2703-C-6400.CFE",
+          "MO2703-C-6700.CFE",
+          "MO2703-C-7000.CFE",
+          "MO2703-C-7200.CFE",
+          "MO2703-P-5200.CFE",
+          "MO2703-P-5700.CFE",
+          "MO2703-P-6100.CFE",
+          "MO2703-P-6400.CFE",
+          "MO2703-P-6700.CFE",
+          "MO2703-P-7000.CFE",
+          "MO2703-P-7200.CFE"
+        ],
+        "missing_codes": [
+          "HO2701-C-2600.CFE",
+          "HO2701-C-2650.CFE",
+          "HO2701-C-2700.CFE",
+          "HO2701-C-2750.CFE",
+          "HO2701-C-2800.CFE",
+          "HO2701-C-2850.CFE",
+          "HO2701-C-2900.CFE",
+          "HO2701-P-2600.CFE",
+          "HO2701-P-2650.CFE",
+          "HO2701-P-2700.CFE",
+          "HO2701-P-2750.CFE",
+          "HO2701-P-2800.CFE",
+          "HO2701-P-2850.CFE",
+          "HO2701-P-2900.CFE",
+          "HO2702-C-2600.CFE",
+          "HO2702-C-2650.CFE",
+          "HO2702-C-2750.CFE",
+          "HO2702-C-2800.CFE",
+          "HO2702-C-2850.CFE",
+          "HO2702-C-2950.CFE",
+          "HO2702-C-3150.CFE",
+          "HO2702-P-2600.CFE",
+          "HO2702-P-2650.CFE",
+          "HO2702-P-2750.CFE",
+          "HO2702-P-2800.CFE",
+          "HO2702-P-2850.CFE",
+          "HO2702-P-2950.CFE",
+          "HO2702-P-3150.CFE",
+          "HO2703-C-2550.CFE",
+          "HO2703-C-2650.CFE",
+          "HO2703-C-2700.CFE",
+          "HO2703-C-2750.CFE",
+          "HO2703-C-2800.CFE",
+          "HO2703-C-2900.CFE",
+          "HO2703-C-3000.CFE",
+          "HO2703-P-2550.CFE",
+          "HO2703-P-2650.CFE",
+          "HO2703-P-2700.CFE",
+          "HO2703-P-2750.CFE",
+          "HO2703-P-2800.CFE",
+          "HO2703-P-2900.CFE",
+          "HO2703-P-3000.CFE",
+          "IO2701-C-3750.CFE",
+          "IO2701-C-3850.CFE",
+          "IO2701-C-3950.CFE",
+          "IO2701-C-4000.CFE",
+          "IO2701-C-4050.CFE",
+          "IO2701-C-4100.CFE",
+          "IO2701-C-4200.CFE",
+          "IO2701-P-3750.CFE",
+          "IO2701-P-3850.CFE",
+          "IO2701-P-3950.CFE",
+          "IO2701-P-4000.CFE",
+          "IO2701-P-4050.CFE",
+          "IO2701-P-4100.CFE",
+          "IO2701-P-4200.CFE",
+          "IO2702-C-3650.CFE",
+          "IO2702-C-3800.CFE",
+          "IO2702-C-3950.CFE",
+          "IO2702-C-4000.CFE",
+          "IO2702-C-4150.CFE",
+          "IO2702-C-4200.CFE",
+          "IO2702-C-4300.CFE",
+          "IO2702-P-3650.CFE",
+          "IO2702-P-3800.CFE",
+          "IO2702-P-3950.CFE",
+          "IO2702-P-4000.CFE",
+          "IO2702-P-4150.CFE",
+          "IO2702-P-4200.CFE",
+          "IO2702-P-4300.CFE",
+          "IO2703-C-3550.CFE",
+          "IO2703-C-3750.CFE",
+          "IO2703-C-3950.CFE",
+          "IO2703-C-4000.CFE",
+          "IO2703-C-4100.CFE",
+          "IO2703-C-4200.CFE",
+          "IO2703-C-4400.CFE",
+          "IO2703-P-3550.CFE",
+          "IO2703-P-3750.CFE",
+          "IO2703-P-3950.CFE",
+          "IO2703-P-4000.CFE",
+          "IO2703-P-4100.CFE",
+          "IO2703-P-4200.CFE",
+          "IO2703-P-4400.CFE",
+          "MO2701-C-5600.CFE",
+          "MO2701-C-5900.CFE",
+          "MO2701-C-6100.CFE",
+          "MO2701-C-6200.CFE",
+          "MO2701-C-6400.CFE",
+          "MO2701-C-6500.CFE",
+          "MO2701-C-6700.CFE",
+          "MO2701-P-5600.CFE",
+          "MO2701-P-5900.CFE",
+          "MO2701-P-6100.CFE",
+          "MO2701-P-6200.CFE",
+          "MO2701-P-6400.CFE",
+          "MO2701-P-6500.CFE",
+          "MO2701-P-6700.CFE",
+          "MO2702-C-5400.CFE",
+          "MO2702-C-5800.CFE",
+          "MO2702-C-6000.CFE",
+          "MO2702-C-6100.CFE",
+          "MO2702-C-6200.CFE",
+          "MO2702-C-6600.CFE",
+          "MO2702-C-7000.CFE",
+          "MO2702-P-5400.CFE",
+          "MO2702-P-5800.CFE",
+          "MO2702-P-6000.CFE",
+          "MO2702-P-6100.CFE",
+          "MO2702-P-6200.CFE",
+          "MO2702-P-6600.CFE",
+          "MO2702-P-7000.CFE",
+          "MO2703-C-5200.CFE",
+          "MO2703-C-5700.CFE",
+          "MO2703-C-6100.CFE",
+          "MO2703-C-6400.CFE",
+          "MO2703-C-6700.CFE",
+          "MO2703-C-7000.CFE",
+          "MO2703-C-7200.CFE",
+          "MO2703-P-5200.CFE",
+          "MO2703-P-5700.CFE",
+          "MO2703-P-6100.CFE",
+          "MO2703-P-6400.CFE",
+          "MO2703-P-6700.CFE",
+          "MO2703-P-7000.CFE",
+          "MO2703-P-7200.CFE"
+        ],
+        "revisions": {}
+      },
+      "target_counts": {
+        "settle": 126
+      },
+      "missing_by_field": {
+        "settle": [
+          "HO2701-C-2600.CFE",
+          "HO2701-C-2650.CFE",
+          "HO2701-C-2700.CFE",
+          "HO2701-C-2750.CFE",
+          "HO2701-C-2800.CFE",
+          "HO2701-C-2850.CFE",
+          "HO2701-C-2900.CFE",
+          "HO2701-P-2600.CFE",
+          "HO2701-P-2650.CFE",
+          "HO2701-P-2700.CFE",
+          "HO2701-P-2750.CFE",
+          "HO2701-P-2800.CFE",
+          "HO2701-P-2850.CFE",
+          "HO2701-P-2900.CFE",
+          "HO2702-C-2600.CFE",
+          "HO2702-C-2650.CFE",
+          "HO2702-C-2750.CFE",
+          "HO2702-C-2800.CFE",
+          "HO2702-C-2850.CFE",
+          "HO2702-C-2950.CFE",
+          "HO2702-C-3150.CFE",
+          "HO2702-P-2600.CFE",
+          "HO2702-P-2650.CFE",
+          "HO2702-P-2750.CFE",
+          "HO2702-P-2800.CFE",
+          "HO2702-P-2850.CFE",
+          "HO2702-P-2950.CFE",
+          "HO2702-P-3150.CFE",
+          "HO2703-C-2550.CFE",
+          "HO2703-C-2650.CFE",
+          "HO2703-C-2700.CFE",
+          "HO2703-C-2750.CFE",
+          "HO2703-C-2800.CFE",
+          "HO2703-C-2900.CFE",
+          "HO2703-C-3000.CFE",
+          "HO2703-P-2550.CFE",
+          "HO2703-P-2650.CFE",
+          "HO2703-P-2700.CFE",
+          "HO2703-P-2750.CFE",
+          "HO2703-P-2800.CFE",
+          "HO2703-P-2900.CFE",
+          "HO2703-P-3000.CFE",
+          "IO2701-C-3750.CFE",
+          "IO2701-C-3850.CFE",
+          "IO2701-C-3950.CFE",
+          "IO2701-C-4000.CFE",
+          "IO2701-C-4050.CFE",
+          "IO2701-C-4100.CFE",
+          "IO2701-C-4200.CFE",
+          "IO2701-P-3750.CFE",
+          "IO2701-P-3850.CFE",
+          "IO2701-P-3950.CFE",
+          "IO2701-P-4000.CFE",
+          "IO2701-P-4050.CFE",
+          "IO2701-P-4100.CFE",
+          "IO2701-P-4200.CFE",
+          "IO2702-C-3650.CFE",
+          "IO2702-C-3800.CFE",
+          "IO2702-C-3950.CFE",
+          "IO2702-C-4000.CFE",
+          "IO2702-C-4150.CFE",
+          "IO2702-C-4200.CFE",
+          "IO2702-C-4300.CFE",
+          "IO2702-P-3650.CFE",
+          "IO2702-P-3800.CFE",
+          "IO2702-P-3950.CFE",
+          "IO2702-P-4000.CFE",
+          "IO2702-P-4150.CFE",
+          "IO2702-P-4200.CFE",
+          "IO2702-P-4300.CFE",
+          "IO2703-C-3550.CFE",
+          "IO2703-C-3750.CFE",
+          "IO2703-C-3950.CFE",
+          "IO2703-C-4000.CFE",
+          "IO2703-C-4100.CFE",
+          "IO2703-C-4200.CFE",
+          "IO2703-C-4400.CFE",
+          "IO2703-P-3550.CFE",
+          "IO2703-P-3750.CFE",
+          "IO2703-P-3950.CFE",
+          "IO2703-P-4000.CFE",
+          "IO2703-P-4100.CFE",
+          "IO2703-P-4200.CFE",
+          "IO2703-P-4400.CFE",
+          "MO2701-C-5600.CFE",
+          "MO2701-C-5900.CFE",
+          "MO2701-C-6100.CFE",
+          "MO2701-C-6200.CFE",
+          "MO2701-C-6400.CFE",
+          "MO2701-C-6500.CFE",
+          "MO2701-C-6700.CFE",
+          "MO2701-P-5600.CFE",
+          "MO2701-P-5900.CFE",
+          "MO2701-P-6100.CFE",
+          "MO2701-P-6200.CFE",
+          "MO2701-P-6400.CFE",
+          "MO2701-P-6500.CFE",
+          "MO2701-P-6700.CFE",
+          "MO2702-C-5400.CFE",
+          "MO2702-C-5800.CFE",
+          "MO2702-C-6000.CFE",
+          "MO2702-C-6100.CFE",
+          "MO2702-C-6200.CFE",
+          "MO2702-C-6600.CFE",
+          "MO2702-C-7000.CFE",
+          "MO2702-P-5400.CFE",
+          "MO2702-P-5800.CFE",
+          "MO2702-P-6000.CFE",
+          "MO2702-P-6100.CFE",
+          "MO2702-P-6200.CFE",
+          "MO2702-P-6600.CFE",
+          "MO2702-P-7000.CFE",
+          "MO2703-C-5200.CFE",
+          "MO2703-C-5700.CFE",
+          "MO2703-C-6100.CFE",
+          "MO2703-C-6400.CFE",
+          "MO2703-C-6700.CFE",
+          "MO2703-C-7000.CFE",
+          "MO2703-C-7200.CFE",
+          "MO2703-P-5200.CFE",
+          "MO2703-P-5700.CFE",
+          "MO2703-P-6100.CFE",
+          "MO2703-P-6400.CFE",
+          "MO2703-P-6700.CFE",
+          "MO2703-P-7000.CFE",
+          "MO2703-P-7200.CFE"
+        ]
+      },
+      "status": "partial"
+    },
+    {
+      "date": "2026-12-22",
+      "module": "treasury_futures",
+      "contract_count": 12,
+      "next_date": null,
+      "settlement": {
+        "confirmed": 0,
+        "unconfirmed": 12,
+        "missing": 0,
+        "mismatch_count": 0,
+        "mismatches": {},
+        "raw_zero_codes": [],
+        "missing_codes": [],
+        "revisions": {}
+      },
+      "target_counts": {},
+      "missing_by_field": {},
+      "status": "unconfirmed"
+    },
+    {
+      "date": "2026-12-21",
+      "module": "commodity_futures",
+      "contract_count": 806,
+      "next_date": "2026-12-22",
+      "settlement": {
+        "confirmed": 806,
+        "unconfirmed": 0,
+        "missing": 0,
+        "mismatch_count": 0,
+        "mismatches": {},
+        "raw_zero_codes": [],
+        "missing_codes": [],
+        "revisions": {}
+      },
+      "target_counts": {},
+      "missing_by_field": {},
+      "status": "checked"
+    },
+    {
+      "date": "2026-12-21",
+      "module": "commodity_options",
+      "contract_count": 450,
+      "next_date": "2026-12-22",
+      "settlement": {
+        "confirmed": 236,
+        "unconfirmed": 214,
+        "missing": 0,
+        "mismatch_count": 0,
+        "mismatches": {},
+        "raw_zero_codes": [],
+        "missing_codes": [],
+        "revisions": {
+          "AP705C4150.CZC": {
+            "original": 829.0,
+            "verified_wsd": 825.0,
+            "next_pre_settle": 825.0
+          },
+          "AP705C4400.CZC": {
+            "original": 640.0,
+            "verified_wsd": 632.0,
+            "next_pre_settle": 632.0
+          },
+          "AP705C4900.CZC": {
+            "original": 346.5,
+            "verified_wsd": 330.5,
+            "next_pre_settle": 330.5
+          },
+          "AP705C5600.CZC": {
+            "original": 125.5,
+            "verified_wsd": 108.5,
+            "next_pre_settle": 108.5
+          },
+          "AP705P4150.CZC": {
+            "original": 84.0,
+            "verified_wsd": 76.0,
+            "next_pre_settle": 76.0
+          },
+          "AP705P4400.CZC": {
+            "original": 143.5,
+            "verified_wsd": 131.5,
+            "next_pre_settle": 131.5
+          },
+          "AP705P4900.CZC": {
+            "original": 347.5,
+            "verified_wsd": 327.5,
+            "next_pre_settle": 327.5
+          },
+          "AP705P5600.CZC": {
+            "original": 822.5,
+            "verified_wsd": 801.5,
+            "next_pre_settle": 801.5
+          },
+          "CF705C14800.CZC": {
+            "original": 700.0,
+            "verified_wsd": 784.0,
+            "next_pre_settle": 784.0
+          },
+          "CF705P14800.CZC": {
+            "original": 174.0,
+            "verified_wsd": 153.0,
+            "next_pre_settle": 153.0
+          },
+          "CJ705C4500.CZC": {
+            "original": 765.0,
+            "verified_wsd": 897.0,
+            "next_pre_settle": 897.0
+          },
+          "CJ705P4500.CZC": {
+            "original": 149.0,
+            "verified_wsd": 111.0,
+            "next_pre_settle": 111.0
+          },
+          "FG703C870.CZC": {
+            "original": 36.5,
+            "verified_wsd": 51.0,
+            "next_pre_settle": 51.0
+          },
+          "FG703P870.CZC": {
+            "original": 15.5,
+            "verified_wsd": 13.0,
+            "next_pre_settle": 13.0
+          },
+          "MA703C3200.CZC": {
+            "original": 188.0,
+            "verified_wsd": 176.0,
+            "next_pre_settle": 176.0
+          },
+          "MA703P3200.CZC": {
+            "original": 157.0,
+            "verified_wsd": 151.5,
+            "next_pre_settle": 151.5
+          },
+          "OI705C8800.CZC": {
+            "original": 613.0,
+            "verified_wsd": 637.0,
+            "next_pre_settle": 637.0
+          },
+          "OI705C9300.CZC": {
+            "original": 311.5,
+            "verified_wsd": 323.5,
+            "next_pre_settle": 323.5
+          },
+          "OI705P8800.CZC": {
+            "original": 154.5,
+            "verified_wsd": 141.5,
+            "next_pre_settle": 141.5
+          },
+          "OI705P9300.CZC": {
+            "original": 349.0,
+            "verified_wsd": 324.5,
+            "next_pre_settle": 324.5
+          },
+          "PF702C7500.CZC": {
+            "original": 435.0,
+            "verified_wsd": 315.0,
+            "next_pre_settle": 315.0
+          },
+          "PF702C7700.CZC": {
+            "original": 286.5,
+            "verified_wsd": 189.5,
+            "next_pre_settle": 189.5
+          },
+          "PF702P7500.CZC": {
+            "original": 59.5,
+            "verified_wsd": 81.5,
+            "next_pre_settle": 81.5
+          },
+          "PF702P7700.CZC": {
+            "original": 111.0,
+            "verified_wsd": 156.0,
+            "next_pre_settle": 156.0
+          },
+          "PR702C7500.CZC": {
+            "original": 508.0,
+            "verified_wsd": 358.0,
+            "next_pre_settle": 358.0
+          },
+          "PR702C7800.CZC": {
+            "original": 275.5,
+            "verified_wsd": 179.5,
+            "next_pre_settle": 179.5
+          },
+          "PR702P7500.CZC": {
+            "original": 142.5,
+            "verified_wsd": 86.5,
+            "next_pre_settle": 86.5
+          },
+          "PR702P7800.CZC": {
+            "original": 209.5,
+            "verified_wsd": 207.5,
+            "next_pre_settle": 207.5
+          },
+          "PX703C7800.CZC": {
+            "original": 645.0,
+            "verified_wsd": 576.5,
+            "next_pre_settle": 576.5
+          },
+          "PX703C8300.CZC": {
+            "original": 326.5,
+            "verified_wsd": 272.5,
+            "next_pre_settle": 272.5
+          },
+          "PX703C8800.CZC": {
+            "original": 147.0,
+            "verified_wsd": 120.0,
+            "next_pre_settle": 120.0
+          },
+          "PX703P7800.CZC": {
+            "original": 102.0,
+            "verified_wsd": 115.5,
+            "next_pre_settle": 115.5
+          },
+          "PX703P8300.CZC": {
+            "original": 282.5,
+            "verified_wsd": 310.0,
+            "next_pre_settle": 310.0
+          },
+          "PX703P8800.CZC": {
+            "original": 602.0,
+            "verified_wsd": 657.0,
+            "next_pre_settle": 657.0
+          },
+          "RM703C2375.CZC": {
+            "original": 9.5,
+            "verified_wsd": 12.0,
+            "next_pre_settle": 12.0
+          },
+          "RM703P2375.CZC": {
+            "original": 198.0,
+            "verified_wsd": 175.5,
+            "next_pre_settle": 175.5
+          },
+          "SA705C1020.CZC": {
+            "original": 39.0,
+            "verified_wsd": 47.0,
+            "next_pre_settle": 47.0
+          },
+          "SA705P1020.CZC": {
+            "original": 55.0,
+            "verified_wsd": 46.0,
+            "next_pre_settle": 46.0
+          },
+          "SF703C5900.CZC": {
+            "original": 78.0,
+            "verified_wsd": 91.0,
+            "next_pre_settle": 91.0
+          },
+          "SF703P5900.CZC": {
+            "original": 140.0,
+            "verified_wsd": 117.0,
+            "next_pre_settle": 117.0
+          },
+          "SH703C1520.CZC": {
+            "original": 51.0,
+            "verified_wsd": 58.0,
+            "next_pre_settle": 58.0
+          },
+          "SH703P1520.CZC": {
+            "original": 71.0,
+            "verified_wsd": 58.0,
+            "next_pre_settle": 58.0
+          },
+          "SM703C5900.CZC": {
+            "original": 78.0,
+            "verified_wsd": 79.0,
+            "next_pre_settle": 79.0
+          },
+          "SM703P5900.CZC": {
+            "original": 94.0,
+            "verified_wsd": 91.0,
+            "next_pre_settle": 91.0
+          },
+          "SR705C5200.CZC": {
+            "original": 121.0,
+            "verified_wsd": 125.0,
+            "next_pre_settle": 125.0
+          },
+          "SR705P5200.CZC": {
+            "original": 123.0,
+            "verified_wsd": 110.0,
+            "next_pre_settle": 110.0
+          },
+          "TA703C5600.CZC": {
+            "original": 537.5,
+            "verified_wsd": 459.5,
+            "next_pre_settle": 459.5
+          },
+          "TA703C6000.CZC": {
+            "original": 271.5,
+            "verified_wsd": 211.0,
+            "next_pre_settle": 211.0
+          },
+          "TA703P5600.CZC": {
+            "original": 77.0,
+            "verified_wsd": 82.5,
+            "next_pre_settle": 82.5
+          },
+          "TA703P6000.CZC": {
+            "original": 209.5,
+            "verified_wsd": 232.5,
+            "next_pre_settle": 232.5
+          },
+          "ZC702C740.CZC": {
+            "original": 81.4,
+            "verified_wsd": 79.1,
+            "next_pre_settle": 79.1
+          },
+          "ZC702C770.CZC": {
+            "original": 62.5,
+            "verified_wsd": 59.9,
+            "next_pre_settle": 59.9
+          },
+          "ZC702C800.CZC": {
+            "original": 46.5,
+            "verified_wsd": 43.8,
+            "next_pre_settle": 43.8
+          },
+          "ZC702C840.CZC": {
+            "original": 30.3,
+            "verified_wsd": 27.6,
+            "next_pre_settle": 27.6
+          },
+          "ZC702C870.CZC": {
+            "original": 21.2,
+            "verified_wsd": 18.7,
+            "next_pre_settle": 18.7
+          },
+          "ZC702P740.CZC": {
+            "original": 20.1,
+            "verified_wsd": 17.8,
+            "next_pre_settle": 17.8
+          },
+          "ZC702P770.CZC": {
+            "original": 31.1,
+            "verified_wsd": 28.6,
+            "next_pre_settle": 28.6
+          },
+          "ZC702P800.CZC": {
+            "original": 45.1,
+            "verified_wsd": 42.4,
+            "next_pre_settle": 42.4
+          },
+          "ZC702P840.CZC": {
+            "original": 68.8,
+            "verified_wsd": 66.2,
+            "next_pre_settle": 66.2
+          },
+          "ZC702P870.CZC": {
+            "original": 89.7,
+            "verified_wsd": 87.2,
+            "next_pre_settle": 87.2
+          },
+          "BZ2702-C-7300.DCE": {
+            "original": 589.5,
+            "verified_wsd": 552.5,
+            "next_pre_settle": 552.5
+          },
+          "BZ2702-C-7700.DCE": {
+            "original": 345.5,
+            "verified_wsd": 300.5,
+            "next_pre_settle": 300.5
+          },
+          "BZ2702-C-8200.DCE": {
+            "original": 154.5,
+            "verified_wsd": 116.0,
+            "next_pre_settle": 116.0
+          },
+          "BZ2702-P-7300.DCE": {
+            "original": 130.0,
+            "verified_wsd": 112.0,
+            "next_pre_settle": 112.0
+          },
+          "BZ2702-P-7700.DCE": {
+            "original": 285.5,
+            "verified_wsd": 259.5,
+            "next_pre_settle": 259.5
+          },
+          "BZ2702-P-8200.DCE": {
+            "original": 594.0,
+            "verified_wsd": 574.5,
+            "next_pre_settle": 574.5
+          },
+          "C2703-C-2140.DCE": {
+            "original": 37.0,
+            "verified_wsd": 42.5,
+            "next_pre_settle": 42.5
+          },
+          "C2703-C-2160.DCE": {
+            "original": 26.0,
+            "verified_wsd": 33.0,
+            "next_pre_settle": 33.0
+          },
+          "C2703-P-2140.DCE": {
+            "original": 21.5,
+            "verified_wsd": 30.5,
+            "next_pre_settle": 30.5
+          },
+          "C2703-P-2160.DCE": {
+            "original": 30.0,
+            "verified_wsd": 41.0,
+            "next_pre_settle": 41.0
+          },
+          "CS2703-C-2400.DCE": {
+            "original": 31.0,
+            "verified_wsd": 25.5,
+            "next_pre_settle": 25.5
+          },
+          "CS2703-P-2400.DCE": {
+            "original": 43.0,
+            "verified_wsd": 39.5,
+            "next_pre_settle": 39.5
+          },
+          "EG2702-C-5300.DCE": {
+            "original": 86.0,
+            "verified_wsd": 63.5,
+            "next_pre_settle": 63.5
+          },
+          "EG2702-P-5300.DCE": {
+            "original": 376.5,
+            "verified_wsd": 405.5,
+            "next_pre_settle": 405.5
+          },
+          "I2705-C-620.DCE": {
+            "original": 27.1,
+            "verified_wsd": 23.9,
+            "next_pre_settle": 23.9
+          },
+          "I2705-P-620.DCE": {
+            "original": 22.1,
+            "verified_wsd": 24.4,
+            "next_pre_settle": 24.4
+          },
+          "JM2705-C-1260.DCE": {
+            "original": 156.3,
+            "verified_wsd": 159.6,
+            "next_pre_settle": 159.6
+          },
+          "JM2705-C-1380.DCE": {
+            "original": 81.6,
+            "verified_wsd": 84.2,
+            "next_pre_settle": 84.2
+          },
+          "JM2705-P-1260.DCE": {
+            "original": 39.3,
+            "verified_wsd": 35.6,
+            "next_pre_settle": 35.6
+          },
+          "JM2705-P-1380.DCE": {
+            "original": 84.1,
+            "verified_wsd": 79.8,
+            "next_pre_settle": 79.8
+          },
+          "L2705-C-8100.DCE": {
+            "original": 586.5,
+            "verified_wsd": 500.0,
+            "next_pre_settle": 500.0
+          },
+          "L2705-C-9100.DCE": {
+            "original": 241.5,
+            "verified_wsd": 181.5,
+            "next_pre_settle": 181.5
+          },
+          "L2705-P-8100.DCE": {
+            "original": 499.0,
+            "verified_wsd": 479.0,
+            "next_pre_settle": 479.0
+          },
+          "L2705-P-9100.DCE": {
+            "original": 1150.0,
+            "verified_wsd": 1157.0,
+            "next_pre_settle": 1157.0
+          },
+          "LH2703-C-9500.DCE": {
+            "original": 167.5,
+            "verified_wsd": 157.5,
+            "next_pre_settle": 157.5
+          },
+          "LH2703-P-9500.DCE": {
+            "original": 942.5,
+            "verified_wsd": 1007.5,
+            "next_pre_settle": 1007.5
+          },
+          "M2705-C-2950.DCE": {
+            "original": 67.5,
+            "verified_wsd": 84.5,
+            "next_pre_settle": 84.5
+          },
+          "M2705-P-2950.DCE": {
+            "original": 121.0,
+            "verified_wsd": 98.5,
+            "next_pre_settle": 98.5
+          },
+          "P2705-C-8600.DCE": {
+            "original": 770.5,
+            "verified_wsd": 813.0,
+            "next_pre_settle": 813.0
+          },
+          "P2705-P-8600.DCE": {
+            "original": 165.0,
+            "verified_wsd": 130.0,
+            "next_pre_settle": 130.0
+          },
+          "PG2702-C-5100.DCE": {
+            "original": 831.0,
+            "verified_wsd": 818.2,
+            "next_pre_settle": 818.2
+          },
+          "PG2702-C-5450.DCE": {
+            "original": 546.0,
+            "verified_wsd": 529.4,
+            "next_pre_settle": 529.4
+          },
+          "PG2702-C-5950.DCE": {
+            "original": 251.4,
+            "verified_wsd": 221.0,
+            "next_pre_settle": 221.0
+          },
+          "PG2702-P-5100.DCE": {
+            "original": 49.8,
+            "verified_wsd": 50.0,
+            "next_pre_settle": 50.0
+          },
+          "PG2702-P-5450.DCE": {
+            "original": 114.4,
+            "verified_wsd": 110.8,
+            "next_pre_settle": 110.8
+          },
+          "PG2702-P-5950.DCE": {
+            "original": 319.4,
+            "verified_wsd": 302.0,
+            "next_pre_settle": 302.0
+          },
+          "PP2705-C-8500.DCE": {
+            "original": 595.5,
+            "verified_wsd": 507.5,
+            "next_pre_settle": 507.5
+          },
+          "PP2705-P-8500.DCE": {
+            "original": 530.0,
+            "verified_wsd": 521.5,
+            "next_pre_settle": 521.5
+          }
+        }
       },
       "target_counts": {
         "iv_percent": 2
@@ -60,10 +1026,10 @@
       "date": "2026-12-21",
       "module": "index_derivatives",
       "contract_count": 142,
-      "next_date": null,
+      "next_date": "2026-12-22",
       "settlement": {
-        "confirmed": 0,
-        "unconfirmed": 142,
+        "confirmed": 104,
+        "unconfirmed": 38,
         "missing": 0,
         "mismatch_count": 0,
         "mismatches": {},
@@ -206,10 +1172,10 @@
       "date": "2026-12-21",
       "module": "treasury_futures",
       "contract_count": 12,
-      "next_date": null,
+      "next_date": "2026-12-22",
       "settlement": {
-        "confirmed": 0,
-        "unconfirmed": 12,
+        "confirmed": 12,
+        "unconfirmed": 0,
         "missing": 0,
         "mismatch_count": 0,
         "mismatches": {},
@@ -219,7 +1185,7 @@
       },
       "target_counts": {},
       "missing_by_field": {},
-      "status": "unconfirmed"
+      "status": "checked"
     },
     {
       "date": "2026-12-18",
@@ -4652,95 +5618,11 @@
       "target_counts": {},
       "missing_by_field": {},
       "status": "checked"
-    },
-    {
-      "date": "2026-11-24",
-      "module": "commodity_futures",
-      "contract_count": 806,
-      "next_date": "2026-11-25",
-      "settlement": {
-        "confirmed": 806,
-        "unconfirmed": 0,
-        "missing": 0,
-        "mismatch_count": 0,
-        "mismatches": {},
-        "raw_zero_codes": [],
-        "missing_codes": [],
-        "revisions": {}
-      },
-      "target_counts": {},
-      "missing_by_field": {},
-      "status": "checked"
-    },
-    {
-      "date": "2026-11-24",
-      "module": "commodity_options",
-      "contract_count": 464,
-      "next_date": "2026-11-25",
-      "settlement": {
-        "confirmed": 190,
-        "unconfirmed": 274,
-        "missing": 0,
-        "mismatch_count": 0,
-        "mismatches": {},
-        "raw_zero_codes": [],
-        "missing_codes": [],
-        "revisions": {}
-      },
-      "target_counts": {},
-      "missing_by_field": {},
-      "failed_products": [],
-      "eligible_products": [],
-      "positive_volume_count": 384,
-      "research_available": {
-        "iv_percent": 384,
-        "delta": 384,
-        "gamma": 384
-      },
-      "status": "unconfirmed"
-    },
-    {
-      "date": "2026-11-24",
-      "module": "index_derivatives",
-      "contract_count": 100,
-      "next_date": "2026-11-25",
-      "settlement": {
-        "confirmed": 64,
-        "unconfirmed": 36,
-        "missing": 0,
-        "mismatch_count": 0,
-        "mismatches": {},
-        "raw_zero_codes": [],
-        "missing_codes": [],
-        "revisions": {}
-      },
-      "target_counts": {},
-      "missing_by_field": {},
-      "status": "unconfirmed"
-    },
-    {
-      "date": "2026-11-24",
-      "module": "treasury_futures",
-      "contract_count": 12,
-      "next_date": "2026-11-25",
-      "settlement": {
-        "confirmed": 12,
-        "unconfirmed": 0,
-        "missing": 0,
-        "mismatch_count": 0,
-        "mismatches": {},
-        "raw_zero_codes": [],
-        "missing_codes": [],
-        "revisions": {}
-      },
-      "target_counts": {},
-      "missing_by_field": {},
-      "status": "checked"
     }
   ],
   "checked_groups": 80,
   "expected_groups": 80,
   "scope": "Dated Wind rows only. No following same-contract pre_settle means unconfirmed.",
   "mismatch_count": 0,
-  "pending_groups": 7
+  "pending_groups": 9
 }
