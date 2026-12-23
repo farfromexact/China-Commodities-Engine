@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "through": "2026-12-22",
+  "through": "2026-12-23",
   "sessions": 20,
   "entries": [
     {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "module": "commodity_futures",
       "contract_count": 806,
       "next_date": null,
@@ -23,13 +23,97 @@
       "status": "unconfirmed"
     },
     {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "module": "commodity_options",
       "contract_count": 450,
       "next_date": null,
       "settlement": {
         "confirmed": 0,
         "unconfirmed": 450,
+        "missing": 0,
+        "mismatch_count": 0,
+        "mismatches": {},
+        "raw_zero_codes": [],
+        "missing_codes": [],
+        "revisions": {}
+      },
+      "target_counts": {},
+      "missing_by_field": {},
+      "failed_products": [],
+      "eligible_products": [],
+      "positive_volume_count": 345,
+      "research_available": {
+        "iv_percent": 345,
+        "delta": 345,
+        "gamma": 345
+      },
+      "status": "unconfirmed"
+    },
+    {
+      "date": "2026-12-23",
+      "module": "index_derivatives",
+      "contract_count": 142,
+      "next_date": null,
+      "settlement": {
+        "confirmed": 0,
+        "unconfirmed": 142,
+        "missing": 0,
+        "mismatch_count": 0,
+        "mismatches": {},
+        "raw_zero_codes": [],
+        "missing_codes": [],
+        "revisions": {}
+      },
+      "target_counts": {},
+      "missing_by_field": {},
+      "status": "unconfirmed"
+    },
+    {
+      "date": "2026-12-23",
+      "module": "treasury_futures",
+      "contract_count": 12,
+      "next_date": null,
+      "settlement": {
+        "confirmed": 0,
+        "unconfirmed": 12,
+        "missing": 0,
+        "mismatch_count": 0,
+        "mismatches": {},
+        "raw_zero_codes": [],
+        "missing_codes": [],
+        "revisions": {}
+      },
+      "target_counts": {},
+      "missing_by_field": {},
+      "status": "unconfirmed"
+    },
+    {
+      "date": "2026-12-22",
+      "module": "commodity_futures",
+      "contract_count": 806,
+      "next_date": "2026-12-23",
+      "settlement": {
+        "confirmed": 806,
+        "unconfirmed": 0,
+        "missing": 0,
+        "mismatch_count": 0,
+        "mismatches": {},
+        "raw_zero_codes": [],
+        "missing_codes": [],
+        "revisions": {}
+      },
+      "target_counts": {},
+      "missing_by_field": {},
+      "status": "checked"
+    },
+    {
+      "date": "2026-12-22",
+      "module": "commodity_options",
+      "contract_count": 450,
+      "next_date": "2026-12-23",
+      "settlement": {
+        "confirmed": 222,
+        "unconfirmed": 228,
         "missing": 0,
         "mismatch_count": 0,
         "mismatches": {},
@@ -59,10 +143,10 @@
       "date": "2026-12-22",
       "module": "index_derivatives",
       "contract_count": 142,
-      "next_date": null,
+      "next_date": "2026-12-23",
       "settlement": {
-        "confirmed": 0,
-        "unconfirmed": 142,
+        "confirmed": 106,
+        "unconfirmed": 36,
         "missing": 0,
         "mismatch_count": 0,
         "mismatches": {},
@@ -205,10 +289,10 @@
       "date": "2026-12-22",
       "module": "treasury_futures",
       "contract_count": 12,
-      "next_date": null,
+      "next_date": "2026-12-23",
       "settlement": {
-        "confirmed": 0,
-        "unconfirmed": 12,
+        "confirmed": 12,
+        "unconfirmed": 0,
         "missing": 0,
         "mismatch_count": 0,
         "mismatches": {},
@@ -218,7 +302,7 @@
       },
       "target_counts": {},
       "missing_by_field": {},
-      "status": "unconfirmed"
+      "status": "checked"
     },
     {
       "date": "2026-12-21",
@@ -5263,90 +5347,6 @@
       "module": "treasury_futures",
       "contract_count": 12,
       "next_date": "2026-11-27",
-      "settlement": {
-        "confirmed": 12,
-        "unconfirmed": 0,
-        "missing": 0,
-        "mismatch_count": 0,
-        "mismatches": {},
-        "raw_zero_codes": [],
-        "missing_codes": [],
-        "revisions": {}
-      },
-      "target_counts": {},
-      "missing_by_field": {},
-      "status": "checked"
-    },
-    {
-      "date": "2026-11-25",
-      "module": "commodity_futures",
-      "contract_count": 806,
-      "next_date": "2026-11-26",
-      "settlement": {
-        "confirmed": 799,
-        "unconfirmed": 7,
-        "missing": 0,
-        "mismatch_count": 0,
-        "mismatches": {},
-        "raw_zero_codes": [],
-        "missing_codes": [],
-        "revisions": {}
-      },
-      "target_counts": {},
-      "missing_by_field": {},
-      "status": "unconfirmed"
-    },
-    {
-      "date": "2026-11-25",
-      "module": "commodity_options",
-      "contract_count": 466,
-      "next_date": "2026-11-26",
-      "settlement": {
-        "confirmed": 174,
-        "unconfirmed": 292,
-        "missing": 0,
-        "mismatch_count": 0,
-        "mismatches": {},
-        "raw_zero_codes": [],
-        "missing_codes": [],
-        "revisions": {}
-      },
-      "target_counts": {},
-      "missing_by_field": {},
-      "failed_products": [],
-      "eligible_products": [],
-      "positive_volume_count": 407,
-      "research_available": {
-        "iv_percent": 407,
-        "delta": 407,
-        "gamma": 407
-      },
-      "status": "unconfirmed"
-    },
-    {
-      "date": "2026-11-25",
-      "module": "index_derivatives",
-      "contract_count": 100,
-      "next_date": "2026-11-26",
-      "settlement": {
-        "confirmed": 84,
-        "unconfirmed": 16,
-        "missing": 0,
-        "mismatch_count": 0,
-        "mismatches": {},
-        "raw_zero_codes": [],
-        "missing_codes": [],
-        "revisions": {}
-      },
-      "target_counts": {},
-      "missing_by_field": {},
-      "status": "unconfirmed"
-    },
-    {
-      "date": "2026-11-25",
-      "module": "treasury_futures",
-      "contract_count": 12,
-      "next_date": "2026-11-26",
       "settlement": {
         "confirmed": 12,
         "unconfirmed": 0,
