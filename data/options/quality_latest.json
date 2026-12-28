@@ -1,60 +1,60 @@
 {
   "schema_version": 1,
-  "trade_date": "2026-12-25",
-  "generated_at": "2026-12-25T16:10:02.878795+08:00",
+  "trade_date": "2026-12-28",
+  "generated_at": "2026-12-28T15:56:51.638636+08:00",
   "quality": {
     "collection_scope": "core_v1",
     "analytics_scope": "sampled_strikes",
-    "trade_date": "2026-12-25",
+    "trade_date": "2026-12-28",
     "record_count": 452,
     "unique_contract_count": 452,
     "source_date_match_pct": 1.0,
     "underlying_settle_coverage": 1.0,
     "expiry_coverage": 1.0,
     "exercise_style_coverage": 1.0,
-    "iv_coverage": 0.7831858407079646,
+    "iv_coverage": 0.7964601769911505,
     "research_fields": {
       "sample": {
         "contract_count": 452,
         "iv_percent": {
-          "available": 354,
-          "coverage": 0.7831858407079646,
+          "available": 360,
+          "coverage": 0.7964601769911505,
           "status": "partial"
         },
         "delta": {
-          "available": 438,
-          "coverage": 0.9690265486725663,
+          "available": 437,
+          "coverage": 0.9668141592920354,
           "status": "partial"
         },
         "gamma": {
-          "available": 438,
-          "coverage": 0.9690265486725663,
+          "available": 437,
+          "coverage": 0.9668141592920354,
           "status": "partial"
         }
       },
       "positive_volume": {
-        "contract_count": 355,
+        "contract_count": 360,
         "iv_percent": {
-          "available": 354,
-          "coverage": 0.9971830985915493,
-          "status": "partial"
+          "available": 360,
+          "coverage": 1.0,
+          "status": "complete"
         },
         "delta": {
-          "available": 355,
+          "available": 360,
           "coverage": 1.0,
           "status": "complete"
         },
         "gamma": {
-          "available": 355,
+          "available": 360,
           "coverage": 1.0,
           "status": "complete"
         }
       },
       "unknown_volume_count": 0
     },
-    "vendor_greeks_coverage": 0.9690265486725663,
+    "vendor_greeks_coverage": 0.9668141592920354,
     "model_greeks_coverage": 0.0,
-    "bid_ask_coverage": 0.9247787610619469,
+    "bid_ask_coverage": 0.9446902654867256,
     "open_interest_coverage": 1.0,
     "series_count": 64,
     "balanced_call_put_series_pct": 1.0,
@@ -79,7 +79,7 @@
     "dealer_gamma_direction_known": false,
     "status": "core_available",
     "limitations": [
-      "surface_ready blocked: iv_coverage=0.7832 < 0.8000",
+      "surface_ready blocked: iv_coverage=0.7965 < 0.8000",
       "model_greeks_ready blocked: model_greeks_coverage=0.0000 < 0.8000",
       "vendor risk units: see per-record explicit conversion metadata",
       "dealer_gamma_direction_known=false; dealer Gamma direction is not observed or inferred",
