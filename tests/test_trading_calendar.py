@@ -3,7 +3,7 @@ from zoneinfo import ZoneInfo
 import tempfile
 import unittest
 from pathlib import Path
-from china_commodities.trading_calendar import is_trading_day, night_session_dates, previous_trading_day
+from china_commodities.trading_calendar import is_trading_day, night_session_dates, previous_trading_day, next_trading_day
 from china_commodities.night_session import _night_window, collect_night_session
 from china_commodities.storage import write_json_if_changed
 from scripts.plan_ifind_collection import plan_collection
@@ -27,7 +27,27 @@ class CalendarTests(unittest.TestCase):
         self.assertIsNone(night_session_dates(date(2026, 9, 28)))
         self.assertIsNone(night_session_dates(date(2026, 1, 5)))
         with self.assertRaises(ValueError):
-            is_trading_day(date(2027, 1, 4))
+            is_trading_day(date(2028, 1, 4))
+
+    def test_2027_holidays_and_night_session_boundaries(self):
+        # SHFE 2027 holiday notice, 2026 No. 302.
+        for day in ("2027-01-01", "2027-01-02", "2027-01-03",
+                    "2027-02-05", "2027-02-13", "2027-02-14",
+                    "2027-04-05", "2027-05-05", "2027-06-09",
+                    "2027-09-15", "2027-10-07", "2027-10-09"):
+            with self.subTest(day=day):
+                self.assertFalse(is_trading_day(date.fromisoformat(day)))
+        for reopen in ("2027-01-04", "2027-02-15", "2027-04-06",
+                       "2027-05-06", "2027-06-10", "2027-09-16", "2027-10-08"):
+            with self.subTest(reopen=reopen):
+                day = date.fromisoformat(reopen)
+                self.assertTrue(is_trading_day(day))
+                self.assertIsNone(night_session_dates(day))
+        self.assertEqual(next_trading_day(date(2026, 12, 31)), date(2027, 1, 4))
+        self.assertEqual(night_session_dates(date(2026, 12, 31)),
+                         (date(2026, 12, 30), date(2026, 12, 31)))
+        self.assertEqual(night_session_dates(date(2027, 1, 5)),
+                         (date(2027, 1, 4), date(2027, 1, 5)))
 
     def test_holiday_night_makes_no_request(self):
         class Client:
