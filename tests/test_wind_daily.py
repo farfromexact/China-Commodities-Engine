@@ -66,7 +66,25 @@ class DailyPlanTests(unittest.TestCase):
             self.assertFalse(p['has_work'])
             self.assertEqual(p['latest_completed_eod'],'2026-11-13')
             with self.assertRaisesRegex(ValueError,'calendar unavailable'):
-                plan(tmp,dict(DEFAULTS,start_date='2027-01-01'),datetime(2027,1,4,19,tzinfo=ZONE))
+                plan(tmp,dict(DEFAULTS,start_date='2028-01-01'),datetime(2028,1,4,19,tzinfo=ZONE))
+
+    def test_2027_new_year_plan_never_creates_nonexistent_night(self):
+        with TemporaryDirectory() as tmp,patch('china_commodities.wind_daily.full_complete',return_value=True),patch('china_commodities.wind_daily.night_complete',return_value=False):
+            settings=dict(DEFAULTS,start_date='2026-12-30')
+            for now,closed,night in [
+                (datetime(2026,12,31,7,tzinfo=ZONE),'2026-12-30','2026-12-31'),
+                (datetime(2026,12,31,19,tzinfo=ZONE),'2026-12-31',None),
+                (datetime(2027,1,1,7,tzinfo=ZONE),'2026-12-31',None),
+                (datetime(2027,1,2,7,tzinfo=ZONE),'2026-12-31',None),
+                (datetime(2027,1,3,7,tzinfo=ZONE),'2026-12-31',None),
+                (datetime(2027,1,4,19,tzinfo=ZONE),'2027-01-04',None),
+                (datetime(2027,1,5,7,tzinfo=ZONE),'2027-01-04','2027-01-05'),
+            ]:
+                with self.subTest(now=now):
+                    result=plan(tmp,settings,now)
+                    self.assertEqual(result['latest_completed_eod'],closed)
+                    self.assertEqual(result['night_date'],night)
+                    self.assertEqual(result['full_dates'],[])
 
     def test_friday_night_selected_on_weekend_and_monday_morning(self):
         with TemporaryDirectory() as tmp,patch('china_commodities.wind_daily.full_complete',return_value=True),patch('china_commodities.wind_daily.night_complete',return_value=False):
